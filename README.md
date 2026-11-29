@@ -51,6 +51,12 @@ To add a new part (e.g. heat or mass transfer): create `heat/` and `figures/heat
   `\footnote{\lr{BSL, Example 4.1-2.}}`.
 - Sign convention: BSL (τ is a momentum flux).
 
+## Contributing
+
+If you find a scientific error, or have a suggestion to improve the text, the figures or anything
+else, please [open an issue](https://github.com/Homanloo/ATP-notes/issues) or email
+homanloom@gmail.com. Pull requests are welcome too.
+
 ## Fonts
 
 B Nazanin and B Titr are freeware fonts by Borna Rayaneh (not open source). If they are missing,
