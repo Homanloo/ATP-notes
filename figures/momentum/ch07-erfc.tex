@@ -1,0 +1,32 @@
+% v_x/V0 = erfc(eta) with the 1% line.  The inset magnifies the tail:
+% erfc(2) = 0.0047, and erfc(1.82) = 0.0100.
+\begin{tikzpicture}
+  \begin{axis}[name=main,width=11.5cm,height=6.2cm,
+      xmin=0,xmax=2.6,ymin=0,ymax=1.08,
+      xtick={0,0.5,...,2.5},ytick={0,0.2,...,1.0},
+      xlabel={$\eta=y/\sqrt{4\nu t}$},ylabel={$v_x/V_0=\operatorname{erfc}\eta$},
+      grid=major,grid style={gray!18},
+      tick label style={font=\small},label style={font=\small}]
+    \addplot[inkred,very thick,domain=0:2.6,samples=120] {erfc(x)};
+    \addplot[gray,densely dashed,domain=0:2.6] {0.01};
+    \node[font=\footnotesize,anchor=south west] at (axis cs:0.02,0.012) {$0.01$};
+    \draw[gray,densely dotted] (axis cs:2,0) -- (axis cs:2,0.12);
+    \node[font=\footnotesize,anchor=south west] at (axis cs:2.02,0.03) {$\eta=2$};
+  \end{axis}
+  % inset: the tail near eta = 2
+  \begin{axis}[at={($(main.north east)+(-0.35cm,-0.45cm)$)},anchor=north east,
+      width=5.6cm,height=3.9cm,
+      xmin=1.5,xmax=2.3,ymin=0,ymax=0.035,
+      xtick={1.6,1.8,2.0,2.2},ytick={0,0.01,0.02,0.03},
+      yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+      scaled y ticks=false,
+      tick label style={font=\scriptsize},
+      axis background/.style={fill=white},grid=major,grid style={gray!18}]
+    \addplot[inkred,thick,domain=1.5:2.3,samples=60] {erfc(x)};
+    \addplot[gray,densely dashed,domain=1.5:2.3] {0.01};
+    \addplot[only marks,mark=*,mark size=1.5pt,blue!70!black] coordinates {(1.8214,0.01)};
+    \addplot[only marks,mark=*,mark size=1.5pt,black] coordinates {(2,0.00468)};
+    \node[font=\scriptsize,anchor=south west,blue!70!black] at (axis cs:1.83,0.011) {$1.82$};
+    \node[font=\scriptsize,anchor=south west] at (axis cs:2.01,0.0052) {$0.0047$};
+  \end{axis}
+\end{tikzpicture}

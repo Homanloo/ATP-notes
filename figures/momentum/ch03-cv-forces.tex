@@ -1,0 +1,28 @@
+% (a) momentum carried through a surface element dS of the control volume;
+% (b) a surface element with (+)/(−) sides, normal n, velocity v and stress vector π_n
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------- (a) control volume with dS ----------
+  \begin{scope}[rotate=35]
+    \draw[thick,inkred,fill=inkred!5] (0,0) ellipse (2.0cm and 1.15cm);
+    \coordinate (P) at (1.879,0.393);              % point on the ellipse (t = 20 deg)
+    \fill[inkred!35] (P) circle (0.14);
+    \draw[inkred] (P) circle (0.14);
+    \draw[->,thick,blue!70!black] (P) -- ++(0.95,0.62) node[above]{$\vect n$};
+    \draw[->,thick,exmp] (P) -- ++(1.45,-0.25) node[right]{$\vect v$};
+    \node[inkred] at (-0.4,-0.1) {\Large $V$};
+    \node[inkred] at (-2.4,-0.5) {\Large $S$};
+    \node[inkred,font=\footnotesize] at (1.55,-0.1) {$dS$};
+  \end{scope}
+  \node[font=\footnotesize] at (0,-2.1) {\rl{(الف)}};
+  % ---------- (b) surface element with its two sides ----------
+  \begin{scope}[shift={(6.6,-0.6)}]
+    \draw[thick,inkred,fill=inkred!8] (0,0) ellipse (1.5cm and 0.5cm);
+    \node[inkred,font=\footnotesize] at (-1.25,-0.55) {$dS$};
+    \draw[->,very thick,exmp] (0,0) -- (-1.15,1.75) node[above left]{$\vect\pi_n$};
+    \draw[->,thick,blue!70!black] (0,0) -- (0.25,1.85) node[above]{$\vect n$};
+    \draw[->,thick] (0,0) -- (1.55,1.35) node[right]{$\vect v$};
+    \node[inkred] at (-1.75,0.65) {$(+)$};
+    \node[inkred] at (-0.2,-1.05) {$(-)$};
+    \node[font=\footnotesize] at (0,-1.5) {\rl{(ب)}};
+  \end{scope}
+\end{tikzpicture}

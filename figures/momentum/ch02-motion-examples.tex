@@ -1,0 +1,29 @@
+% How the relative position vector changes in motions (1), (2), (3)
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % (1) stretching along a line: only the length changes
+  \begin{scope}[shift={(0,0.6)}]
+    \fill (0,0) circle (1.4pt) node[above]{1};
+    \fill (1.4,0) circle (1.4pt) node[above]{2};
+    \draw[->,thick] (0,0) -- (1.4,0) node[pos=0.5,below]{$\Delta\vect r$};
+    \draw[->,thick,inkred] (1.4,0) -- (2.5,0) node[above,inkred]{$2'$};
+    \node[font=\footnotesize,align=center] at (1.2,-1.1) {\rl{نمونه‌ی حرکت (1)}\\ \rl{فقط طول تغییر می‌کند}};
+  \end{scope}
+  % (2) simple shear flow between plates: length and direction change
+  \begin{scope}[shift={(3.9,0)}]
+    \draw[thick] (0,0) -- (3.2,0); \draw[thick] (0,1.8) -- (3.2,1.8);
+    \fill[inkred!12] (0.8,0) -- (0.8,1.8) -- (2.6,1.8) -- cycle;
+    \foreach \y in {0.3,0.6,...,1.6} \draw[->,inkred!80!black,thin] (0.8,\y) -- ({0.8+1.8*\y/1.8},\y);
+    \draw[inkred,thick] (0.8,0) -- (2.6,1.8);
+    \draw[->,thick] (1.0,0.5) -- (1.0,1.3) node[left]{$\Delta\vect r$};
+    \draw[->,thick,inkred] (1.0,0.5) -- (1.55,1.3);
+    \node[font=\footnotesize,align=center] at (1.6,-0.5) {\rl{نمونه‌ی حرکت (2): جریان برشی ساده}\\ \rl{طول و جهت هر دو تغییر می‌کنند}};
+  \end{scope}
+  % (3) rigid rotation: only the direction changes
+  \begin{scope}[shift={(8.6,0.4)}]
+    \fill (0,0) circle (1.4pt);
+    \draw[->,thick] (0,0) -- (1.4,0) node[below]{$\Delta\vect r$};
+    \draw[->,thick,inkred] (0,0) -- (35:1.4) node[above,inkred]{$\Delta\vect r'$};
+    \draw[dashed,gray] (1.4,0) arc (0:60:1.4);
+    \node[font=\footnotesize,align=center] at (0.7,-0.9) {\rl{نمونه‌ی حرکت (3)}\\ \rl{فقط جهت تغییر می‌کند}};
+  \end{scope}
+\end{tikzpicture}

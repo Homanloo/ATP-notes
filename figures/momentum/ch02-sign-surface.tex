@@ -1,0 +1,12 @@
+% Surface element A with (+) and (−) sides, normal n and stress vector τ_n
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \begin{scope}[rotate=-35]
+    \fill[inkred!8] (-1.3,-0.8) rectangle (1.3,0.8);
+    \draw[thick,inkred] (-1.3,-0.8) rectangle (1.3,0.8);
+    \node[inkred] at (-0.55,-0.2) {\Large $A$};
+  \end{scope}
+  \draw[->,thick,inkred] (0,0) -- (1.0,1.45) node[above]{$\vect n$};
+  \draw[->,very thick,exmp] (0,0) -- (2.1,0.35) node[right]{$\vect\tau_n$};
+  \node at (-0.15,1.35) {$(+)$};
+  \node at (-0.4,-1.5) {$(-)$};
+\end{tikzpicture}

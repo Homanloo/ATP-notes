@@ -1,0 +1,33 @@
+% (a) axes on the inner cylinder;  (b) top view: the stress tau_r_theta at r = kappa R
+% is the force of the cylinder on the fluid; the fluid acts on the cylinder with -tau_r_theta (against the rotation)
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------- (a) ----------
+  \begin{scope}
+    \def\r{0.75}\def\e{0.18}
+    \draw[densely dashed,gray] (0,-0.5) -- (0,2.2);
+    \draw[thick] (-\r,0) -- (-\r,1.5);
+    \draw[thick] (\r,0) -- (\r,1.5);
+    \draw[thick] (0,1.5) ellipse ({\r} and {\e});
+    \draw[thick] (-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=\e];
+    \draw[->,thick] (0,2.3) -- (0,1.65) node[pos=0,above]{$z$};
+    \draw[->,thick] (0,0.9) -- (0.65,0.9) node[above]{$r$};
+    \node[font=\footnotesize] at (0,-1.0) {\rl{(الف)}};
+  \end{scope}
+  % ---------- (b) top view with the two forces ----------
+  \begin{scope}[shift={(4.2,0.75)}]
+    \fill[blue!5] (0,0) circle (1.65);
+    \draw[thick] (0,0) circle (1.65);
+    \fill[gray!20] (0,0) circle (0.8);
+    \draw[thick] (0,0) circle (0.8);
+    \draw[->,thick,inkred] (0.35,0) arc[start angle=0,end angle=280,radius=0.35];
+    \node[inkred,font=\footnotesize] at (0,-0.08) {$\Omega_i$};
+    \draw[->] (0,0) -- (0:1.65) node[pos=0.72,below,font=\footnotesize]{$r$};
+    % point on the inner surface at 90 deg
+    \fill (0,0.8) circle (1.3pt);
+    \draw[->,very thick,exmp] (0,0.8) -- (-0.75,0.8);
+    \node[exmp,above,font=\footnotesize] at (-0.55,0.86) {$\tau_{r\theta}$};
+    \draw[->,very thick,inkred] (0,0.8) -- (0.75,0.8);
+    \node[inkred,above,font=\footnotesize] at (0.55,0.86) {$-\tau_{r\theta}$};
+    \node[font=\footnotesize] at (0,-2.05) {\rl{(ب) نمای بالا}};
+  \end{scope}
+\end{tikzpicture}

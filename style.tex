@@ -1,0 +1,233 @@
+% =====================================================================
+%  style.tex — layout, fonts, boxes and notation macros (XeLaTeX)
+% =====================================================================
+
+% ---------- page layout ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,inner=2.7cm,outer=2.3cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\linespread{1.18}
+\setlength{\emergencystretch}{2.5em}
+
+% ---------- mathematics ----------
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{esvect}            % vector arrows: \vv{v}
+\usepackage{cancel}            % \cancelto{0}{...}
+\usepackage{mathrsfs}          % \mathscr{D}
+\numberwithin{equation}{chapter}
+\allowdisplaybreaks[2]
+
+% ---------- graphics ----------
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,
+                patterns,patterns.meta,shapes.geometric,positioning,3d,angles,quotes,
+                intersections,backgrounds,fadings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+% erf / erfc (Abramowitz & Stegun 7.1.26, |error| < 1.5e-7) — pgfmath has none built in
+\tikzset{declare function={
+  erft(\x)=1/(1+0.3275911*abs(\x));
+  erfpos(\x)=1-(0.254829592*erft(\x)-0.284496736*erft(\x)^2+1.421413741*erft(\x)^3
+              -1.453152027*erft(\x)^4+1.061405429*erft(\x)^5)*exp(-(\x)^2);
+  erf(\x)=(\x>=0) ? erfpos(\x) : -erfpos(\x);
+  erfc(\x)=1-erf(\x);
+}}
+
+% ---------- boxes, lists, tables ----------
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\usepackage{booktabs,array,tabularx}
+\usepackage{multicol}
+\usepackage{xcolor}
+\usepackage{footnote}          % \savenotes / \spewnotes
+
+% ---------- links (must precede xepersian) ----------
+\usepackage[hidelinks,bookmarksnumbered=true,bookmarksopen=true,pdfstartview=FitH]{hyperref}
+
+% ---------- Persian ----------
+\usepackage{xepersian}
+% Body font: B Nazanin if available (fonts/BNazanin.ttf + fonts/BNaznnBd.ttf, or installed on
+% the system); otherwise the bundled Vazirmatn. Headings: B Titr if available, else B Nazanin
+% Bold, else Vazirmatn ExtraBold. Nothing else in the document depends on the choice.
+\newcommand{\usevazirmatn}{%
+  \settextfont[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,
+    ItalicFont=*-Light,BoldItalicFont=*-SemiBold,Scale=0.96]{Vazirmatn}
+  \defpersianfont\headfont[Path=fonts/,Extension=.ttf,UprightFont=*-ExtraBold,BoldFont=*-ExtraBold]{Vazirmatn}
+  \defpersianfont\medfont[Path=fonts/,Extension=.ttf,UprightFont=*-Medium,BoldFont=*-Bold]{Vazirmatn}
+  \defpersianfont\lightfont[Path=fonts/,Extension=.ttf,UprightFont=*-Light,BoldFont=*-Medium]{Vazirmatn}}
+% B Titr for headings when available (file in fonts/ or installed), else the given fallback
+\newcommand{\titrorelse}[1]{%
+  \IfFileExists{fonts/BTitrBd.ttf}{\defpersianfont\headfont[Path=fonts/,Extension=.ttf,
+      UprightFont=BTitrBd,BoldFont=BTitrBd]{BTitrBd}}{%
+    \IfFontExistsTF{B Titr}{\defpersianfont\headfont{B Titr}}{#1}}}
+\IfFileExists{fonts/BNazanin.ttf}{%
+  % --- B Nazanin from files in fonts/ (BNazanin.ttf, BNaznnBd.ttf) ---
+  \linespread{1.32}
+  \settextfont[Path=fonts/,Extension=.ttf,UprightFont=BNazanin,BoldFont=BNaznnBd,
+    ItalicFont=BNaznnBd,BoldItalicFont=BNaznnBd,Scale=1.18]{BNazanin}
+  \defpersianfont\medfont[Path=fonts/,Extension=.ttf,UprightFont=BNazanin,BoldFont=BNaznnBd,Scale=1.18]{BNazanin}
+  \defpersianfont\lightfont[Path=fonts/,Extension=.ttf,UprightFont=BNazanin,BoldFont=BNaznnBd,Scale=1.18]{BNazanin}
+  \titrorelse{\defpersianfont\headfont[Path=fonts/,Extension=.ttf,UprightFont=BNaznnBd,
+      BoldFont=BNaznnBd,Scale=1.18]{BNaznnBd}}}{%
+\IfFontExistsTF{B Nazanin}{%
+  % --- B Nazanin installed on the system ---
+  \linespread{1.32}
+  \settextfont[ItalicFont=* Bold,BoldItalicFont=* Bold,Scale=1.18]{B Nazanin}
+  \defpersianfont\medfont[Scale=1.18]{B Nazanin}
+  \defpersianfont\lightfont[Scale=1.18]{B Nazanin}
+  \titrorelse{\defpersianfont\headfont[UprightFont=* Bold,BoldFont=* Bold,Scale=1.18]{B Nazanin}}}{%
+  % --- fallback: bundled Vazirmatn (open source) ---
+  \usevazirmatn}}
+\setlatintextfont[Extension=.otf,UprightFont=lmroman10-regular,BoldFont=lmroman10-bold,
+  ItalicFont=lmroman10-italic,BoldItalicFont=lmroman10-bolditalic]{lmroman10}
+
+% Characters the Persian font may lack (old B Nazanin has NO Latin letters, dashes, bullet, …):
+% XeTeX inter-character tokens switch them to the Latin font automatically, wherever they occur
+% (e.g. \text{Pa} inside math, «ناویر–استوکس», list bullets). bidi already uses classes for digits
+% and . - ; we close our group at every transition into those classes too.
+\makeatletter
+\newXeTeXintercharclass\atp@latinclass
+\newcount\atp@c
+\atp@c=`A \loop \XeTeXcharclass\atp@c\atp@latinclass \ifnum\atp@c<`Z \advance\atp@c\@ne \repeat
+\atp@c=`a \loop \XeTeXcharclass\atp@c\atp@latinclass \ifnum\atp@c<`z \advance\atp@c\@ne \repeat
+\@for\atp@ch:={"2013,"2014,"2022,"2026,"00B0,"007C,"00A7,"2018,"2019,"201C,"201D,"00D7}\do{%
+  \XeTeXcharclass\atp@ch\atp@latinclass}
+\def\atp@open{\begingroup\latinfont}
+\def\atp@close{\endgroup}
+\XeTeXinterchartoks 0 \atp@latinclass = {\atp@open}
+\XeTeXinterchartoks 4095 \atp@latinclass = {\atp@open}
+\XeTeXinterchartoks \atp@latinclass 0 = {\atp@close}
+\XeTeXinterchartoks \atp@latinclass 4095 = {\atp@close}
+\XeTeXinterchartoks \bidi@digits@charclass \atp@latinclass = {\atp@open}
+\XeTeXinterchartoks \bidi@sepmark@charclass \atp@latinclass = {\atp@open}
+\XeTeXinterchartoks \atp@latinclass \bidi@digits@charclass = {\atp@close}
+\XeTeXinterchartoks \atp@latinclass \bidi@sepmark@charclass = {\atp@close}
+\makeatother
+
+% ---------- colours used in the figures ----------
+\definecolor{inkred}{RGB}{176,30,40}
+\definecolor{supp}{RGB}{0,112,122}
+\definecolor{exmp}{RGB}{58,72,165}
+\definecolor{softgray}{RGB}{150,150,150}
+
+% ---------- headings ----------
+\makeatletter
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\@makechapterhead}[1]{%
+  \vspace*{0.5cm}{\parindent\z@\raggedleft
+   \ifnum\c@secnumdepth>\m@ne
+     {\headfont\fontsize{15}{18}\selectfont \@chapapp\ \thechapter}\par\vspace{0.2cm}%
+   \fi
+   {\headfont\fontsize{22}{30}\selectfont #1}\par
+   \vspace{0.25cm}\rule{\linewidth}{0.6pt}\par\nobreak\vspace{0.9cm}}}
+\renewcommand{\@makeschapterhead}[1]{%
+  \vspace*{0.5cm}{\parindent\z@\raggedleft
+   {\headfont\fontsize{22}{30}\selectfont #1}\par
+   \vspace{0.25cm}\rule{\linewidth}{0.6pt}\par\nobreak\vspace{0.9cm}}}
+\makeatother
+\usepackage{titlesec}
+\titleformat{\section}{\headfont\fontsize{14.5}{20}\selectfont}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\medfont\bfseries\fontsize{12.5}{17}\selectfont}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\medfont\bfseries\fontsize{11}{15}\selectfont}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.4em}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- running headers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\lightfont\leftmark}
+\fancyhead[LO]{\small\lightfont\rightmark}
+\renewcommand{\headrulewidth}{0.3pt}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\@chapapp\ \thechapter.\ #1}{}}\makeatother
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ \ #1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- captions ----------
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\renewcommand{\thefigure}{\mbox{\thechapter-\arabic{figure}}}
+\renewcommand{\thetable}{\mbox{\thechapter-\arabic{table}}}
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+% =====================================================================
+%  Boxes: one plain, print-friendly style
+% =====================================================================
+\tcbset{plainbox/.style={enhanced,breakable,sharp corners,boxrule=0.5pt,
+    colframe=black!55,colback=white,coltitle=black,colbacktitle=white,
+    titlerule=0.4pt,titlerule style=black!30,fonttitle=\medfont\bfseries\small,
+    left=3mm,right=3mm,top=2mm,bottom=2mm,toptitle=1mm,bottomtitle=1mm,
+    before skip=0.9em,after skip=0.9em,
+    before upper={\csname atp@mainfootnotes\endcsname}}}
+\makeatletter % box footnotes use the main footnote counter
+\def\atp@mainfootnotes{\def\@mpfn{footnote}\def\thempfn{\thefootnote}}
+\makeatother
+
+% \begin{supp}[title] — remark, intuition or mathematical reminder
+\newtcolorbox{supp}[1][]{plainbox,title={\ifx\relax#1\relax نکته\else #1\fi}}
+
+% \begin{workedex}[title] — numbered example
+\newcounter{wex}[chapter]
+\renewcommand{\thewex}{\thechapter-\arabic{wex}}
+\newtcolorbox{workedex}[1][]{plainbox,step=wex,
+  title={مثال \thewex\ifx\relax#1\relax\else :\ #1\fi}}
+
+% \begin{summary}[title] — end-of-chapter summary of key relations
+\newtcolorbox{summary}[1][]{plainbox,
+  title={خلاصه‌ی روابط\ifx\relax#1\relax\else :\ #1\fi}}
+
+% footnotes inside boxes go to the bottom of the page, numbered like the others
+\makeatletter
+\@for\atp@env:={supp,workedex,summary}\do{%
+  \expandafter\BeforeBeginEnvironment\expandafter{\atp@env}{\savenotes}%
+  \expandafter\AfterEndEnvironment\expandafter{\atp@env}{\spewnotes}}
+\makeatother
+
+% ---------- emphasis ----------
+\newcommand{\key}[1]{\textbf{#1}}                                  % key term
+\newcommand{\keyresult}[1]{\fbox{\ensuremath{\displaystyle #1}}}  % boxed key result
+
+% =====================================================================
+%  Notation macros (one place to change the look of every symbol)
+% =====================================================================
+\DeclareRobustCommand{\vect}[1]{\vv{#1}}                         % vector
+\DeclareRobustCommand{\tens}[1]{\underline{\underline{#1}}}      % 2nd-order tensor
+\DeclareRobustCommand{\uvec}[1]{\vv{\delta}_{#1}}                % unit vector  δ_x
+\DeclareRobustCommand{\unitT}{\tens{\delta}}                      % unit tensor  δ
+\DeclareRobustCommand{\grad}{\nabla}
+\DeclareRobustCommand{\divg}{\nabla\cdot}
+\DeclareRobustCommand{\curl}{\nabla\times}
+\DeclareRobustCommand{\T}{^{\mathsf T}}                           % transpose
+\DeclareRobustCommand{\DDt}{\frac{D}{Dt}}
+\DeclareRobustCommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\DeclareRobustCommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\DeclareRobustCommand{\od}[2]{\frac{d #1}{d #2}}
+\DeclareRobustCommand{\odd}[2]{\frac{d^2 #1}{d #2^2}}
+\DeclareRobustCommand{\Pm}{\mathcal{P}}                           % modified pressure
+\DeclareRobustCommand{\Rey}{\mathrm{Re}}
+\DeclareRobustCommand{\Sr}{\mathrm{Sr}}
+\DeclareRobustCommand{\Fr}{\mathrm{Fr}}
+\DeclareRobustCommand{\We}{\mathrm{We}}
+\DeclareRobustCommand{\order}{\mathcal{O}}
+\DeclareRobustCommand{\dV}{\,dV}
+\DeclareRobustCommand{\dS}{\,dS}
+\DeclareRobustCommand{\cte}{\text{cte}}
+\DeclareRobustCommand{\vx}{v_x}\DeclareRobustCommand{\vy}{v_y}\DeclareRobustCommand{\vz}{v_z}
+\DeclareRobustCommand{\vr}{v_r}\DeclareRobustCommand{\vth}{v_\theta}\DeclareRobustCommand{\vph}{v_\phi}
+\DeclareRobustCommand{\scaled}[1]{\tilde{#1}}
+\DeclareRobustCommand{\eng}[1]{\lr{#1}}                          % English term inside Persian text
+\DeclareRobustCommand{\term}[2]{#1 (\lr{#2})}                    % Persian term (English)
+
+% ---------- book references (always as footnotes) ----------
+% \bsl{3.6} -> footnote "BSL, §3.6."   \deen{5.2} -> footnote "Deen, §5.2."
+% Anything else: \footnote{\lr{BSL, Example 4.1-2; Deen, §5.9.}}
+\newcommand{\bsl}[1]{\footnote{\lr{BSL, §#1.}}}
+\newcommand{\deen}[1]{\footnote{\lr{Deen, §#1.}}}

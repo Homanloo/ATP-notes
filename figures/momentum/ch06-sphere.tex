@@ -1,0 +1,15 @@
+% A sphere released in a quiescent fluid: length scale R, velocity scale = terminal velocity
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[blue!5] (-3.0,-2.6) rectangle (3.2,1.4);
+  \filldraw[fill=white,draw=black,thick,pattern=north east lines,pattern color=gray] (0,0) circle (0.75);
+  \draw[thick] (0,0) circle (0.75);
+  \fill (0,0) circle (1.3pt);
+  \draw[->] (0,0) -- (0.75,0);
+  \node[above,fill=white,inner sep=1pt] at (0.4,0.04) {$R$};
+  \draw[->,gray] (1.05,0.3) -- (1.5,0.55);
+  \node[right,inkred,align=left] at (1.5,0.6) {\rl{طول مشخصه}\\ $\ell_0=R$};
+  \draw[->,very thick] (0,-0.95) -- (0,-2.1);
+  \node[right] at (0.08,-1.55) {$v_0=v_{\text{terminal}}$};
+  \node[left,inkred] at (-0.12,-1.55) {\rl{سرعت مشخصه}};
+  \node[font=\footnotesize,gray] at (-2.1,1.0) {\rl{سیال ساکن}};
+\end{tikzpicture}

@@ -1,0 +1,398 @@
+% =====================================================================
+%  Chapter 4 — Boundary conditions: kinematic condition, no-slip,
+%              interfacial stress balance with surface tension
+%  (Deen §5.7 and App. A.8;  BSL §2.1, §3.6)
+%  Sign convention: BSL (π = p δ + τ is a momentum flux). Deen's s(n) = n·σ = −π(n).
+% =====================================================================
+\chapter{شرایط مرزی}
+\label{ch:bc}
+
+% ---------------------------------------------------------------------
+\section{انواع شرط مرزی}
+\label{sec:bc-types}
+معادلات پیوستگی و حرکت (فصل~\ref{ch:eqchange}) معادلات دیفرانسیل جزئی‌اند و فقط وقتی جواب یکتا دارند که روی مرزهای ناحیه‌ی جریان شرط‌هایی مشخص شود.\footnote{\lr{BSL, §2.1 and 3.6; Deen, §5.7 and App.~A.8.}} مرز ممکن است دیواره‌ی جامد باشد یا \term{فصل مشترک}{interface} دو سیال. در این فصل این شرط‌ها از بقای جرم، مشاهده‌ی تجربی و بقای مومنتوم به دست می‌آیند.
+
+\subsection{شرط مرزی سینماتیکی}
+\label{sec:kinematic}
+\leavevmode\key{۱) شرط مرزی سینماتیکی} در فصل مشترک دو سیال (یا سیال و جامد) برقرار است. این شرط بر مبنای \emph{قانون بقای جرم} است و همواره برقرار است، و به \key{مولفه‌ی نرمال} سرعت مربوط می‌شود.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch04-interface-velocities}
+  \caption{فصل مشترک $S$ بین فاز $\rho$ (با سرعت $\vect u$) و فاز $\hat\rho$ (با سرعت $\hat{\vect u}$). $\vect n$ بردار یکه‌ی عمود بر فصل مشترک و $\vect u_I$ سرعت خود فصل مشترک است.}
+  \label{fig:bc-interface}
+\end{figure}
+
+دو فاز با چگالی‌های $\rho$ و $\hat\rho$ را در نظر می‌گیریم (شکل~\mbox{\ref{fig:bc-interface}}). جهت فصل مشترک در هر نقطه با بردار یکه‌ی عمود $\vect n$ بیان می‌شود و سرعت سیال در دو سمت آن $\vect u$ و $\hat{\vect u}$ است (در این بخش سرعت را با $\vect u$ نشان می‌دهیم). خود فصل مشترک هم ممکن است با سرعت $\vect u_I$ جابه‌جا شود. می‌خواهیم ببینیم بر مبنای اصل بقای جرم چه شرطی در فصل مشترک برقرار است. فصل مشترک ضخامت ندارد و جرم در آن انباشته نمی‌شود؛ پس شار جرمی که از یک سمت (نسبت به فصل مشترکِ متحرک) وارد آن می‌شود، باید از سمت دیگر خارج شود. موازنه‌ی جرم:
+\begin{equation}
+\rho\,(\vect u-\vect u_I)\cdot\vect n=\hat\rho\,(\hat{\vect u}-\vect u_I)\cdot\vect n
+\;\overset{\text{فرض}}{=}\;0
+\label{eq:interface-mass}
+\end{equation}
+تساوی اول همیشه برقرار است. صفر بودن آن یک \emph{فرض} است: \key{شار جرمی خالص از فصل مشترک صفر باشد}، یعنی هیچ جرمی از فصل مشترک عبور نکند (تبخیر، میعان، انحلال، جذب یا واکنش سطحی نداشته باشیم و انتقال جرم نفوذی هم از فصل مشترک صورت نگیرد). با این فرض:
+\[
+\Longrightarrow\;
+\begin{cases}
+\rho\,(\vect u-\vect u_I)\cdot\vect n=0\\[2pt]
+\hat\rho\,(\hat{\vect u}-\vect u_I)\cdot\vect n=0
+\end{cases}
+\;\Longrightarrow\;
+\begin{cases}
+(\vect u-\vect u_I)\cdot\vect n=0\\[2pt]
+(\hat{\vect u}-\vect u_I)\cdot\vect n=0
+\end{cases}
+\]
+\begin{equation}
+\Longrightarrow\quad
+\keyresult{\vect u\cdot\vect n=\hat{\vect u}\cdot\vect n=\vect u_I\cdot\vect n}
+\qquad\text{(شرط مرزی سینماتیکی)}
+\label{eq:kinematic}
+\end{equation}
+یعنی مولفه‌ی نرمال سرعت در عبور از فصل مشترک پیوسته است و با سرعت نرمال خود فصل مشترک برابر است: سیال نه از فصل مشترک عبور می‌کند و نه از آن جدا می‌شود.
+
+\subsection{شرط مرزی دینامیکی: عدم لغزش}
+\label{sec:noslip}
+\leavevmode\key{۲) شرط مرزی دینامیکی} بر مبنای \emph{مشاهدات تجربی} است و درباره‌ی \key{مولفه‌های مماسی} سرعت در فصل مشترک صحبت می‌کند. صفحه‌ای با بردار نرمال $\vect n$ در نظر می‌گیریم و فرض می‌کنیم سرعت سیال مجاور آن $\vect u$ باشد (شکل~\mbox{\ref{fig:bc-decomp}}). مولفه‌ی نرمال سرعت، بردار $(\vect u\cdot\vect n)\vect n$ است و مولفه‌ی مماسی آن از کم کردن مولفه‌ی نرمال از خود بردار به دست می‌آید: $\vect u-(\vect u\cdot\vect n)\vect n$.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch04-velocity-decomposition}
+  \caption{تجزیه‌ی سرعت سیال مجاور فصل مشترک به مولفه‌ی نرمال $(\vect u\cdot\vect n)\vect n$ و مولفه‌ی مماسی $\vect u-(\vect u\cdot\vect n)\vect n$.}
+  \label{fig:bc-decomp}
+\end{figure}
+
+طبق مشاهدات تجربی، در بسیاری از موارد دیده شده است که دو سیالی که با یکدیگر فصل مشترک دارند روی فصل مشترک \emph{سُر نمی‌خورند}. بنابراین باید مولفه‌ی مماسی سرعتشان یکسان باشد. این شرط را \term{شرط عدم لغزش}{no-slip} می‌نامند:
+\begin{equation}
+\keyresult{\vect u-(\vect u\cdot\vect n)\,\vect n=\hat{\vect u}-(\hat{\vect u}\cdot\vect n)\,\vect n}
+\qquad\text{(شرط عدم لغزش)}
+\label{eq:noslip}
+\end{equation}
+اگر سمت دیگر فصل مشترک \emph{جامد} باشد، $\hat{\vect u}=\vect u_{\text{solid}}$ و
+\[
+\vect u-(\vect u\cdot\vect n)\,\vect n=\vect u_{\text{solid}}-(\vect u_{\text{solid}}\cdot\vect n)\,\vect n .
+\]
+همراه با شرط سینماتیکی ($\vect u\cdot\vect n=\vect u_{\text{solid}}\cdot\vect n$) نتیجه می‌شود $\vect u=\vect u_{\text{solid}}$: سیالِ مجاور دیواره دقیقاً با سرعت دیواره حرکت می‌کند (برای دیواره‌ی ساکن $\vect u=\vect 0$).\bsl{2.1}
+
+بنابراین اگر فصل مشترک بین سیال و جامد باشد، از ۳ معادله (یکی شرط مرزی سینماتیکی و دو تا شرط عدم لغزش، برای دو جهت مماسی مستقل) می‌توان ۳ مجهول، یعنی ۳ مولفه‌ی سرعت سیال روی دیواره، را به دست آورد. ولی اگر فصل مشترک از نوع سیال–سیال باشد، نه تنها مولفه‌های سرعت یکی از فازها روی فصل مشترک
+مجهول است، بلکه مولفه‌های سرعت فاز دیگر هم در حالت کلی مجهول‌اند و معادلات بالا کافی نیستند. به شرایط مرزی دیگری هم احتیاج داریم که بر مبنای \key{تنش مولکولی} در فصل مشترک بیان می‌شوند. به اصطلاح می‌گوییم مولفه‌های بردار تنش مولکولی هم در فصل مشترک \emph{پیوستگی} دارند (برای فصل مشترک سیال–سیال). در بخش بعد به این شرط مرزی پرداخته می‌شود.
+
+\begin{supp}[معنای فیزیکی این دو شرط، و کِی برقرار نیستند؟]
+\textbf{شرط سینماتیکی} فقط بقای جرم است و تنها فرضش «عبور نکردن جرم» است. اگر شار جرمی خالص $\dot m$ (بر واحد سطح) از فصل مشترک بگذرد، رابطه‌ی \eqref{eq:interface-mass} به $\rho(\vect u-\vect u_I)\cdot\vect n=\hat\rho(\hat{\vect u}-\vect u_I)\cdot\vect n=\dot m$ تبدیل می‌شود و سرعت نرمال \emph{پرش} پیدا می‌کند. مثلاً در جوشش آب در $1\ \text{atm}$، نسبت چگالی مایع به بخار حدود $958/0.6\approx1600$ است؛ پس بخار با سرعتی حدود ۱۶۰۰ برابر سرعت نزدیک شدن مایع از سطح دور می‌شود.
+
+\textbf{شرط عدم لغزش} قانون فیزیکی بنیادی نیست، بلکه نتیجه‌ی تجربه است. توجیه مولکولی: مولکول‌های سیالِ چسبیده به دیواره بارها با ناهمواری‌های دیواره برخورد می‌کنند و مومنتوم مماسی‌شان را با آن مبادله می‌کنند، تا جایی که به طور متوسط سرعت دیواره را می‌گیرند. این توجیه وقتی ضعیف می‌شود که مسیر آزاد میانگین مولکول‌ها، $\lambda$، در برابر طول مشخصه‌ی جریان، $L$، کوچک نباشد، یعنی برای \term{عدد نادسن}{Knudsen} $\mathrm{Kn}=\lambda/L\gtrsim10^{-3}$ (گازهای رقیق، میکروکانال‌ها). در این حالت از \term{شرط لغزش ناویه}{Navier slip} استفاده می‌شود:
+\[
+u_t-u_{t,\text{wall}}=b\,\left.\pd{u_t}{n}\right|_{\text{wall}},
+\]
+که $b$ \emph{طول لغزش} است: برای گازها از مرتبه‌ی $\lambda$ (هوا در شرایط استاندارد: $\lambda\approx70\ \text{nm}$) و برای آب روی سطح آب‌گریز از مرتبه‌ی نانومتر تا ده‌ها نانومتر. چون $b$ بسیار کوچک است، لغزش فقط در مقیاس میکرو و نانو اهمیت دارد. یک استثنای دیگر \emph{خط تماس متحرک} است (جایی که سطح مایع–گاز روی جامد حرکت می‌کند): در آنجا عدم لغزش به تنش بی‌نهایت می‌انجامد و باید کمی لغزش موضعی مجاز دانست.
+
+\textbf{درباره‌ی نام‌گذاری:} در این متن شرط عدم لغزش «دینامیکی» نامیده شده است. در بسیاری از کتاب‌ها «شرط مرزی دینامیکی» به \emph{موازنه‌ی تنش} (بخش بعد) گفته می‌شود و شرط‌های سرعت (سینماتیکی و عدم لغزش) را با هم «سینماتیکی» می‌نامند. مهم محتوای شرط است، نه نامش.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{موازنه‌ی تنش در فصل مشترک}
+\label{sec:stress-balance}
+
+\subsection{حجم کنترل نازک دور فصل مشترک}
+حجم کنترل بسیار نازکی به شکل قرص (\eng{pillbox}) و به ضخامت $2\ell$ در نظر می‌گیریم که تکه‌ای از فصل مشترک به مساحت $S_I$ را در بر گرفته است: نیمی از آن در سیال ۱ و نیمی در سیال ۲ (شکل~\mbox{\ref{fig:pillbox}}).\footnote{\lr{Deen, §5.7 and Fig.~5-7.}} $\vect n$ بردار یکه‌ی عمود بر فصل مشترک است و از سیال ۱ به سمت سیال ۲ اشاره می‌کند. $C$ منحنی بسته‌ای است که از تقاطع فصل مشترک با مرز حجم کنترل به وجود می‌آید، $dC$ المان طول آن و $\vect t$ بردار یکه‌ی مماس بر آن است. $\vect m$ بردار یکه‌ای است که \emph{بر $C$ عمود و بر فصل مشترک مماس} است و رو به بیرون اشاره می‌کند ($\vect m=\vect t\times\vect n$).
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch04-pillbox}
+  \caption{حجم کنترل قرصی شکل به ضخامت $2\ell$ دور تکه‌ی $S_I$ از فصل مشترک (خط قرمز). $C$ محل تقاطع فصل مشترک با حجم کنترل است؛ $\vect m$ مماس بر فصل مشترک و عمود بر $C$ است.}
+  \label{fig:pillbox}
+\end{figure}
+
+می‌دانیم تغییر مومنتوم سیال در یک حجم کنترلِ ثابت، ناشی از ورود و خروج مومنتوم به همراه جریان سیال (سیستم باز، \eng{open}) و نیروهای وارد بر آن است. به جای نوشتن جمله‌های مربوط به انتقال جابجایی مومنتوم، موازنه را بر اساس \emph{مشتق مادی} می‌نویسیم؛ یعنی حجم کنترل $V(t)$ را دلخواه ولی همراه با سیال در نظر می‌گیریم. در این صورت سمت چپ، تغییر مومنتوم سیال برای ناظری است که با سرعت میدان جریان حرکت می‌کند و در سمت راست، نیروهای وارد شده ظاهر می‌شوند:
+\begin{equation}
+\int_{V(t)}\rho\,\frac{D\vect v}{Dt}\dV
+=\int_{V(t)}\rho\,\vect g\dV
+\;\overset{(*)}{-}\int_{S(t)}\vect\pi(\vect n)\dS
+\;+\oint_{C(t)}\gamma\,\vect m\,dC
+\label{eq:cv-mom}
+\end{equation}
+\begin{itemize}
+  \item $\rho\vect g$: نیروی حجمی (ثقل).
+  \item $\vect\pi(\vect n)\equiv\vect\pi_n=\vect n\cdot\tens\pi$: بردار تنش مولکولی (فشار به علاوه‌ی تنش ویسکوز) روی سطح $S(t)$ با نرمال خروجی $\vect n$؛ این جمله \emph{نیروی سطحی} است.
+  \item $\gamma$: \key{کشش سطحی} (نیرو بر واحد طول، $\text{N/m}$). $\gamma\,dC$ اندازه‌ی نیروی کششی است که به المان $dC$ وارد می‌شود، در جهت $\vect m$ (عمود بر منحنی مرزی $C$ و مماس بر فصل مشترک). فصل مشترک مثل یک پوسته‌ی کشیده رفتار می‌کند که لبه‌هایش را به بیرون می‌کشند.
+\end{itemize}
+
+\leavevmode\key{(*) چرا علامت منفی؟} بر اساس قراردادی که برای علامت در قانون تعمیم‌یافته‌ی ویسکوزیته‌ی نیوتن در نظر گرفتیم (قرارداد \lr{BSL}: $\tau_{xy}=-\mu\,dv_y/dx$؛ بخش~\ref{sec:sign})، $\vect\pi(\vect n)$ نیرویی است که سیالِ سمت $(-)$ به سیالِ سمت $(+)$ وارد می‌کند. چون $\vect n$ نرمال \emph{خروجی} است، سمت $(-)$ داخل حجم کنترل و سمت $(+)$ بیرون آن است؛ یعنی $\vect\pi(\vect n)$ نیروی سیالِ داخل حجم کنترل بر سیالِ خارج آن است. پس نیرویی که \emph{بر} حجم کنترل وارد می‌شود $-\vect\pi(\vect n)$ است.
+
+با تقسیم دو طرف بر مساحت $S$ (و ضرب و تقسیم جمله‌ی اول در $V$):
+\begin{equation}
+\frac VS\left[\frac1V\int_{V(t)}\left(\rho\frac{D\vect v}{Dt}-\rho\vect g\right)dV\right]
+=-\frac1S\int_{S(t)}\vect\pi_n\dS+\frac1S\oint_{C(t)}\gamma\,\vect m\,dC
+\label{eq:cv-mom-S}
+\end{equation}
+جمله‌ی $-\vect\pi_n$ نیرویی است که سیالِ خارج حجم کنترل بر سطح حجم کنترل وارد می‌کند.
+
+\subsection{حد \texorpdfstring{$\ell\to0$}{l -> 0}}
+اگر ضخامت حجم کنترل را به صفر میل دهیم:
+\[
+\ell\to0\;\Longrightarrow\;
+\lim_{\ell\to0}\frac VS=\lim_{\ell\to0}\order(\ell)=0
+\qquad\text{و}\qquad
+\left(\rho\frac{D\vect v}{Dt}-\rho\vect g\right)\;\to\;\text{مقدار محدود}.
+\]
+بنابراین
+\[
+\frac VS\left[\frac1V\int_{V(t)}\left(\rho\frac{D\vect v}{Dt}-\rho\vect g\right)dV\right]=0\times(\text{مقدار محدود})=0
+=-\frac1S\int_{S(t)}\vect\pi_n\dS+\frac1S\oint_{C(t)}\gamma\,\vect m\,dC .
+\]
+یعنی فصل مشترک «جرم ندارد»: نیروهای وارد بر آن باید در هر لحظه با هم موازنه باشند. همچنین وقتی $\ell$ را کوچک کنیم، نیرویی که از طرف سطوح جانبی (استوانه‌ای) به حجم کنترل وارد می‌شود قابل چشم‌پوشی است (مساحت این سطوح متناسب با $\ell$ است) و تنها به سطوح بالا و پایین آن نیرو وارد می‌شود. در این حد، وجه بالایی روی فصل مشترک و در سمت سیال ۲ قرار می‌گیرد و نرمال خروجی آن $\vect n$ است؛ وجه پایینی در سمت سیال ۱ است و نرمال خروجی آن $-\vect n$ (شکل~\mbox{\ref{fig:interface-normals}}). $S_I$ همان سطح فصل مشترک داخل حجم کنترل است (بدون سطوح جانبی). پس مسئله به صورت زیر درمی‌آید:
+\begin{equation}
+\keyresult{-\int_{S_I(t)}\Big[\vect\pi_{n}\big|_2+\vect\pi_{(-n)}\big|_1\Big]dS+\oint_{C(t)}\gamma\,\vect m\,dC=\vect 0}
+\label{eq:jump-pre}
+\end{equation}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch04-interface-normals}
+  \caption{فصل مشترک در حد $\ell\to0$: وجه بالایی حجم کنترل (خط‌چین) در سیال ۲ با نرمال خروجی $\vect n$ و وجه پایینی در سیال ۱ با نرمال خروجی $-\vect n$. $\vect m$ در دو انتها مماس بر فصل مشترک و رو به بیرون است.}
+  \label{fig:interface-normals}
+\end{figure}
+
+\leavevmode در این رابطه، $\vect\pi_n|_2$ نیرویی است که حجم کنترل (فصل مشترک) بر سیال ۲ وارد می‌کند؛ پس $-\vect\pi_n|_2$ نیروی سیال ۲ بر فصل مشترک است. به همین ترتیب $\vect\pi_{(-n)}|_1$ نیروی حجم کنترل بر سیال ۱ و $-\vect\pi_{(-n)}|_1$ نیروی سیال ۱ بر فصل مشترک است. بنابراین $-[\ldots]$ در \eqref{eq:jump-pre} مجموع نیروهایی است که دو سیال بر تکه‌ی فصل مشترک وارد می‌کنند.
+
+طبق قانون سوم نیوتن $\vect\pi(-\vect n)=-\vect\pi(\vect n)$. بنابراین:
+\begin{equation}
+-\int_{S_I(t)}\Big[\vect\pi(\vect n)\big|_2-\vect\pi(\vect n)\big|_1\Big]dS+\oint_{C(t)}\gamma\,\vect m\,dC=\vect 0
+\label{eq:jump-int}
+\end{equation}
+
+\begin{supp}[هر $\vect\pi(\vect n)$ نیروی کدام طرف بر کدام طرف است؟]
+\textbf{قاعده (\lr{BSL}):} در هر نقطه، $\vect\pi(\vect n)=\vect n\cdot\tens\pi$ نیروی بر واحد سطحی است که مادّه‌ی سمتِ \emph{مخالف} $\vect n$ (سمت $-$) بر مادّه‌ی سمتی که $\vect n$ به آن اشاره می‌کند (سمت $+$) وارد می‌کند. با $\vect n$ از سیال ۱ به سیال ۲:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{cl}
+\toprule
+کمیت & نیرو بر واحد سطح\\
+\midrule
+$\vect\pi(\vect n)|_2$ & فصل مشترک بر سیال ۲\\
+$-\vect\pi(\vect n)|_2$ & سیال ۲ بر فصل مشترک\\
+$\vect\pi(\vect n)|_1=-\vect\pi_{(-n)}|_1$ & سیال ۱ بر فصل مشترک\\
+$\vect\pi_{(-n)}|_1$ & فصل مشترک بر سیال ۱\\
+\bottomrule
+\end{tabular}
+\end{center}
+پس نیروی خالص دو سیال بر واحد سطح فصل مشترک برابر است با $-\vect\pi(\vect n)|_2+\vect\pi(\vect n)|_1=-[\vect\pi(\vect n)|_2-\vect\pi(\vect n)|_1]$.
+
+\textbf{کنترل سریع (سیال ساکن):} اگر $\tens\pi=p\,\unitT$ باشد، $-[\vect\pi(\vect n)|_2-\vect\pi(\vect n)|_1]=(p_1-p_2)\,\vect n$: سیال ۱ از پایین فصل مشترک را با فشار $p_1$ در جهت $+\vect n$ هل می‌دهد و سیال ۲ از بالا با $p_2$ در جهت $-\vect n$. درست همان چیزی که انتظار داریم.
+
+\textbf{مقایسه با \lr{Deen}:} \lr{Deen} بردار تنش $\vect s(\vect n)=\vect n\cdot\tens\sigma$ را به کار می‌برد که نیروی سمت $(+)$ بر سمت $(-)$ است. چون $\tens\sigma=-\tens\pi$، داریم $\vect s(\vect n)=-\vect\pi(\vect n)$ و رابطه‌ی $\int[\vect s(\vect n)|_2-\vect s(\vect n)|_1]dS+\oint\gamma\vect m\,dC=0$ در آن کتاب\footnote{\lr{Deen, Eq.~5.7-6.}} دقیقاً همان \eqref{eq:jump-int} است. علامت منفی پشت کروشه در این متن فقط از تغییر قرارداد می‌آید.
+\end{supp}
+
+\subsection{ابزار هندسی: گرادیان سطحی و انحنای متوسط}
+\label{sec:surface-geometry}
+در جبر برداری دو رابطه‌ی زیر وجود دارد که با آن‌ها انتگرال خطی کشش سطحی به انتگرال سطحی تبدیل می‌شود.\footnote{\lr{Deen, App.~A.8.}}
+
+\textbf{۱.} اگر میدان برداری $\vect a$ به شکل $\vect a=\vect n f$ نمایش داده شود ($f$ یک میدان اسکالر روی سطح $S$ با کانتور مرزی $C$)، \term{قضیه‌ی دیورژانس سطحی}{surface divergence theorem} می‌گوید:
+\begin{equation}
+\int_S\Big[\nabla_sf-f\,\vect n\,(\nabla_s\cdot\vect n)\Big]dS=\oint_C\vect m\,f\,dC,
+\qquad
+\nabla_s\equiv(\unitT-\vect n\vect n)\cdot\nabla=\nabla-\vect n\,(\vect n\cdot\nabla)
+\label{eq:surfdiv1}
+\end{equation}
+$\nabla_s$ را \key{گرادیان سطحی} می‌گویند؛ معنایش این است که وقتی روی سطح حرکت می‌کنیم، میدان $f$ چگونه تغییر
+می‌کند. به عبارت دیگر، از گرادیان معمولی، مولفه‌ی آن در جهت نرمال حذف شده است و $\nabla_sf$ همیشه مماس بر سطح است ($\vect n\cdot\nabla_sf=0$).
+
+\textbf{۲.} \key{انحنای متوسط} سطح برابر است با:
+\begin{equation}
+\mathcal H=-\tfrac12\,(\nabla_s\cdot\vect n)
+\label{eq:meancurv}
+\end{equation}
+بنابراین طبق (۱) و (۲) داریم:
+\begin{equation}
+\int_S\left(\nabla_sf+2\mathcal H\,\vect n\,f\right)dS=\oint_C\vect m\,f\,dC
+\label{eq:surfdiv2}
+\end{equation}
+
+\begin{supp}[گرادیان سطحی و انحنای متوسط، ملموس]
+\textbf{گرادیان سطحی.} روی صفحه‌ی $z=\text{const}$ با $\vect n=\uvec z$:
+$\nabla_s=\uvec x\,\partial_x+\uvec y\,\partial_y$؛ یعنی فقط مشتق در جهت عمود ($\partial_z$) حذف می‌شود. مثلاً اگر دما روی سطح آب $T(x,y)$ باشد، $\nabla_sT=(\partial_xT,\partial_yT,0)$.
+
+\textbf{محاسبه‌ی ساده‌ی $\mathcal H$.} اگر $\vect n$ را به صورت یک میدان برداری \emph{یکه} به بیرون از سطح هم ادامه دهیم، $\vect n\cdot[(\vect n\cdot\nabla)\vect n]=\tfrac12(\vect n\cdot\nabla)(\vect n\cdot\vect n)=0$ و در نتیجه $\nabla_s\cdot\vect n=\divg\vect n$. پس $\mathcal H=-\tfrac12\,\divg\vect n$ و کافی است یک دیورژانس معمولی بگیریم (شکل~\mbox{\ref{fig:curvature}}):
+\begin{itemize}
+  \item \textbf{کره به شعاع $R$}، $\vect n=\uvec r$ رو به بیرون: $\divg\uvec r=\frac1{r^2}\od{}{r}(r^2)=\frac2r$، پس $\nabla_s\cdot\vect n=\frac2R$ و $\mathcal H=-\dfrac1R$.
+  \item \textbf{استوانه به شعاع $R$}، $\vect n=\uvec r$ (استوانه‌ای) رو به بیرون: $\divg\uvec r=\frac1r\od{}{r}(r)=\frac1r$، پس $\mathcal H=-\dfrac1{2R}$.
+  \item \textbf{صفحه:} $\vect n$ ثابت است، پس $\mathcal H=0$.
+\end{itemize}
+در حالت کلی $2\mathcal H=-\left(\frac1{R_1}+\frac1{R_2}\right)$ که $R_1$ و $R_2$ شعاع‌های انحنای اصلی سطح‌اند (برای استوانه $R_1=R$ و $R_2=\infty$). نام «متوسط» از همین میانگین دو انحنا می‌آید.
+
+\textbf{قرارداد علامت.} $\mathcal H<0$ وقتی $\vect n$ از مرکز انحنای محلی \emph{دور} می‌شود (رو به سمت محدب) و $\mathcal H>0$ وقتی $\vect n$ به سمت مرکز انحنا است. اگر جهت $\vect n$ را برعکس کنیم، علامت $\mathcal H$ عوض می‌شود ولی حاصل‌ضرب $2\mathcal H\gamma\vect n$ تغییری نمی‌کند؛ پس نتیجه‌ی فیزیکی به انتخاب جهت $\vect n$ بستگی ندارد.
+\end{supp}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch04-curvature}
+  \caption{انحنای متوسط $\mathcal H=-\frac12\nabla_s\cdot\vect n$ برای $\vect n$ رو به بیرون: کره، استوانه و صفحه. در کره، $p_1$ فشار داخل و $p_2$ فشار بیرون است (مثال یانگ–لاپلاس در ادامه‌ی همین بخش).}
+  \label{fig:curvature}
+\end{figure}
+
+\subsection{شرط پرش تنش با کشش سطحی}
+\label{sec:jump}
+فرض می‌کنیم میدان مورد بحث، میدان کشش سطحی باشد: $f\equiv\gamma$. با قرار دادن \eqref{eq:surfdiv2} در \eqref{eq:jump-int}:
+\[
+-\int_{S_I(t)}\Big[\vect\pi(\vect n)\big|_2-\vect\pi(\vect n)\big|_1\Big]dS
++\int_{S_I(t)}\left(\nabla_s\gamma+2\mathcal H\,\vect n\,\gamma\right)dS=\vect 0 .
+\]
+چون حجم کنترل (و در نتیجه $S_I$) دلخواه است، انتگرال‌ده باید در هر نقطه صفر باشد:
+\begin{equation}
+\keyresult{-\Big[\vect\pi(\vect n)\big|_2-\vect\pi(\vect n)\big|_1\Big]+\nabla_s\gamma+2\mathcal H\,\gamma\,\vect n=\vect 0}
+\qquad\text{($\vect n$ از سیال ۱ به سیال ۲)}
+\label{eq:jump}
+\end{equation}
+این \key{شرط روی فصل مشترک با فرض وجود نیروهای کشش سطحی} است. معنای جمله‌ها:
+\begin{itemize}
+  \item $-[\vect\pi(\vect n)|_2-\vect\pi(\vect n)|_1]$: نیروهای تنش مولکولی که از سمت سیال ۲ و سیال ۱ بر فصل مشترک وارد می‌شوند.
+  \item $\nabla_s\gamma$: ناشی از \emph{تغییرات} کشش سطحی روی فصل مشترک. این جمله فقط وقتی ظاهر می‌شود که گرادیان کشش سطحی وجود داشته باشد، مثلاً به واسطه‌ی تغییر دما روی سطح یا تغییر غلظت مواد فعال سطحی (\eng{surfactant}). این جمله مماس بر سطح است.
+  \item $2\mathcal H\gamma\vect n$: فقط وقتی ظاهر می‌شود که کشش سطحی وجود داشته باشد \emph{و} سطح انحنا داشته باشد؛ مثل جریان‌هایی که در لوله‌های مویین دیده می‌شود. برای فصل مشترک با سطح صاف این جمله صفر است. این جمله عمود بر سطح است.
+\end{itemize}
+
+\begin{supp}[مولفه‌های نرمال و مماسی شرط پرش]
+تعریف‌ها: $\tau_{nn}\equiv\vect n\cdot\tens\tau\cdot\vect n$ و $\tau_{nt}\equiv\vect n\cdot\tens\tau\cdot\vect t$ ($\vect t$ هر بردار یکه‌ی مماس بر سطح). چون $\vect n\cdot\tens\pi\cdot\vect n=p+\tau_{nn}$ و $\vect n\cdot\tens\pi\cdot\vect t=\tau_{nt}$ (فشار مولفه‌ی مماسی ندارد) و $\vect n\cdot\nabla_s\gamma=0$:
+\begin{align}
+(p_1+\tau_{nn}|_1)-(p_2+\tau_{nn}|_2)&=-2\mathcal H\gamma &&\text{(نرمال: ضرب در $\vect n$)}
+\label{eq:jump-normal}\\
+\tau_{nt}|_2-\tau_{nt}|_1&=\vect t\cdot\nabla_s\gamma &&\text{(مماسی: ضرب در $\vect t$)}
+\label{eq:jump-tangential}
+\end{align}
+\begin{itemize}
+  \item انحنا فقط در موازنه‌ی \emph{نرمال} ظاهر می‌شود: جمله‌ی $-2\mathcal H\gamma$ را \term{فشار مویینگی}{capillary pressure} می‌نامند.
+  \item گرادیان کشش سطحی فقط در موازنه‌ی \emph{مماسی} ظاهر می‌شود. در سیال ساکن $\tens\tau=0$، پس \eqref{eq:jump-tangential} فقط با $\vect t\cdot\nabla_s\gamma=0$ برقرار است: \key{گرادیان کشش سطحی با سیال ساکن سازگار نیست و همیشه جریان ایجاد می‌کند.}
+  \item در کتاب \lr{Deen} همین روابط\footnote{\lr{Deen, Eqs.~5.7-9 and 5.7-10.}} با $\tau$ آن کتاب نوشته شده‌اند؛ چون $\tau_{\text{Deen}}=-\tau_{\text{BSL}}$، جای $|_1$ و $|_2$ در جمله‌های ویسکوز عوض شده است.
+\end{itemize}
+\end{supp}
+
+\begin{workedex}[معادله‌ی یانگ–لاپلاس: حباب یا قطره‌ی ساکن]
+حباب کروی به شعاع $R$ در یک مایع ساکن است. داخل حباب را سیال ۱ و مایع بیرون را سیال ۲ می‌گیریم؛ پس $\vect n=\uvec r$ رو به بیرون است (شکل~\mbox{\ref{fig:curvature}}).
+
+\textbf{۱. ساده‌سازی.} سیال ساکن است: $\tens\tau=0$، $\tens\pi=p\,\unitT$ و $\vect\pi(\vect n)=p\,\vect n$. کشش سطحی یکنواخت است: $\nabla_s\gamma=0$. تغییرات فشار هیدرواستاتیک در ابعاد حباب را فعلاً ناچیز می‌گیریم (در گام ۳ کنترل می‌شود). رابطه‌ی \eqref{eq:jump}:
+\[
+-\left[p_2\vect n-p_1\vect n\right]+2\mathcal H\gamma\,\vect n=\vect 0
+\quad\Longrightarrow\quad
+p_1-p_2=-2\mathcal H\gamma .
+\]
+
+\textbf{۲. انحنا.} برای کره با $\vect n$ رو به بیرون $\mathcal H=-1/R$:
+\[
+\keyresult{p_{\text{داخل}}-p_{\text{بیرون}}=\frac{2\gamma}{R}}\qquad\text{(معادله‌ی یانگ–لاپلاس)}
+\]
+فشار داخل حباب (یا قطره) بیشتر است؛ سطح خمیده مثل یک پوسته‌ی کشیده محتوای داخلش را می‌فشارد.
+
+\textbf{۳. عدد.} حباب هوا به \emph{قطر} $1\ \text{mm}$ در آب ($\gamma=0.072\ \text{N/m}$)، یعنی $R=5\times10^{-4}\ \text{m}$:
+\[
+\Delta p=\frac{2(0.072)}{5\times10^{-4}}=288\ \text{Pa}\approx0.0028\ \text{atm}.
+\]
+اختلاف فشار هیدرواستاتیک بین بالا و پایین حباب $\rho g(2R)=1000\times9.81\times10^{-3}\approx9.8\ \text{Pa}$ است، یعنی حدود ۳۰ برابر کوچک‌تر؛ پس فرض گام ۱ درست است و همین دلیل کروی بودن حباب‌های کوچک است (عدد باند $\rho gR^2/\gamma\approx0.03\ll1$). برای حباب به قطر $1\ \mu\text{m}$ همین رابطه $\Delta p\approx2.9\times10^5\ \text{Pa}\approx2.8\ \text{atm}$ می‌دهد؛ به همین دلیل حباب‌های بسیار ریز به سرعت در مایع حل می‌شوند.
+
+\textbf{۴. حالت‌های دیگر.} جت مایع استوانه‌ای به شعاع $R$ ($\mathcal H=-1/2R$): $p_{\text{داخل}}-p_{\text{بیرون}}=\gamma/R$. حباب صابون دو سطح مشترک (داخلی و بیرونی) دارد: $\Delta p=4\gamma/R$. سطح صاف: $\Delta p=0$.
+\end{workedex}
+
+\begin{supp}[جمله‌ی $\nabla_s\gamma$: جریان مارانگونی]
+کشش سطحی بیشتر مایعات با افزایش دما \emph{کم} می‌شود (برای آب $d\gamma/dT\approx-1.5\times10^{-4}\ \text{N/(m·K)}$) و با افزایش غلظت مواد فعال سطحی هم کم می‌شود. پس اختلاف دما یا غلظت در طول سطح، $\nabla_s\gamma\neq0$ ایجاد می‌کند. سطح مثل پوسته‌ای کشیده است که طرفِ پرکشش‌تر آن را به سمت خود می‌کشد: \key{سطح به سمت $\gamma$ بیشتر کشیده می‌شود} و مایع زیر سطح را با خود می‌برد. این جریان را \term{جریان مارانگونی}{Marangoni flow} (و اگر منشأ آن دما باشد، جریان \eng{thermocapillary}) می‌نامند. همان‌طور که در کادر قبل دیدیم، چنین سطحی هرگز نمی‌تواند ساکن بماند.
+
+\begin{center}
+\input{figures/momentum/ch04-marangoni}
+\end{center}
+\textbf{یک مثال کمّی.} لایه‌ی نازک مایعی به ضخامت $h$ روی صفحه‌ای افقی (شکل بالا). سیال ۱ مایع و سیال ۲ گاز است، $\vect n=\uvec y$ و سطح صاف است. از \eqref{eq:jump-tangential} با تنش ناچیز گاز:
+\[
+0-\tau_{yx}|_{\text{مایع}}=\od{\gamma}{x}
+\quad\Longrightarrow\quad
+\mu\left.\pd{v_x}{y}\right|_{y=h}=\od{\gamma}{x}.
+\]
+اگر گرادیان فشار در امتداد $x$ نداشته باشیم، پروفایل خطی است و سرعت سطح $v_s$ به دست می‌آید:
+\[
+v_x=\frac{y}{\mu}\,\od{\gamma}{x},\qquad v_s=v_x(h)=\frac{h}{\mu}\,\od{\gamma}{x}.
+\]
+برای آب با $h=1\ \text{mm}$ و اختلاف دمای $10\ \text{K}$ در طول $10\ \text{cm}$: $d\gamma/dx\approx1.5\times10^{-4}\times100=0.015\ \text{Pa}$ و $v_s\approx(10^{-3}\times0.015)/10^{-3}=1.5\ \text{cm/s}$، از سمت گرم به سمت سرد. (این فقط تخمین مرتبه‌ی بزرگی است؛ در ظرف بسته جریان برگشتی پروفایل را عوض می‌کند.)
+
+\textbf{اشک شراب.} الکل از لایه‌ی نازکِ مایع روی دیواره‌ی جام سریع‌تر از آب تبخیر می‌شود؛ پس این لایه آب بیشتری دارد و $\gamma$ آن از توده‌ی مایع بیشتر است. سطح، مایع را از توده (با $\gamma$ کم) به سمت دیواره (با $\gamma$ زیاد) بالا می‌کشد؛ مایع در بالا جمع می‌شود و به شکل «اشک» برمی‌گردد. نمونه‌های دیگر: سلول‌های همرفتی بنار–مارانگونی در لایه‌های نازکِ گرم‌شده از پایین، و کند شدن صعود حباب‌های آلوده به سورفکتانت (سورفکتانت در پشت حباب جمع می‌شود و $\nabla_s\gamma$ حاصل، با حرکت سطح مخالفت می‌کند و حباب مثل کره‌ی صلب رفتار می‌کند).
+\end{supp}
+
+\subsection{حالت بدون کشش سطحی: پیوستگی تنش}
+\label{sec:stress-continuity}
+اگر از نیروی کشش سطحی در فصل مشترک صرف نظر کنیم (یا سطح صاف و $\gamma$ یکنواخت باشد)، دو جمله‌ی آخر \eqref{eq:jump} حذف می‌شوند:
+\[
+\vect\pi(\vect n)\big|_2-\vect\pi(\vect n)\big|_1=\vect 0
+\quad\Longrightarrow\quad
+\vect\pi(\vect n)\big|_2=\vect\pi(\vect n)\big|_1 ,
+\]
+که در آن «نیروی تنش مولکولی = نیروی تنش ویسکوز + نیروی فشار ترمودینامیکی». با نوشتن بر اساس مولفه‌ها:
+\begin{equation}
+\Longrightarrow\;
+\begin{cases}
+\text{نرمال:} & \tau_{nn}|_1+p_1=\tau_{nn}|_2+p_2\\[3pt]
+\text{مماسی:} & \tau_{nt}|_1=\tau_{nt}|_2
+\end{cases}
+\label{eq:stress-continuity}
+\end{equation}
+$\tau_{nt}$ مقدار نیرویی (بر واحد سطح) است که در جهت بردار مماسی $\vect t$ بر سطحی وارد می‌شود که بردار نرمال آن $\vect n$ است. \key{این شرط پیوستگی مولفه‌های بردار تنش مولکولی با فرض صرف نظر کردن از نیروهای کشش سطحی است.} چون دو جهت مماسی مستقل وجود دارد، \eqref{eq:stress-continuity} در واقع سه معادله است؛ همان سه شرطی که برای فصل مشترک سیال–سیال کم داشتیم.\footnote{\lr{Deen, §5.7, Eqs.~5.7-3 and 5.7-4; BSL, §2.1.}}
+
+\begin{supp}[جدول شرایط مرزی پرکاربرد]
+\textbf{شمارش.} در هر نقطه‌ی مرز، برای سیال–جامد ۳ مجهول (سرعت سیال) و ۳ شرط داریم (۱ سینماتیکی + ۲ عدم لغزش). برای سیال–سیال ۶ مجهول ($3+3$) و ۶ شرط: ۱ سینماتیکی ($\vect u\cdot\vect n=\hat{\vect u}\cdot\vect n$) + ۲ عدم لغزش + ۳ موازنه‌ی تنش. اگر شکل فصل مشترک هم مجهول باشد (سطح آزاد)، شرط $\vect u\cdot\vect n=\vect u_I\cdot\vect n$ معادله‌ی اضافه برای تعیین حرکت آن است.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{>{\raggedleft\arraybackslash}p{3.0cm}XX}
+\toprule
+مرز & شرط سرعت & شرط تنش / سایر\\
+\midrule
+دیواره‌ی جامد ساکن & $\vect v=\vect 0$ (عدم لغزش + عدم نفوذ) & —\\
+دیواره‌ی جامد متحرک با سرعت $\vect V_w$ & $\vect v=\vect V_w$ & —\\
+سطح آزاد مایع–گاز (گاز ناچیز) & $\vect v\cdot\vect n=\vect u_I\cdot\vect n$؛ سطح صاف ثابت: $v_n=0$ & $\tau_{nt}=0$ و $p+\tau_{nn}=p_{\text{atm}}-2\mathcal H\gamma$ ($\vect n$ از مایع به گاز؛ سطح صاف: $\mathcal H=0$)\\
+فصل مشترک مایع–مایع & $\vect v|_1=\vect v|_2$ (هر سه مولفه) & $p+\tau_{nn}$ و $\tau_{nt}$ پیوسته \eqref{eq:stress-continuity}؛ با کشش سطحی: \eqref{eq:jump}\\
+صفحه‌ی تقارن & $v_n=0$ & $\tau_{nt}=0$، یعنی $\partial v_t/\partial n=0$\\
+محور لوله یا استوانه ($r=0$) & $v_z$ محدود (یا $dv_z/dr=0$) & $\tau_{rz}$ محدود\\
+دوردست ($r\to\infty$) & $\vect v\to\vect v_\infty$ (یا $\vect v\to\vect 0$) & $p\to p_\infty$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+شرط «محدود بودن» روی محور، جوابی مثل $\ln r$ یا $1/r$ را که در $r=0$ بی‌نهایت می‌شود حذف می‌کند (فصل~\ref{ch:solving}).
+\end{supp}
+
+\begin{workedex}[سطح آزاد فیلم ریزان: از شرط کلی تا $\tau_{xz}=0$ و $p=p_{\text{atm}}$]
+فیلم مایعی روی صفحه‌ی شیب‌دار به پایین می‌ریزد\bsl{2.2} (حل کامل در فصل~\ref{ch:solving}). مختصات \lr{BSL}: $x$ عمود بر صفحه و از سطح آزاد ($x=0$) به سمت دیواره ($x=\delta$)، $z$ در جهت جریان. جریان کاملاً توسعه‌یافته است: $\vect v=v_z(x)\,\uvec z$.
+
+\textbf{۱. انتخاب‌ها.} سیال ۱ را هوا ($x<0$) و سیال ۲ را مایع ($x>0$) می‌گیریم؛ پس $\vect n=\uvec x$ (از ۱ به ۲). سطح صاف است: $\mathcal H=0$. مایع خالص و هم‌دماست: $\nabla_s\gamma=0$. رابطه‌ی \eqref{eq:jump} به $\uvec x\cdot\tens\pi|_{\text{مایع}}=\uvec x\cdot\tens\pi|_{\text{هوا}}$ می‌رسد، یعنی سه معادله ($L$: مایع، $G$: گاز):
+\[
+x:\ \ p_L+\tau_{xx}|_L=p_G+\tau_{xx}|_G,\qquad
+y:\ \ \tau_{xy}|_L=\tau_{xy}|_G,\qquad
+z:\ \ \tau_{xz}|_L=\tau_{xz}|_G .
+\]
+
+\textbf{۲. هوا تقریباً تنشی وارد نمی‌کند.} ویسکوزیته‌ی هوا ($1.8\times10^{-5}\ \text{Pa·s}$) حدود ۵۰ بار کمتر از آب است و هوا تقریباً ساکن است؛ پس $\tau_{xz}|_G\approx0$، $\tau_{xx}|_G\approx0$ و $p_G=p_{\text{atm}}$.
+
+\textbf{۳. مایع.} $\tau_{xx}|_L=-2\mu\,\partial v_x/\partial x=0$ (چون $v_x=0$) و $\tau_{xz}|_L=-\mu\,dv_z/dx$. نتیجه:
+\[
+\keyresult{\tau_{xz}\big|_{x=0}=0\;\;\Longleftrightarrow\;\;\left.\od{v_z}{x}\right|_{x=0}=0,
+\qquad p\big|_{x=0}=p_{\text{atm}}}
+\]
+مولفه‌ی $y$ هم به $0=0$ تبدیل می‌شود. شرط سینماتیکی ($v_x=0$ روی سطح صاف و ساکن) خودبه‌خود برقرار است و روی دیواره، عدم لغزش $v_z(\delta)=0$ را می‌دهد. با همین دو شرط، پروفایل سهموی $v_z=\frac{\rho g\delta^2\cos\beta}{2\mu}\left[1-(x/\delta)^2\right]$ به دست می‌آید که بیشینه‌اش روی سطح آزاد است.
+
+\textbf{نکته.} اگر گاز با سرعت زیاد روی فیلم جریان داشته باشد (مثلاً جریان مخالف در برج دیواره‌خیس)، $\tau_{xz}|_G$ دیگر ناچیز نیست و باید از شرط کامل $\tau_{xz}|_L=\tau_{xz}|_G$ استفاده کرد؛ آن وقت جریان در دو فاز به هم وابسته می‌شود.
+\end{workedex}
+
+برمی‌گردیم به ادامه‌ی بحث: برای به دست آوردن میدان جریان، از \emph{ساده‌سازی معادلات تغییر} (فصل~\ref{ch:eqchange}) همراه با شرایط مرزی همین فصل استفاده می‌کنیم؛ این کار در فصل~\ref{ch:solving} انجام می‌شود.
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:bc}]
+\begin{align*}
+&\text{سینماتیکی (بدون انتقال جرم):} && \vect v\cdot\vect n\big|_1=\vect v\cdot\vect n\big|_2=\vect u_I\cdot\vect n\\
+&\text{عدم لغزش:} && (\unitT-\vect n\vect n)\cdot\vect v\big|_1=(\unitT-\vect n\vect n)\cdot\vect v\big|_2\\
+&\text{دیواره‌ی جامد:} && \vect v=\vect V_w,\qquad \vect v=\vect 0\ \text{(دیواره‌ی ساکن)}\\
+&\text{بردار تنش (\lr{BSL}):} && \vect\pi(\vect n)=\vect n\cdot\tens\pi\quad\text{(نیروی سمت منفی بر سمت مثبت)}\\
+&\text{شرط پرش ($\vect n$ از ۱ به ۲):} && -\big[\vect\pi(\vect n)|_2-\vect\pi(\vect n)|_1\big]+\nabla_s\gamma+2\mathcal H\gamma\,\vect n=\vect 0\\
+&\text{مولفه‌ی نرمال:} && (p_1+\tau_{nn}|_1)-(p_2+\tau_{nn}|_2)=-2\mathcal H\gamma\\
+&\text{مولفه‌ی مماسی:} && \tau_{nt}|_2-\tau_{nt}|_1=\vect t\cdot\nabla_s\gamma\\
+&\text{بدون کشش سطحی:} && p_1+\tau_{nn}|_1=p_2+\tau_{nn}|_2,\qquad \tau_{nt}|_1=\tau_{nt}|_2\\
+&\text{گرادیان سطحی:} && \nabla_s=(\unitT-\vect n\vect n)\cdot\nabla=\nabla-\vect n(\vect n\cdot\nabla)\\
+&\text{انحنای متوسط:} && \mathcal H=-\tfrac12\nabla_s\cdot\vect n\\
+&\text{($\vect n$ رو به بیرون):} && \mathcal H=-\tfrac1R\ \text{(کره)},\qquad \mathcal H=-\tfrac1{2R}\ \text{(استوانه)},\qquad \mathcal H=0\ \text{(صفحه)}\\
+&\text{دیورژانس سطحی:} && \textstyle\int_S\left(\nabla_sf+2\mathcal H\vect n f\right)dS=\oint_C\vect m f\,dC\\
+&\text{یانگ–لاپلاس:} && p_{\text{داخل}}-p_{\text{بیرون}}=\tfrac{2\gamma}{R}\ \text{(کره)},\qquad \tfrac{\gamma}{R}\ \text{(استوانه)}\\
+&\text{سطح آزاد صاف (گاز ناچیز):} && \tau_{nt}=0,\qquad p=p_{\text{atm}},\qquad \tau_{xz}|_{x=0}=0\ \text{(فیلم ریزان)}\\
+&\text{صفحه‌ی تقارن:} && v_n=0,\qquad \tau_{nt}=0\\
+&\text{محور ($r=0$):} && \text{$\vect v$ و $\tens\tau$ محدود}\\
+&\text{دوردست:} && \vect v\to\vect v_\infty,\qquad p\to p_\infty
+\end{align*}
+\end{summary}

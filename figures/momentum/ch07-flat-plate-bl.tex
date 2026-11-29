@@ -1,0 +1,29 @@
+% Boundary layer on a flat plate: delta(x) grows along the plate, "plug" flow outside it.
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\U{1.1}\def\X{4.2}
+  \pgfmathsetmacro{\DX}{0.6*sqrt(\X)}   % delta at the station x = X
+  % plate
+  \fill[gray!30] (0,-0.12) rectangle (6.4,0); \draw[thick] (0,-0.12) rectangle (6.4,0);
+  % approaching uniform flow
+  \foreach \y in {0.3,0.8,...,2.8}
+    \draw[->,thick] (-1.6,\y) -- ++(\U,0);
+  \node[font=\footnotesize] at (-1.05,3.15) {$v_\infty$};
+  % boundary-layer edge  delta(x) ~ sqrt(x)
+  \draw[thick,domain=0:6.4,samples=60,smooth] plot (\x,{0.6*sqrt(\x)});
+  \draw[gray!60!black] (2.0,{0.6*sqrt(2.0)}) -- (1.6,1.45) node[above,font=\footnotesize,text=black] {\rl{لبه‌ی لایه‌ی مرزی}};
+  % velocity profile at x = X
+  \foreach \y in {0.12,0.32,...,1.2}
+    \draw[->,inkred,thin] (\X,\y) -- ++({\U*erf(2.2*\y/\DX)},0);
+  \foreach \y in {1.5,1.9,...,2.8}
+    \draw[->,inkred,thin] (\X,\y) -- ++(\U,0);
+  \draw[inkred,thick] (\X,0) -- (\X,3.0);
+  \draw[inkred,thick,domain=0:\DX,samples=30,smooth] plot ({\X+\U*erf(2.2*\x/\DX)},\x) -- (\X+\U,3.0);
+  % labels
+  \draw[<->,thick] (\X-0.3,0) -- node[left] {$\delta(x)$} (\X-0.3,\DX);
+  \draw[<-,inkred] (\X+0.95,0.55) -- ++(0.8,0.1) node[right] {$v_x(x,y)$};
+  \node[inkred,font=\footnotesize,anchor=west] at (\X+1.3,2.65) {\lr{plug}};
+  \node[font=\footnotesize,anchor=west] at (\X+1.3,2.25) {\rl{جریان غیرلزج}};
+  \draw[->,inkred] (0,0) -- (0,0.7) node[above] {$y$};
+  \draw[->,inkred] (0,0) -- (0.7,0) node[above right=-1pt] {$x$};
+  \draw[<->] (0,-0.45) -- node[below] {$x$} (\X,-0.45);
+\end{tikzpicture}

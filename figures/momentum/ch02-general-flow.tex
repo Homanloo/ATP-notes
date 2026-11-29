@@ -1,0 +1,9 @@
+% An arbitrary 3-D flow field
+\begin{tikzpicture}[>=Stealth,font=\small,
+    x={(1cm,0cm)},y={(-0.55cm,-0.4cm)},z={(0cm,1cm)}]
+  \draw[->] (0,0,0) -- (2.8,0,0) node[right]{$x$};
+  \draw[->] (0,0,0) -- (0,2.4,0) node[below left]{$y$};
+  \draw[->] (0,0,0) -- (0,0,2.3) node[above]{$z$};
+  \foreach \s in {0,0.55,1.1}
+    \draw[->,thick,exmp] (0.4+\s,0.9,0.2) .. controls (1.0+\s,0.8,0.8) and (1.4+\s,0.3,1.2) .. (2.0+\s,-0.2,1.9);
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Lower plate driven with a prescribed velocity V0(t) (a "forced" problem);
+% inset: an example forcing V0(t) with time scale θ_I
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\W{4.2}\def\H{1.6}\def\t{0.12}
+  \filldraw[fill=gray!25,draw=black] (0,\H) rectangle (\W,\H+\t);
+  \filldraw[fill=gray!25,draw=black] (0,-\t) rectangle (\W,0);
+  \fill[blue!5] (0,0) rectangle (\W,\H);
+  \draw[->,very thick,inkred] (\W+0.15,-\t/2) -- ++(0.9,0) node[right]{$V_0(t)$};
+  \draw[<->] (3.3,0) -- (3.3,\H) node[midway,right]{$\ell_0$};
+  % inset: forcing function
+  \begin{scope}[shift={(7.0,0.15)},x=0.55cm,y=0.55cm]
+    \draw[->] (0,0) -- (5.6,0) node[below]{$t$};
+    \draw[->] (0,-0.2) -- (0,2.4) node[left]{$V_0$};
+    \draw[inkred,thick,domain=0:5.2,samples=60,smooth] plot (\x,{1.1+0.8*sin(360*\x/4)});
+    \draw[<->,gray] (0.0,2.15) -- (4.0,2.15) node[midway,above,font=\footnotesize,text=black]{$\sim\theta_I$};
+  \end{scope}
+\end{tikzpicture}

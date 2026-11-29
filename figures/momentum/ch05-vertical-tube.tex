@@ -1,0 +1,32 @@
+% Vertical tube: inlet pressure P0 at the top (z=0), P_L at z=L; z points down, h up  (BSL Ex. 3.6-1)
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\a{0.75}\def\H{4.2}
+  % tube walls
+  \fill[gray!8] (-\a,0) -- (-\a,-\H) -- (\a,-\H) -- (\a,0) -- cycle;
+  \draw[thick] (-\a,0) -- (-\a,-\H);
+  \draw[thick] (\a,0) -- (\a,-\H);
+  \draw[thick,fill=white] (0,0) ellipse ({\a} and 0.18);
+  % wavy cut at the bottom
+  \draw[thick] (-\a,-\H) .. controls (-0.35,-\H-0.22) and (0.0,-\H+0.12) .. (0.35,-\H-0.1)
+                         .. controls (0.55,-\H-0.18) .. (\a,-\H);
+  % parabolic profile (computed, v_z ∝ 1-(r/R)^2)
+  \begin{scope}[blue!70!black]
+    \foreach \x in {-0.6,-0.4,...,0.61}{
+      \pgfmathsetmacro{\u}{1.15*(1-(\x/\a)^2)}
+      \draw[->,thin] (\x,-1.7) -- ++(0,-\u);}
+    \draw[thick,domain=-\a:\a,samples=40,smooth] plot (\x,{-1.7-1.15*(1-(\x/\a)^2)});
+    \node[right,font=\footnotesize] at (\a+0.05,-2.5) {$v_z(r)$};
+  \end{scope}
+  % coordinates
+  \draw[->,thick,inkred] (0,0) -- (1.9,0) node[right]{$r$};
+  \draw[->,thick,inkred] (0,0) -- (0,-1.05) node[below left,inkred]{$z$};
+  \draw[->,thick] (0,0) -- (0,1.0) node[above]{$h$};
+  \node[left,font=\footnotesize] at (-0.1,0.75) {\rl{جهت $h$}};
+  % gravity
+  \draw[->,thick] (2.0,-0.5) -- (2.0,-1.4) node[right]{$\vect g$};
+  % pressures and length
+  \node[left] at (-\a-0.55,0.1) {$P_0$};
+  \node[left] at (-\a-0.55,-\H) {$P_L$};
+  \draw[<->] (-\a-0.3,0) -- node[left]{$L$} (-\a-0.3,-\H);
+  \draw[<->] (0,-\H+0.6) -- node[above,font=\footnotesize]{$R$} (\a,-\H+0.6);
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+% Side view of the interface in the limit l -> 0: fluid 1 below, fluid 2 above; n points into fluid 2
+% (outward normal of the top face), -n into fluid 1 (outward normal of the bottom face); m at the ends
+\begin{tikzpicture}[>=Stealth,font=\small,
+    declare function={yJ(\x)=-0.8*sin(\x*90/2.5);}]
+  \def\l{0.17}
+  \fill[exmp!7] (-3.7,1.9) -- (-3.7,0.8) -- (-2.5,0.8)
+        -- plot[domain=-2.5:2.5,samples=50] (\x,{yJ(\x)}) -- (3.7,-0.8) -- (3.7,1.9) -- cycle;
+  \fill[inkred!5] (-3.7,-1.9) -- (-3.7,0.8) -- (-2.5,0.8)
+        -- plot[domain=-2.5:2.5,samples=50] (\x,{yJ(\x)}) -- (3.7,-0.8) -- (3.7,-1.9) -- cycle;
+  % thin control volume (faces at +-l)
+  \draw[dashed,thin] plot[domain=-2.5:2.5,samples=50] (\x,{yJ(\x)+\l});
+  \draw[dashed,thin] plot[domain=-2.5:2.5,samples=50] (\x,{yJ(\x)-\l});
+  % interface
+  \draw[very thick,inkred] plot[domain=-2.5:2.5,samples=50] (\x,{yJ(\x)});
+  % ends of the control volume and m
+  \draw[thick] (-2.5,{0.8-0.3}) -- (-2.5,{0.8+0.3});
+  \draw[thick] (2.5,{-0.8-0.3}) -- (2.5,{-0.8+0.3});
+  \draw[->,thick] (-2.5,0.8) -- (-3.3,0.8) node[above]{$\vect m$};
+  \draw[->,thick] (2.5,-0.8) -- (3.3,-0.8) node[below]{$\vect m$};
+  % normals at the centre: local unit normal (0.449,0.894)
+  \fill (0,0) circle (1.5pt);
+  \draw[->,thick,blue!70!black] (0,0) -- (0.584,1.162) node[above]{$\vect n$};
+  \draw[->,thick,blue!70!black] (0,0) -- (-0.584,-1.162) node[below]{$-\vect n$};
+  \node[blue!70!black,font=\footnotesize,align=center] at (2.3,1.35)
+        {\rl{نرمال خروجیِ وجه بالایی}\\\rl{(در سیال ۲)}};
+  \node[blue!70!black,font=\footnotesize,align=center] at (-2.3,-1.35)
+        {\rl{نرمال خروجیِ وجه پایینی}\\\rl{(در سیال ۱)}};
+  % fluids
+  \node[exmp] at (2.75,0.25) {\rl{سیال ۲}};
+  \node[inkred] at (-2.75,-0.25) {\rl{سیال ۱}};
+\end{tikzpicture}

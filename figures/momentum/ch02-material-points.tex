@@ -1,0 +1,28 @@
+% Two material points: relative position vector at t and t+Δt  (Deen Fig. 5-1)
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \coordinate (O)  at (0,0);
+  \coordinate (P1) at (2.3,2.4);
+  \coordinate (P2) at (4.0,1.5);
+  % velocities and displacements
+  \coordinate (P1n) at ($(P1)+(0.15,1.25)$);   % 1 + v1 Δt
+  \coordinate (P2n) at ($(P2)+(0.75,0.95)$);   % 2 + v2 Δt
+  % position vectors
+  \draw[->,dashed,gray!70!black] (O) -- (P1) node[pos=0.55,above left]{$\vect r_1(t)$};
+  \draw[->,dashed,gray!70!black] (O) -- (P2) node[pos=0.55,below right]{$\vect r_2(t)$};
+  \fill (O) circle (1.3pt) node[below left]{$O$};
+  % relative vector at t
+  \draw[->,thick,inkred] (P1) -- (P2) node[pos=0.5,below left,inkred]{$\Delta\vect r(t)$};
+  % velocity vectors (black)
+  \draw[->,thick] (P1) -- ($(P1)+(0.06,0.55)$) node[left]{$\vect v_1$};
+  \draw[->,thick] (P2) -- ($(P2)+(0.32,0.42)$) node[right]{$\vect v_2$};
+  % displacements (green)
+  \draw[->,green!50!black,densely dashed] ($(P1)+(0.06,0.55)$) -- (P1n) node[pos=0.6,left]{$\vect v_1\Delta t$};
+  \draw[->,green!50!black,densely dashed] ($(P2)+(0.32,0.42)$) -- (P2n) node[pos=0.7,right]{$\vect v_2\Delta t$};
+  \draw[->,thick,green!50!black] (P1n) -- (P2n) node[pos=0.5,above right,green!40!black]{$\Delta\vect r(t+\Delta t)$};
+  % points
+  \fill[inkred] (P1) circle (1.6pt) node[below left,black]{1};
+  \fill[inkred] (P2) circle (1.6pt) node[below,black]{2};
+  \fill[green!50!black] (P1n) circle (1.4pt) node[above left,black]{$1'$};
+  \fill[green!50!black] (P2n) circle (1.4pt) node[above right,black]{$2'$};
+  \node[font=\footnotesize,text=softgray] at (6.2,0.6) {\rl{دو نقطه‌ی مادی ۱ و ۲}};
+\end{tikzpicture}

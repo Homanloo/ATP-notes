@@ -1,0 +1,68 @@
+% elementary 2-D potential flows. Streamlines psi = const (solid, with direction),
+% equipotentials phi = const (dashed). Convention of this chapter: v = grad(phi), F = phi + i psi.
+%  (a) uniform  F = v z          : psi = v y,                phi = v x
+%  (b) source   F = m/(2pi) ln z : psi = m theta/(2pi),      phi = m ln r/(2pi)
+%  (c) vortex   F = -iG/(2pi) ln z: psi = -G ln r/(2pi),     phi = G theta/(2pi)   (G>0: counter-clockwise)
+%  (d) doublet  F = lambda/z     : psi = -lambda sin(t)/r -> circles centred on the y-axis through O
+%                                   phi =  lambda cos(t)/r -> circles centred on the x-axis through O
+%      flow: right-to-left along the x-axis; upper circles clockwise, lower circles counter-clockwise.
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thick},
+    ep/.style={inkred!85!black,densely dashed,thin},
+    box/.style={gray!70,thin},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth}}}}]
+  \def\B{1.3}
+  % ---------------- (a) uniform flow ----------------
+  \begin{scope}[shift={(0,0)}]
+    \begin{scope}
+      \clip (-\B,-\B) rectangle (\B,\B);
+      \foreach \x in {-1,-0.5,0,0.5,1} \draw[ep] (\x,-\B) -- (\x,\B);
+      \foreach \y in {-1,-0.5,0,0.5,1} \draw[sl,arr=0.62] (-\B,\y) -- (\B,\y);
+    \end{scope}
+    \draw[box] (-\B,-\B) rectangle (\B,\B);
+    \node[below,align=center] at (0,-\B) {\rl{(الف) جریان یکنواخت}\\ $F=v_\infty z$};
+  \end{scope}
+  % ---------------- (b) source ----------------
+  \begin{scope}[shift={(3.3,0)}]
+    \begin{scope}
+      \clip (-\B,-\B) rectangle (\B,\B);
+      \foreach \r in {0.4,0.8,1.2} \draw[ep] (0,0) circle (\r);
+      \foreach \a in {0,30,...,330} \draw[sl,arr=0.62] (\a:0.1) -- (\a:1.9);
+    \end{scope}
+    \fill (0,0) circle (1.6pt);
+    \draw[box] (-\B,-\B) rectangle (\B,\B);
+    \node[below,align=center] at (0,-\B) {\rl{(ب) چشمه ($m>0$)}\\ $F=\dfrac{m}{2\pi}\ln z$};
+  \end{scope}
+  % ---------------- (c) line vortex ----------------
+  \begin{scope}[shift={(6.6,0)}]
+    \begin{scope}
+      \clip (-\B,-\B) rectangle (\B,\B);
+      \foreach \a in {0,30,...,330} \draw[ep] (\a:0.1) -- (\a:1.9);
+      \draw[sl,arr=0.10] (0,0) circle (0.4);
+      \draw[sl,arr=0.18] (0,0) circle (0.8);
+      \draw[sl,arr=0.30] (0,0) circle (1.2);
+    \end{scope}
+    \fill (0,0) circle (1.6pt);
+    \draw[box] (-\B,-\B) rectangle (\B,\B);
+    \node[below,align=center] at (0,-\B) {\rl{(ج) گردابه‌ی آزاد ($\Gamma>0$)}\\ $F=-\dfrac{i\Gamma}{2\pi}\ln z$};
+  \end{scope}
+  % ---------------- (d) doublet ----------------
+  \begin{scope}[shift={(9.9,0)}]
+    \begin{scope}
+      \clip (-\B,-\B) rectangle (\B,\B);
+      \foreach \a in {0.3,0.6,1.05} {
+        \draw[ep] (\a,0) circle (\a);
+        \draw[ep] (-\a,0) circle (\a);
+      }
+      \foreach \a in {0.3,0.6,1.05} {
+        % upper circles: clockwise (start at top point)
+        \draw[sl,arr=0.25] (0,2*\a) arc[start angle=90,end angle=-270,radius=\a];
+        % lower circles: counter-clockwise (start at bottom point)
+        \draw[sl,arr=0.25] (0,-2*\a) arc[start angle=-90,end angle=270,radius=\a];
+      }
+    \end{scope}
+    \fill (0,0) circle (1.6pt);
+    \draw[box] (-\B,-\B) rectangle (\B,\B);
+    \node[below,align=center] at (0,-\B) {\rl{(د) دوقطبی ($\lambda>0$)}\\ $F=\dfrac{\lambda}{z}$};
+  \end{scope}
+\end{tikzpicture}

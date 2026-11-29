@@ -1,0 +1,4 @@
+BNazanin.ttf, BNaznnBd.ttf, BTitrBd.ttf: "B Fonts" by Borna Rayaneh (freeware, early 2000s).
+Not open-source. Downloaded from the bfonts.zip bundle used by the persian-fonts-linux installer
+(github.com/fzerorubigd/persian-fonts-linux). If these files are removed, preamble/style.tex falls
+back automatically to the bundled Vazirmatn (SIL OFL).

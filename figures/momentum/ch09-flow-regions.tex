@@ -1,0 +1,43 @@
+% the three regions of a high-Re flow past a streamlined body.
+% Streamlines are the EXACT potential-flow streamlines past an ellipse (a=1.6, b=0.55),
+% obtained from the cylinder solution psi = (rho - rho0^2/rho) sin(eta) in the zeta-plane
+% and the Joukowski map z = zeta + c^2/zeta  (rho0 = (a+b)/2 = 1.075, c^2 = rho0 (a-rho0) = 0.564).
+% Parametrised by u = 180 - eta so that each curve is drawn in the flow direction (left to right).
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thin},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth}}}},
+    declare function={rz(\k,\u)=(\k/sin(\u)+sqrt((\k/sin(\u))^2+4*1.075^2))/2;}]
+  \def\cc{0.564}
+  \begin{scope}
+    \clip (-4.4,-1.8) rectangle (4.6,1.8);
+    % wake (gray)
+    \fill[gray!22] (1.5,0.17) .. controls (2.4,0.3) and (3.5,0.42) .. (4.6,0.5)
+                  -- (4.6,-0.5) .. controls (3.5,-0.42) and (2.4,-0.3) .. (1.5,-0.17) -- cycle;
+    % boundary layer: thin, growing downstream (exaggerated)
+    \fill[supp!30] plot[domain=0:360,samples=120,variable=\t]
+        ({(1.62+0.11*(1+cos(\t))/2)*cos(\t)},{(0.57+0.11*(1+cos(\t))/2)*sin(\t)}) -- cycle;
+    % streamlines (upper and lower halves)
+    \foreach \k in {0.3,0.68,1.1,1.6} {
+      \pgfmathsetmacro{\umin}{atan(\k/4.8)}
+      \pgfmathsetmacro{\umax}{180-\umin}
+      \draw[sl,arr=0.18] plot[domain=\umin:\umax,samples=160,variable=\u]
+        ({-(rz(\k,\u)+\cc/rz(\k,\u))*cos(\u)},{(rz(\k,\u)-\cc/rz(\k,\u))*sin(\u)});
+      \draw[sl,arr=0.18] plot[domain=\umin:\umax,samples=160,variable=\u]
+        ({-(rz(\k,\u)+\cc/rz(\k,\u))*cos(\u)},{-(rz(\k,\u)-\cc/rz(\k,\u))*sin(\u)});
+    }
+    \draw[sl,dashed] (-4.4,0) -- (-1.65,0);
+  \end{scope}
+  % body
+  \fill[gray!55,draw=black,thick] (0,0) ellipse (1.6 and 0.55);
+  % approach velocity
+  \draw[->,very thick] (-4.3,-1.25) -- (-3.3,-1.25) node[right]{$v_\infty$};
+  % labels
+  \node[align=center,font=\footnotesize] at (-2.9,2.3)
+     {\rl{ناحیه‌ی جریان پتانسیل}\\ \rl{(غیرلزج و غیرچرخشی)}};
+  \draw[->,supp!80!black,thick] (1.75,2.05) -- (0.98,0.6);
+  \node[font=\footnotesize,above] at (2.1,2.0) {\rl{لایه‌ی مرزی (لزج و چرخشی)}};
+  \draw[->,gray!60!black,thick] (3.7,-1.45) -- (3.1,-0.33);
+  \node[font=\footnotesize,below] at (3.7,-1.45) {\rl{دنباله (\lr{wake})}};
+  \draw[->,thin] (-0.85,-2.1) -- (-1.58,-0.1);
+  \node[font=\footnotesize] at (-0.1,-2.3) {\rl{نقطه‌ی سکون جلویی}};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% A smooth, monotonic function f(x) over an interval Δx and the chord slope Δf/Δx
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\W{4.4}\def\H{2.6}
+  % axes
+  \draw[->] (0,0) -- (\W+0.8,0) node[below]{$x$};
+  \draw[->] (0,0) -- (0,\H+0.6) node[left]{$f$};
+  % guide lines
+  \draw[densely dotted,gray] (\W,0) -- (\W,\H) -- (0,\H);
+  % the function: f = H [ x/W + 0.12 sin(2 pi x / W) ]   (smooth and monotonic)
+  \draw[inkred,thick,domain=0:\W,samples=80,smooth]
+    plot (\x,{\H*(\x/\W+0.12*sin(360*\x/\W))});
+  % chord
+  \draw[dashed,blue!70!black,thick] (0,0) -- (\W,\H);
+  % labels
+  \draw[<->] (0,-0.35) -- (\W,-0.35) node[midway,below]{$\Delta x$};
+  \draw[<->] (-0.35,0) -- (-0.35,\H) node[midway,left]{$\Delta f$};
+  \draw[->,blue!70!black] (2.6,1.45) -- (\W+0.5,1.15)
+     node[right,align=left]{\rl{شیب وتر} $=\dfrac{\Delta f}{\Delta x}$};
+\end{tikzpicture}

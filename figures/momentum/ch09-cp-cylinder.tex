@@ -1,0 +1,54 @@
+% pressure coefficient on the surface of a circular cylinder vs the angle beta
+% measured from the front stagnation point (beta = pi - theta; C_p depends on sin^2 only).
+% Solid: potential flow, C_p = 1 - 4 sin^2(beta)  (exact formula).
+% Dashed / dotted: SCHEMATIC (qualitative) shapes of measured distributions for subcritical
+% (laminar separation, Re ~ 1e4-1e5) and supercritical (turbulent separation, Re ~ 1e6) flow.
+% They are hand-drawn trends, not data.
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{axis}[width=12cm,
+    xmin=0,xmax=180,ymin=-3.65,ymax=1.95,
+    xtick={0,30,60,90,120,150,180},
+    ytick={-3,-2,-1,0,1},
+    height=7cm,
+    xlabel={$\beta=\pi-\theta\quad(^\circ)$},
+    ylabel={$C_p$},
+    ylabel style={rotate=-90},
+    grid=major,grid style={gray!18},
+    tick label style={font=\footnotesize},
+    clip=false]
+  \draw[gray!70] (axis cs:0,0) -- (axis cs:180,0);
+  % potential flow
+  \addplot[blue!70!black,very thick,domain=0:180,samples=181] {1-4*sin(x)^2};
+  % schematic subcritical (laminar separation near 80 deg)
+  \addplot[inkred,thick,dashed,smooth,tension=0.55] coordinates {
+    (0,1) (10,0.88) (20,0.55) (30,0.12) (40,-0.35) (50,-0.75) (60,-1.05)
+    (70,-1.2) (80,-1.2) (90,-1.17) (110,-1.18) (140,-1.2) (180,-1.2)};
+  % schematic supercritical (turbulent separation near 120 deg)
+  \addplot[exmp,thick,densely dotted,smooth,tension=0.55] coordinates {
+    (0,1) (15,0.72) (30,0.1) (45,-0.75) (60,-1.55) (75,-2.05) (85,-2.15)
+    (95,-1.95) (105,-1.45) (115,-0.85) (125,-0.45) (140,-0.33) (180,-0.33)};
+  % marks on the potential curve
+  \fill[blue!70!black] (axis cs:30,0) circle (1.6pt);
+  \fill[blue!70!black] (axis cs:150,0) circle (1.6pt);
+  \fill[blue!70!black] (axis cs:90,-3) circle (1.6pt);
+  \node[below,font=\footnotesize] at (axis cs:90,-3.04) {$C_{p,\min}=-3$};
+  \node[below left,font=\footnotesize,inner sep=1.5pt] at (axis cs:30,0) {$30^\circ$};
+  % separation marks (schematic)
+  \draw[inkred,thin] (axis cs:80,-1.2) -- (axis cs:80,-0.55) node[above,font=\footnotesize,fill=white,inner sep=1pt]{\rl{جدایش آرام}};
+  \draw[exmp,thin] (axis cs:120,-0.62) -- (axis cs:128,0.25) node[above,font=\footnotesize,fill=white,inner sep=1pt]{\rl{جدایش آشفته}};
+  % favourable / adverse
+  \draw[<->,gray!60!black] (axis cs:3,1.3) -- (axis cs:87,1.3)
+     node[midway,above,font=\footnotesize,text=black]{\rl{$d\Pm/d\beta<0$ (مطلوب)}};
+  \draw[<->,gray!60!black] (axis cs:93,1.3) -- (axis cs:177,1.3)
+     node[midway,above,font=\footnotesize,text=black]{\rl{$d\Pm/d\beta>0$ (نامطلوب)}};
+  % legend (manual, RTL-safe)
+  \begin{scope}[font=\footnotesize]
+    \draw[blue!70!black,very thick] (axis cs:4,-2.15) -- (axis cs:14,-2.15);
+    \node[right] at (axis cs:14,-2.15) {\rl{جریان پتانسیل}};
+    \draw[inkred,thick,dashed] (axis cs:4,-2.5) -- (axis cs:14,-2.5);
+    \node[right] at (axis cs:14,-2.5) {\rl{واقعی، زیربحرانی (کیفی)}};
+    \draw[exmp,thick,densely dotted] (axis cs:4,-2.85) -- (axis cs:14,-2.85);
+    \node[right] at (axis cs:14,-2.85) {\rl{واقعی، فوق‌بحرانی (کیفی)}};
+  \end{scope}
+\end{axis}
+\end{tikzpicture}

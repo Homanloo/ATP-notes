@@ -1,0 +1,30 @@
+% (a) distance of a surface point from the rotation axis = R sin(theta)
+% (b) reference plane z = 0: h measured opposite to g, so here h = z
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------- (a) ----------
+  \begin{scope}
+    \def\R{1.35}\def\th{40}
+    \draw[thick] (0,0) circle (\R);
+    \draw[->,thick] (0,0) -- (0,2.3) node[above]{$z$};
+    \draw[->,thick,inkred] (0.25,1.95) arc[start angle=0,end angle=290,x radius=0.25,y radius=0.08];
+    \node[right] at (0.3,2.05) {$\Omega$};
+    \draw[->,thick] (0,0) -- (2.4,0) node[below]{$y$};
+    \draw[->,thick] (0,0) -- (-1.35,-1.1) node[below left]{$x$};
+    \coordinate (S) at ({\R*sin(\th)},{\R*cos(\th)});
+    \draw[thick] (0,0) -- (S) node[pos=0.55,right=-1pt,font=\footnotesize]{$R$};
+    \draw[->,thick,inkred] (0,{\R*cos(\th)}) -- (S);
+    \fill (S) circle (1.4pt);
+    \draw (0,0.55) arc[start angle=90,end angle={90-\th},radius=0.55];
+    \node[font=\footnotesize] at ({0.78*sin(\th/2)},{0.78*cos(\th/2)}) {$\theta$};
+    \node[inkred,right] at ($(S)+(0.05,0.15)$) {$R\sin\theta$};
+    \node[font=\footnotesize,align=center] at (0.6,-2.0) {\rl{(الف) فاصله‌ی هر نقطه از سطح کره}\\ \rl{تا محور دوران (محور $z$)}};
+  \end{scope}
+  % ---------- (b) ----------
+  \begin{scope}[shift={(5.6,0.1)}]
+    \draw[thick] (-1.6,0) -- (1.6,0) node[right,font=\footnotesize]{$z=0$};
+    \draw[->,thick] (-0.9,0) -- (-0.9,1.1) node[above]{$z$};
+    \draw[->,thick] (0.8,0) -- (0.8,1.1) node[above]{$h$};
+    \draw[->,thick] (0,0) -- (0,-1.0) node[below]{$\vect g$};
+    \node[font=\footnotesize,align=center] at (0.2,-2.0) {\rl{(ب) $h$: فاصله از سطح مرجع در خلاف جهت $\vect g$}\\ \rl{در صفحه‌ی $xy$: $h=0$}};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+% =====================================================================
+%  Advanced Transport Phenomena — course notes (Persian)
+%  Build: make   (or: latexmk main.tex)
+% =====================================================================
+\documentclass[11pt,a4paper,twoside,openany]{book}
+\input{style}
+
+\begin{document}
+
+\frontmatter
+\input{front/title}
+\input{front/preface}
+\tableofcontents
+
+\mainmatter
+\input{momentum/ch01-introduction}
+
+\part{مکانیک سیالات (انتقال مومنتوم)}
+\input{momentum/ch02-stress-and-kinematics}
+\input{momentum/ch03-equations-of-change}
+\input{momentum/ch04-boundary-conditions}
+\input{momentum/ch05-solving-flow-problems}
+\input{momentum/ch06-scaling}
+\input{momentum/ch07-unsteady-flows}
+\input{momentum/ch08-stream-function-vorticity}
+\input{momentum/ch09-potential-flow}
+\input{momentum/ch10-boundary-layer}
+
+\appendix
+\input{back/math-primer}
+\input{back/glossary}
+
+\end{document}

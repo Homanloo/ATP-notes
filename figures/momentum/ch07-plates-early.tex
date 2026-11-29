@@ -1,0 +1,19 @@
+% Two plates a distance b0 apart; lower plate set in motion; at early times delta << b0.
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\B{2.0}\def\U{1.8}\def\D{0.5}\def\X{0.9}
+  \fill[blue!4] (0,0.12) rectangle (4.6,\B);
+  % plates
+  \fill[gray!30] (0,0) rectangle (4.6,0.12); \draw[thick] (0,0) rectangle (4.6,0.12);
+  \fill[gray!30] (0,\B) rectangle (4.6,\B+0.12); \draw[thick] (0,\B) rectangle (4.6,\B+0.12);
+  \draw[->,very thick,inkred] (4.75,0.06) -- ++(0.8,0) node[right] {$V_0$};
+  % gap
+  \draw[<->] (-0.3,0.12) -- node[left] {$b_0$} (-0.3,\B);
+  % thin early-time profile
+  \foreach \y in {0.06,0.16,...,0.5}
+    \draw[->,blue!70!black,thin] (\X,0.12+\y) -- ++({\U*erfc(2*\y/\D)},0);
+  \draw[blue!70!black,thick,domain=0:0.75,samples=30,smooth] plot ({\X+\U*erfc(2*\x/\D)},{0.12+\x});
+  \draw[<->,thick] (\X-0.3,0.12) -- (\X-0.3,0.12+\D);
+  \node[font=\footnotesize] at (\X-0.62,0.37) {$\delta$};
+  \node[font=\footnotesize,anchor=west] at (2.85,1.2) {$\delta\ll b_0$};
+  \node[font=\footnotesize,anchor=west] at (2.85,1.62) {\rl{لحظات اولیه}};
+\end{tikzpicture}

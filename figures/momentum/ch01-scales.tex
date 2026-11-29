@@ -1,0 +1,51 @@
+% Three levels of description: macroscopic / microscopic / molecular
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % ---- macroscopic: stirred tank
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick,exmp] (0,0) circle (1.25);
+    \draw[thick] (-0.75,0.55) -- (-0.75,-0.75) -- (0.75,-0.75) -- (0.75,0.55);
+    \draw[blue!60] (-0.75,0.35) -- (0.75,0.35);
+    \draw[thick] (0,0.95) -- (0,-0.35);
+    \draw[thick] (-0.3,-0.35) .. controls (-0.15,-0.2) and (0.15,-0.5) .. (0.3,-0.35);
+    \draw[->] (-0.45,0.95) -- (-0.45,0.6);
+    \draw[->] (0.45,-0.75) -- (0.45,-1.05);
+    \draw[dashed,red!70!black] (0.42,0.02) circle (0.2);
+    \node[above] at (0,1.3) {\lr{macro-balance eqs.}};
+    \node at (0,-1.65) {\rl{ماکروسکوپیک}};
+    \node[inkred] at (0,-2.05) {\lr{cm -- m}};
+  \end{scope}
+  % ---- microscopic: small cube with face arrows
+  \begin{scope}[shift={(4.6,0)}]
+    \draw[thick,exmp] (0,0) circle (1.25);
+    \draw[thick] (-0.35,-0.35) rectangle (0.25,0.25);
+    \draw[thick] (-0.35,0.25) -- (-0.15,0.42) -- (0.45,0.42) -- (0.25,0.25);
+    \draw[thick] (0.25,-0.35) -- (0.45,-0.18) -- (0.45,0.42);
+    \draw[->] (-0.95,-0.05) -- (-0.4,-0.05);
+    \draw[->] (0.5,0.05) -- (1.0,0.05);
+    \draw[->] (0.05,0.47) -- (0.05,1.0);
+    \draw[->] (-0.05,-0.95) -- (-0.05,-0.4);
+    \draw[->] (0.3,0.35) -- (0.75,0.8);
+    \node[above] at (0,1.3) {\lr{equations of change}};
+    \node at (0,-1.65) {\rl{میکروسکوپیک}};
+    \node[inkred] at (0,-2.05) {\lr{$\mu$m -- cm}};
+  \end{scope}
+  % ---- molecular
+  \begin{scope}[shift={(9.2,0)}]
+    \draw[thick,exmp] (0,0) circle (1.25);
+    \foreach \x/\y/\a in {-0.6/0.5/30,-0.1/0.75/200,0.45/0.55/120,0.75/0.05/250,
+                          -0.85/-0.1/80,-0.35/0.05/330,0.2/0.1/160,0.5/-0.5/45,
+                          -0.55/-0.6/300,0.0/-0.85/100,-0.1/-0.35/220,0.85/0.5/190}{
+      \draw (\x,\y) circle (0.12);
+      \draw[->,thin] (\x,\y) ++(\a:0.13) -- ++(\a:0.22);
+    }
+    \node[above] at (0,1.3) {\lr{molecular dynamics}};
+    \node at (0,-1.65) {\rl{مولکولی}};
+    \node[inkred] at (0,-2.05) {\lr{nm -- $\mu$m}};
+  \end{scope}
+  % ---- connecting arrows
+  \draw[->,red!70!black,thick] (0.65,0.15) to[bend left=30] (3.95,0.25);
+  \draw[->,red!70!black,thick] (4.95,0.3) to[bend left=30] (8.3,0.3);
+  % ---- course labels
+  \node[align=center,text=softgray,font=\footnotesize] at (0,-2.75) {\rl{درس شبیه‌سازی دینامیکی}};
+  \node[align=center,text=softgray,font=\footnotesize] at (4.6,-2.75) {\rl{درس پدیده‌های انتقال}};
+\end{tikzpicture}

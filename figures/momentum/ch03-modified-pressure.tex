@@ -1,0 +1,20 @@
+% Definition sketch of the modified pressure: reference plane h = 0, height h, position vector r,
+% gravity g = -g δ_z
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % reference plane and a level at height h
+  \draw[dashed] (-2.6,0) -- (2.8,0);
+  \node[font=\footnotesize,anchor=west] at (2.85,0) {\rl{صفحه‌ی مرجع ($h=0$)}};
+  \draw[thick] (-2.4,1.5) -- (0.4,1.5);
+  % origin and point P
+  \fill (0,0) circle (1.3pt) node[below right]{$O$};
+  \fill (-1.6,1.5) circle (1.6pt) node[above]{$P$};
+  \draw[->,dashed,thick] (0,0) -- (-1.57,1.47);
+  \node at (-0.55,0.95) {$\vect r$};
+  % height h
+  \draw[<->] (-2.2,0) -- (-2.2,1.5) node[midway,left]{$h$};
+  % z axis
+  \draw[->,thick] (1.6,0) -- (1.6,1.5) node[above]{$z$};
+  % gravity
+  \draw[->,very thick,inkred] (0.8,-0.15) -- (0.8,-1.35);
+  \node[inkred,anchor=west] at (0.9,-1.0) {$\vect g=-g\,\uvec z$};
+\end{tikzpicture}

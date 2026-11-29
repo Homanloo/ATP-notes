@@ -1,0 +1,30 @@
+% Planar flow around a long rectangular block; velocity components at a point
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thick},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position 0.5 with {\arrow{Stealth}}}},
+    declare function={bump(\x)=exp(-((\x-2.7)/1.25)^2);}]
+  % block (cross-section of a long block, axis along z)
+  \fill[gray!25] (1.75,-0.42) rectangle (3.65,0.42);
+  \draw[thick] (1.75,-0.42) rectangle (3.65,0.42);
+  % streamlines: upper half and its mirror image
+  \foreach \hh/\bb in {0.62/0.30,1.02/0.20,1.42/0.11} {
+    \draw[sl,arr] plot[domain=0:5.6,samples=90] (\x,{\hh+\bb*bump(\x)});
+    \draw[sl,arr] plot[domain=0:5.6,samples=90] (\x,{-\hh-\bb*bump(\x)});
+  }
+  % dividing streamline (stagnation line)
+  \draw[sl] (0,0) -- (1.75,0);
+  \draw[sl] (3.65,0) -- (5.6,0);
+  % incoming flow
+  \foreach \y in {-1.2,-0.6,0.6,1.2} \draw[->,thick] (-0.75,\y) -- (-0.2,\y);
+  % coordinate axes (red)
+  \draw[->,inkred,thick] (-0.75,1.85) -- (-0.1,1.85) node[right]{$x$};
+  \draw[->,inkred,thick] (-0.75,1.85) -- (-0.75,2.45) node[above]{$y$};
+  % velocity at a point of a streamline (on the rising part)
+  \pgfmathsetmacro{\px}{1.55}
+  \pgfmathsetmacro{\py}{1.02+0.20*exp(-((1.55-2.7)/1.25)^2)}
+  \fill[inkred] (\px,\py) circle (1.3pt);
+  \draw[->,inkred,thick] (\px,\py) -- ++(0.75,0) node[right,font=\footnotesize]{$v_x$};
+  \draw[->,inkred,thick] (\px,\py) -- ++(0,0.42) node[above,font=\footnotesize]{$v_y$};
+  \draw[->,inkred,very thick] (\px,\py) -- ++(0.75,0.42) node[above right=-2pt,font=\footnotesize]{$\vect v$};
+  \node[font=\footnotesize] at (2.7,0) {$v_z=0$};
+\end{tikzpicture}

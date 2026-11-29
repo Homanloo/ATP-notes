@@ -1,0 +1,38 @@
+% "Similar solutions": profiles at three times (PDE) collapse onto one curve (ODE) when y is scaled
+% with the penetration depth.  Drawn from the exact solution
+% v_x/V0 = erfc(y / sqrt(4 nu t)) for water (nu = 1e-6 m^2/s) at t = 1, 4, 16 s:  sqrt(4 nu t) = 2 sqrt(t) mm.
+\begin{tikzpicture}
+  \pgfplotsset{every axis/.append style={
+      width=5.3cm,height=5.8cm,xmin=0,xmax=1.05,
+      xtick={0,0.5,1},grid=major,grid style={gray!18},
+      tick label style={font=\scriptsize},label style={font=\small}}}
+  % ---- left panel: v_x(y,t), several times
+  \begin{axis}[name=lpanel,ymin=0,ymax=20,ytick={0,10,20},
+      xlabel={$v_x/V_0$},ylabel={$y\ [\text{mm}]$},
+      extra y ticks={4,8,16},extra y tick labels={$\delta_1$,$\delta_2$,$\delta_3$},
+      extra y tick style={grid=major,grid style={gray!60,densely dashed},
+        tick label style={font=\footnotesize}},
+      title={\lr{PDE}: $v_x(y,t)$},title style={font=\small}]
+    \addplot[blue!70!black,thick,domain=0:20,samples=90,variable=\s] ({erfc(\s/2)},{\s});
+    \addplot[inkred,thick,domain=0:20,samples=90,variable=\s] ({erfc(\s/4)},{\s});
+    \addplot[supp,thick,domain=0:20,samples=90,variable=\s] ({erfc(\s/8)},{\s});
+    \node[blue!70!black,font=\footnotesize] at (axis cs:0.25,2.5) {$t_1$};
+    \node[inkred,font=\footnotesize] at (axis cs:0.33,4.15) {$t_2$};
+    \node[supp,font=\footnotesize] at (axis cs:0.27,9.0) {$t_3$};
+  \end{axis}
+  % ---- right panel: one curve in the similarity variable (labels on the right side)
+  \begin{axis}[name=rpanel,at={(lpanel.east)},xshift=2.6cm,anchor=west,
+      ymin=0,ymax=2.5,ytick={0,0.5,...,2.5},
+      yticklabel pos=right,ylabel near ticks,
+      xlabel={$v_x/V_0$},ylabel={$\eta=y/\sqrt{4\nu t}$},
+      title={\lr{ODE}: $\phi(\eta)$},title style={font=\small}]
+    \addplot[black,thick,domain=0:2.5,samples=80,variable=\s] ({erfc(\s)},{\s});
+    \addplot[blue!70!black,only marks,mark=o,mark size=1.8pt,domain=0.15:2.35,samples=8,variable=\s] ({erfc(\s)},{\s});
+    \addplot[inkred,only marks,mark=square,mark size=1.6pt,domain=0.3:2.2,samples=6,variable=\s] ({erfc(\s)},{\s});
+    \addplot[supp,only marks,mark=triangle,mark size=2.0pt,domain=0.05:2.05,samples=5,variable=\s] ({erfc(\s)},{\s});
+  \end{axis}
+  % ---- arrow between the panels
+  \draw[-{Stealth},double,thick] ($(lpanel.east)+(0.4,-0.3)$) -- ($(rpanel.west)+(-0.4,-0.3)$);
+  \node[align=center,font=\footnotesize] at ($(lpanel.east)!0.5!(rpanel.west)+(0,0.45)$)
+       {\rl{مقیاس کردن $y$}\\[-1pt]\rl{با عمق نفوذ}};
+\end{tikzpicture}

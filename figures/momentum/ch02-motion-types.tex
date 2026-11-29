@@ -1,0 +1,43 @@
+% The four kinds of local motion of a fluid element
+\begin{tikzpicture}[>=Stealth,font=\small,
+    orig/.style={thick},
+    moved/.style={thick,inkred,dashed}]
+  \def\s{1.3}
+  % (1) dilatation
+  \begin{scope}[shift={(0,0)}]
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[moved] (-0.35,-0.35) rectangle (\s+0.35,\s+0.35);
+    \foreach \a in {0,90,180,270} \draw[->,inkred] ($(\s/2,\s/2)+(\a:0.3)$) -- ($(\s/2,\s/2)+(\a:1.0)$);
+    \node[inkred] at (\s/2,\s+0.75) {(1)};
+    \node[align=center,font=\footnotesize] at (\s/2,-0.85) {\rl{اتساع}\\ \lr{(dilatation)}};
+  \end{scope}
+  % (2) shear
+  \begin{scope}[shift={(3.1,0)}]
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[moved] (0,0) -- (\s,0) -- (\s+0.55,\s) -- (0.55,\s) -- cycle;
+    \draw[->,inkred] (0.3,\s+0.15) -- (1.1,\s+0.15);
+    \node[inkred] at (\s/2+0.25,\s+0.75) {(2)};
+    \node[align=center,font=\footnotesize] at (\s/2+0.2,-0.85) {\rl{حرکت برشی}\\ \rl{(حجم ثابت)}};
+  \end{scope}
+  % (3) rigid rotation
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[moved,rotate around={25:(\s/2,\s/2)}] (0,0) rectangle (\s,\s);
+    \draw[->,inkred] ($(\s/2,\s/2)+(60:1.0)$) arc (60:105:1.0);
+    \node[inkred] at (\s/2,\s+0.75) {(3)};
+    \node[align=center,font=\footnotesize] at (\s/2,-0.85) {\rl{چرخش محض}\\ \rl{(صلب)}};
+  \end{scope}
+  % (4) translation
+  \begin{scope}[shift={(9.1,0)}]
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[moved] (0.7,0) rectangle (\s+0.7,\s);
+    \foreach \y in {0.3,0.65,1.0} \draw[->,inkred] (\s-0.3,\y) -- (\s+0.6,\y);
+    \node[inkred] at (\s/2+0.35,\s+0.75) {(4)};
+    \node[align=center,font=\footnotesize] at (\s/2+0.35,-0.85) {\rl{حرکت انتقالی}\\ \rl{(صلب)}};
+  \end{scope}
+  % braces
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},thick,supp] (-0.4,-1.45) -- (4.95,-1.45)
+     node[midway,below=7pt,font=\footnotesize,text=supp]{\rl{همراه با تغییر شکل}};
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror},thick,supp] (5.9,-1.45) -- (11.1,-1.45)
+     node[midway,below=7pt,font=\footnotesize,text=supp]{\rl{بدون تغییر شکل}};
+\end{tikzpicture}

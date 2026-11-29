@@ -1,0 +1,20 @@
+% Interface S between phase (rho, u) and phase (rho-hat, u-hat); unit normal n, interface velocity u_I
+\begin{tikzpicture}[>=Stealth,font=\small,
+    declare function={yS(\x)=-0.8*tanh(0.8*\x);}]
+  % the two phases
+  \fill[exmp!7] (-3.3,2.0) -- plot[domain=-3.3:3.3,samples=60] (\x,{yS(\x)}) -- (3.3,2.0) -- cycle;
+  \fill[inkred!5] (-3.3,-2.0) -- plot[domain=-3.3:3.3,samples=60] (\x,{yS(\x)}) -- (3.3,-2.0) -- cycle;
+  \node[exmp] at (2.45,1.55) {\rl{فاز}~$\hat\rho$};
+  \node[inkred] at (2.1,-1.5) {\rl{فاز}~$\rho$};
+  % interface
+  \draw[very thick,inkred] plot[domain=-3.3:3.3,samples=60] (\x,{yS(\x)}) node[right]{$S$};
+  % velocities at the point P = (0,0); local normal (0.539,0.842)
+  \fill (0,0) circle (1.6pt);
+  \draw[->,thick,blue!70!black] (0,0) -- (0.81,1.26) node[above]{$\vect n$};
+  \draw[->,thick] (0,0) -- (1.95,0.72) node[right]{$\hat{\vect u}$};
+  \draw[->,thick] (-0.75,-1.45) -- (0,0);
+  \node[left] at (-0.75,-1.35) {$\vect u$};
+  % interface velocity at another point (only its normal part matters)
+  \fill (-1.4,0.646) circle (1.4pt);
+  \draw[->,thick,dashed,inkred] (-1.4,0.646) -- ++(-0.3,0.85) node[above]{$\vect u_I$};
+\end{tikzpicture}

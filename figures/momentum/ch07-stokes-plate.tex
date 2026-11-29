@@ -1,0 +1,27 @@
+% Semi-infinite fluid above a plate that is suddenly pulled with V0 (BSL Fig. 4.1-1).
+% The profile is the true solution v_x/V0 = erfc(2y/delta), delta = 4 sqrt(nu t).
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\U{2.4}\def\D{1.6}\def\X{1.2}
+  % fluid (semi-infinite)
+  \fill[blue!4] (0,0.12) rectangle (7.0,3.1);
+  \draw[gray!50,densely dashed] (0,3.1) -- (7.0,3.1);
+  \node[gray!50!black,font=\footnotesize] at (5.4,2.75) {\rl{سیال تا $y\to\infty$ ادامه دارد}};
+  % plate
+  \fill[gray!30] (0,0) rectangle (7.0,0.12);
+  \draw[thick] (0,0) rectangle (7.0,0.12);
+  \draw[->,very thick] (7.15,0.06) -- ++(0.9,0) node[right] {$V_0$};
+  % axes
+  \draw[->,inkred] (\X,0.12) -- (\X,3.35) node[above] {$y$};
+  \draw[->,inkred] (\X,0.12) -- (\X+0.55,0.12) node[below,yshift=-1pt] {$x$};
+  % velocity profile (erfc)
+  \foreach \y in {0.15,0.35,...,1.6}
+    \draw[->,blue!70!black,thin] (\X,0.12+\y) -- ++({\U*erfc(2*\y/\D)},0);
+  \draw[blue!70!black,thick,domain=0:2.4,samples=50,smooth] plot ({\X+\U*erfc(2*\x/\D)},{0.12+\x});
+  % penetration depth
+  \draw[<->,thick] (\X-0.35,0.12) -- node[left] {$\delta(t)$} (\X-0.35,0.12+\D);
+  \draw[gray,densely dotted] (\X-0.5,0.12+\D) -- (\X+1.5,0.12+\D);
+  % labels
+  \node[inkred,anchor=west] at (3.0,1.35) {$v_x(t,y)=\,?$};
+  \node[inkred,anchor=west,font=\footnotesize] at (3.0,1.9) {\lr{similarity solution}};
+  \node[anchor=west,font=\footnotesize,align=right] at (3.0,0.65) {$\delta(t)$: \lr{dynamic length scale}};
+\end{tikzpicture}

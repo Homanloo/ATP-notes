@@ -1,0 +1,38 @@
+% Cross-flow past a long circular cylinder (axis along z): planar flow, v_z = 0
+% Streamlines in the front plane drawn from psi = (r - a^2/r) sin(theta) = k  (schematic, a = 0.5)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thick},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position 0.22 with {\arrow{Stealth}}}},
+    declare function={rc(\kk,\uu)=(\kk/sin(\uu)+sqrt((\kk/sin(\uu))^2+1))/2;}]
+  \def\cx{2.5}
+  % streamlines in the front plane
+  \begin{scope}
+    \clip (0,-1.55) rectangle (5.0,1.55);
+    \foreach \kk in {0.12,0.42,0.82,1.25} {
+      \pgfmathsetmacro{\umin}{atan(\kk/2.6)}
+      \pgfmathsetmacro{\umax}{180-\umin}
+      \draw[sl,arr] plot[domain=\umin:\umax,samples=140,variable=\uu]
+        ({\cx-rc(\kk,\uu)*cos(\uu)},{rc(\kk,\uu)*sin(\uu)});
+      \draw[sl,arr] plot[domain=\umin:\umax,samples=140,variable=\uu]
+        ({\cx-rc(\kk,\uu)*cos(\uu)},{-rc(\kk,\uu)*sin(\uu)});
+    }
+    \draw[sl] (0,0) -- (\cx-0.5,0);
+    \draw[sl] (\cx+0.5,0) -- (5.0,0);
+  \end{scope}
+  % body of the long cylinder (axis along z), drawn over the streamlines
+  \fill[gray!22] ($(\cx,0)+(128.3:0.5)$) -- ++(0.95,0.75) arc (128.3:-51.7:0.5) -- ($(\cx,0)+(-51.7:0.5)$) -- cycle;
+  \draw[thick] ($(\cx,0)+(128.3:0.5)$) -- ++(0.95,0.75);
+  \draw[thick] ($(\cx,0)+(-51.7:0.5)$) -- ++(0.95,0.75);
+  \draw[thick] ($(\cx,0)+(0.95,0.75)+(128.3:0.5)$) arc (128.3:-51.7:0.5);
+  % cylinder axis (z)
+  \draw[inkred,densely dashed] (\cx,0) -- ++(1.6,1.26) node[above right=-2pt]{$z$};
+  % front face of the cylinder
+  \fill[gray!30] (\cx,0) circle (0.5);
+  \draw[thick] (\cx,0) circle (0.5);
+  % incoming flow
+  \foreach \y in {-1.2,-0.6,0.6,1.2} \draw[->,thick] (-0.7,\y) -- (-0.15,\y);
+  % axes
+  \draw[->,inkred,thick] (-0.7,1.9) -- (-0.05,1.9) node[right]{$x$};
+  \draw[->,inkred,thick] (-0.7,1.9) -- (-0.7,2.5) node[above]{$y$};
+  \node[font=\footnotesize] at (4.3,-1.85) {$v_z=0$};
+\end{tikzpicture}

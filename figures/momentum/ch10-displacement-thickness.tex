@@ -1,0 +1,33 @@
+% Displacement thickness: the flow deficit of the real profile (a) equals that of
+% a stagnant layer of thickness delta* under a uniform stream (b).  Profile: cubic, delta* = 3/8 delta.
+\begin{tikzpicture}[>=Stealth,font=\small,declare function={phi(\z)=1.5*\z-0.5*\z^3;}]
+  \def\U{2.4}\def\d{2.4}\def\ds{0.9}\def\top{3.1}
+  % ---------------- (a) real profile ----------------
+  \begin{scope}
+    \fill[pattern=north east lines,pattern color=black!45] (-0.4,-0.18) rectangle (3.3,0);
+    \draw[very thick] (-0.4,0) -- (3.3,0);
+    \fill[inkred!22,domain=0:1,samples=40] (0,0) -- plot ({\U*phi(\x)},{\d*\x}) -- (\U,0) -- cycle;
+    \draw[->] (0,0) -- (0,\top+0.2) node[left]{$y$};
+    \draw[thick,blue!70!black,domain=0:1,samples=40] plot ({\U*phi(\x)},{\d*\x}) -- (\U,\top);
+    \draw[densely dashed] (\U,0) -- (\U,\d);
+    \node[blue!70!black,anchor=west] at (\U+0.05,2.85) {$v_e$};
+    \node[blue!70!black,anchor=east,font=\footnotesize] at (1.45,1.75) {$v_x(y)$};
+    \node[inkred,font=\footnotesize] at (1.55,0.32) {$v_e-v_x$};
+    \draw[<->] (-0.25,0) -- (-0.25,\d) node[midway,left]{$\delta$};
+    \node[font=\footnotesize] at (1.4,-0.55) {\rl{(الف) پروفایل واقعی}};
+  \end{scope}
+  % ---------------- (b) equivalent profile ----------------
+  \begin{scope}[shift={(5.8,0)}]
+    \fill[pattern=north east lines,pattern color=black!45] (-0.4,-0.18) rectangle (3.3,0);
+    \draw[very thick] (-0.4,0) -- (3.3,0);
+    \fill[inkred!22] (0,0) rectangle (\U,\ds);
+    \draw[->] (0,0) -- (0,\top+0.2) node[left]{$y$};
+    \draw[thick,blue!70!black] (0,0) -- (0,\ds) -- (\U,\ds) -- (\U,\top);
+    \foreach \y in {1.25,1.85,2.45} \draw[->,thin,blue!70!black] (0,\y) -- (\U,\y);
+    \node[blue!70!black,anchor=west] at (\U+0.05,2.85) {$v_e$};
+    \draw[<->] (-0.25,0) -- (-0.25,\ds) node[midway,left]{$\delta^*$};
+    \node[inkred,font=\scriptsize] at (1.2,0.45) {\rl{سیال ساکن فرضی}};
+    \node[font=\footnotesize] at (1.4,-0.55) {\rl{(ب) پروفایل معادل}};
+  \end{scope}
+  \node[font=\footnotesize,align=center] at (4.35,1.6) {\rl{مساحت‌های}\\\rl{رنگی برابرند}};
+\end{tikzpicture}

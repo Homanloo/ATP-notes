@@ -1,0 +1,591 @@
+% =====================================================================
+%  Chapter 8 — Stream function and vorticity
+%  (BSL §4.2, Table 4.2-1, Example 4.2-1, Problem 3D.2, Tables A.7-2/A.7-3, §2.6;
+%   Deen §5.9 (Table 5-11), §7.4)
+%  Sign convention for psi: planar flow follows Deen: v_x = dpsi/dy, v_y = -dpsi/dx;
+%  the axisymmetric (spherical) part follows BSL Table 4.2-1, as stated in the text.
+% =====================================================================
+\chapter{تابع جریان و تاوایی}
+\label{ch:streamfn}
+
+% ---------------------------------------------------------------------
+\section[حل مسائل جریان دوبعدی به کمک تابع جریان]{حل مسائل میدان جریان دوبعدی سیال تراکم‌ناپذیر به کمک تابع جریان (\lr{Stream Function})}
+\label{sec:sf-intro}
+این روش برای جریان‌هایی به کار می‌رود که یا الگوی جریان \key{صفحه‌ای} (\lr{planar}) دارند،
+یا الگوی \key{تقارن محوری} (\lr{axisymmetric}).\footnote{\lr{BSL, §4.2 (Table 4.2-1 and Example 4.2-1), Problem 3D.2 and Table A.7-2; Deen, §5.9 and 7.4.}}
+
+\subsection{جریان صفحه‌ای}
+در جریان صفحه‌ای (دوبعدی) میدان سرعت فقط \emph{دو} مولفه‌ی غیرصفر دارد و این دو مولفه هم فقط به $x$ و $y$ وابسته‌اند؛ یعنی در امتداد $z$ هیچ تغییری در میدان جریان نیست:
+\[
+v_x=v_x(x,y,t),\qquad v_y=v_y(x,y,t),\qquad v_z=0 .
+\]
+صفحه‌ای بودن جریان همچنین به این معناست که اگر هر مقطعِ عمود بر $z$ را نگاه کنیم، خطوط جریانش شکل یکسانی دارند. جریان‌های صفحه‌ای هم می‌توانند در مختصات کارتزین ($x,y$) بیان شوند و هم در مختصات استوانه‌ای ($r,\theta$ با $v_z=0$)، و روش تابع جریان برای هر دو قابل استفاده است. شکل~\ref{fig:planar} دو نمونه را نشان می‌دهد.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tabular}{c@{\hspace{0.7cm}}c}
+    \input{figures/momentum/ch08-planar-block} & \input{figures/momentum/ch08-planar-cylinder}\\[2pt]
+    \small (الف) & \small (ب)
+  \end{tabular}
+  \caption{دو جریان صفحه‌ای. (الف) جریان حول یک مانع مستطیلی بلند (مختصات کارتزین)؛ مولفه‌های سرعت در یک نقطه با قرمز نشان داده شده‌اند. (ب) جریان عرضی حول یک استوانه‌ی بلند (طبیعی‌تر در مختصات $r,\theta$). در هر دو $v_z=0$ و هیچ کمیتی به $z$ وابسته نیست.}
+  \label{fig:planar}
+\end{figure}
+
+\subsection{جریان با تقارن محوری}
+در جریان با تقارن محوری، همه‌ی خطوط جریان نسبت به یک محور ($z$) متقارن‌اند. اگر جریان در مختصات کروی بیان شود (شکل~\ref{fig:axisym}-الف)، مولفه‌های غیرصفر سرعت $v_r$ و $v_\theta$ هستند و فقط به $r$ و $\theta$ وابسته‌اند؛ به دلیل همین تقارن محوری حول $z$، هیچ وابستگی‌ای به $\phi$ وجود ندارد:
+\[
+v_r=v_r(r,\theta,t),\qquad v_\theta=v_\theta(r,\theta,t),\qquad v_\phi=0 .
+\]
+علاوه بر مختصات کروی، تقارن محوری ممکن است در مختصات استوانه‌ای هم رخ دهد. در شکل~\ref{fig:axisym}-ب خطوط جریان نسبت به محور میله (خط‌چین) متقارن‌اند؛ مولفه‌های $r$ و $z$ سرعت غیرصفرند و نسبت به $\theta$ تقارن وجود دارد، پس $v_r$ و $v_z$ فقط به $r$ و $z$ وابسته‌اند:
+\[
+v_r=v_r(r,z,t),\qquad v_z=v_z(r,z,t),\qquad v_\theta=0 .
+\]
+
+\begin{figure}[ht]
+  \centering
+  \begin{tabular}{c@{\hspace{1.2cm}}c}
+    \input{figures/momentum/ch08-axisym-sphere} & \input{figures/momentum/ch08-axisym-rod}\\[2pt]
+    \small (الف) & \small (ب)
+  \end{tabular}
+  \caption{دو جریان با تقارن محوری. (الف) جریان حول کره در مختصات کروی $(r,\theta,\phi)$؛ $v_\phi=0$ و هیچ کمیتی به $\phi$ وابسته نیست. (ب) جریان در امتداد یک میله‌ی مایل در مختصات استوانه‌ای $(r,\theta,z)$ با محور $z$ روی محور میله؛ $v_\theta=0$ و هیچ کمیتی به $\theta$ وابسته نیست.}
+  \label{fig:axisym}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{تعریف تابع جریان در مختصات کارتزین}
+\label{sec:sf-def}
+برای جریان صفحه‌ای در مختصات کارتزین، \key{تابع جریان} $\psi(x,y,t)$ \emph{یک تابع اسکالر} است که مولفه‌های سرعت از آن به دست می‌آیند:
+\begin{equation}
+\keyresult{v_x\triangleq\pd{\psi}{y},\qquad v_y=-\pd{\psi}{x}}
+\qquad\text{(قرارداد \lr{Deen})}
+\label{eq:psi-def}
+\end{equation}
+\key{جای علامت منفی قراردادی است} و می‌تواند پشت $v_x$ باشد. در کتاب \lr{BSL}\footnote{\lr{BSL, Table 4.2-1.}} علامت منفی پشت $\partial\psi/\partial y$ است:
+\[
+v_x=-\pd{\psi}{y},\qquad v_y=+\pd{\psi}{x}\qquad\text{(قرارداد \lr{BSL})},
+\]
+یعنی $\psi_{\text{BSL}}=-\psi_{\text{Deen}}$. در این فصل برای جریان صفحه‌ای قرارداد \lr{Deen}\footnote{\lr{Deen, §5.9.}} به کار رفته است و هر جا رابطه‌ای در \lr{BSL} علامت دیگری دارد، صریحاً گفته می‌شود.
+
+تابع جریان طوری تعریف شده که معادله‌ی پیوستگی را \emph{خودبه‌خود} ارضا کند؛ همان‌طور که گفته شد، این برای سیال \key{تراکم‌ناپذیر} (\lr{incompressible fluid}) برقرار است:
+\[
+\divg\vect v=0\;\Longrightarrow\;\pd{v_x}{x}+\pd{v_y}{y}=0
+\;\xrightarrow{\ \text{با تعریف تابع جریان}\ }\;
+\pd{}{x}\left(\pd{\psi}{y}\right)+\pd{}{y}\left(-\pd{\psi}{x}\right)=0\quad\checkmark
+\]
+زیرا مشتق‌های مخلوط با هم برابرند.
+
+می‌توان نشان داد که منحنی‌های \key{$\psi=\text{cte}$}، یعنی مکان هندسی نقاطی که تابع جریان در آن‌ها مقدار ثابتی دارد، همان \key{خطوط جریان} هستند.
+
+\key{تعریف خط جریان:} منحنی‌ای در میدان جریان که بردار سرعت در هر نقطه‌ی آن بر منحنی مماس است (در یک لحظه‌ی مشخص $t$).
+
+\begin{supp}[چرا منحنی‌های $\psi=\text{cte}$ خط جریان‌اند؟]
+آهنگ تغییر $\psi$ در امتداد بردار سرعت متناسب با $\vect v\cdot\nabla\psi$ است. با \eqref{eq:psi-def}:
+\[
+\vect v\cdot\nabla\psi=v_x\pd{\psi}{x}+v_y\pd{\psi}{y}=\pd{\psi}{y}\pd{\psi}{x}-\pd{\psi}{x}\pd{\psi}{y}=0 .
+\]
+پس اگر از هر نقطه در جهت $\vect v$ جلو برویم، $\psi$ تغییر نمی‌کند. به بیان دیگر $\nabla\psi$ (که بر منحنی‌های تراز $\psi$ عمود است) بر $\vect v$ عمود است، پس $\vect v$ بر منحنی $\psi=\text{cte}$ مماس است؛ این همان تعریف خط جریان است.\footnote{\lr{Deen, §5.9, Eq.~5.9-11.}} در جریان \emph{پایا} خطوط جریان همان مسیر حرکت ذرات سیال‌اند؛ در جریان ناپایا تصویر خطوط جریان لحظه به لحظه عوض می‌شود.
+\end{supp}
+
+بنابراین هدف از تعریف تابع جریان این است: اگر معادله‌ای داشته باشیم که با آن بتوانیم تابع جریان یک مسئله (صفحه‌ای یا متقارن محوری) را به دست آوریم، میدان جریان را داریم؛ چون مولفه‌های سرعت مستقیماً به صورت مشتق‌های تابع جریان به دست می‌آیند. اگر میدان فشار را هم بخواهیم، مولفه‌های سرعت را در معادله‌ی ناویه–استوکس (\lr{N–S}) جایگذاری می‌کنیم.
+
+\begin{supp}[چرا تابع جریان کار می‌کند و چه معنایی دارد؟]
+\textbf{چرا فقط جریان صفحه‌ای و متقارن محوری؟} ترفند $\psi$ این است که معادله‌ی پیوستگیِ \emph{دوجمله‌ای} را با مشتق‌های مخلوط یک تابع اسکالر به‌طور اتحادی ارضا کنیم. این فقط وقتی ممکن است که سرعت دو مولفه داشته باشد که به دو مختصه وابسته‌اند. برای جریان سه‌بعدی کلی یک تابع جریان کافی نیست (به دو تابع جریان نیاز است).\footnote{\lr{BSL, Problem 4D.5.}}
+
+\textbf{دبی بین دو خط جریان.} دو خط جریان $\psi=\psi_1$ و $\psi=\psi_2$ و پاره‌خطی قائم را در نظر می‌گیریم که نقطه‌ی $1$ با مختصات $(x,y_1)$ روی اولی را به نقطه‌ی $2$ با مختصات $(x,y_2)$ روی دومی وصل می‌کند. دبی حجمی گذرنده از این پاره‌خط به ازای واحد عمق (در جهت $z$) برابر است با
+\[
+q=\int_{y_1}^{y_2}v_x\,dy=\int_{y_1}^{y_2}\pd{\psi}{y}\,dy=\psi_2-\psi_1
+\qquad[\text{m}^2/\text{s}] .
+\]
+چون هیچ جریانی از یک خط جریان عبور نمی‌کند، این دبی بین دو خط جریان همه‌جا ثابت است: دو خط جریان مثل دیواره‌های یک «کانال» عمل می‌کنند. نتیجه‌ها:
+\begin{itemize}
+  \item یک دیواره‌ی جامد نفوذناپذیر همیشه یک خط جریان است ($\psi$ روی آن ثابت است).
+  \item اگر خطوط جریان را با فاصله‌ی مساوی $\Delta\psi$ رسم کنیم، هر جا خطوط به هم نزدیک‌ترند سرعت بیشتر است (مثل خطوط تراز نقشه).
+  \item در قرارداد \lr{BSL} علامت عوض می‌شود ($q=\psi_1-\psi_2$)؛ اندازه همان است.
+\end{itemize}
+\textbf{مثال کوتاه (جریان پوازی بین دو صفحه).} بین دو صفحه‌ی $y=\pm B$، $v_x=v_{\max}(1-y^2/B^2)$ و $v_y=0$ است. از \eqref{eq:psi-def}:
+\[
+\psi=\int v_x\,dy=v_{\max}\left(y-\frac{y^3}{3B^2}\right)\qquad(\text{با انتخاب }\psi(0)=0)
+\]
+و $v_y=-\partial\psi/\partial x=0$ هم برقرار است. روی دیواره‌ها $\psi(\pm B)=\pm\tfrac23v_{\max}B$ ثابت است (دیواره‌ها خط جریان‌اند) و دبی بر واحد عرض
+\[
+q=\psi(B)-\psi(-B)=\tfrac43\,v_{\max}B ,
+\]
+که همان $2B\langle v\rangle$ با $\langle v\rangle=\tfrac23v_{\max}$ است. برای $v_{\max}=3\ \text{cm/s}$ و $B=1\ \text{mm}$: $q=4\times10^{-5}\ \text{m}^2/\text{s}$، یعنی $40\ \text{cm}^3/\text{s}$ به ازای هر متر عرض.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{معادله‌ی تغییر تاوایی (پیچش) سیال (\lr{vorticity})}
+\label{sec:vorticity}
+بردار \term{تاوایی}{vorticity} یا \emph{پیچش} سیال به صورت زیر تعریف می‌شود:
+\begin{equation}
+\keyresult{\vect w\triangleq\left[\curl\vect v\right]}
+\label{eq:w-def}
+\end{equation}
+بر اساس این تعریف می‌توان معادله‌ی تغییر بردار تاوایی را در سیال (در میدان جریان) به دست آورد؛ این معادله‌ی تغییر از اعمال عملگر \lr{curl} بر معادله‌ی ناویه–استوکس حاصل می‌شود (بخش~\ref{sec:curlNS}).
+
+\subsection{مفهوم تاوایی}
+\key{مفهوم:} در بحث سینماتیک سیالات (فصل~\ref{ch:stress}، شکل~\ref{fig:motiontypes}) که درباره‌ی انواع حرکت در سیال صحبت کردیم، دیدیم که یک دسته از حرکت‌ها
+به تغییر شکل (\lr{deformation}) سیال منجر می‌شوند، یک دسته فقط انتقال سیال را نشان می‌دهند و یک دسته هم چرخش صلب است. همان‌طور که گفته شد، در به دست آوردن تنش در سیال این نوع حرکت (چرخش صلب) را در نظر نمی‌گرفتیم، چون تنش سیال را بر این مبنا تعریف کردیم که \emph{اندازه}ی بردار موقعیت نسبی نقاط مادی تغییر کند:
+\begin{itemize}
+  \item با تغییر اندازه‌ی بردار موقعیت نسبی، جهت آن هم می‌تواند هم‌زمان تغییر کند؛ همه‌ی این‌ها ناشی از نیروهای تنش برشی‌اند؛
+  \item یا فقط اندازه‌اش، بدون تغییر جهت، عوض شود؛ این حرکت اتساعی است.
+\end{itemize}
+اما در جریان‌هایی که بردار موقعیت نسبی \key{جهتش} تغییر می‌کند، تاوایی وجود دارد. مفهوم تاوایی \key{وجود چرخش (نه الزاماً چرخش محض)} در سیال است؛ یعنی بردار موقعیت نسبی جهتش را تغییر می‌دهد.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch08-paddle}
+  \caption{یک چرخ پره‌دار کوچک که همراه جریان حرکت می‌کند، تاوایی را «اندازه می‌گیرد» (پره‌ی قرمز جهت چرخ را نشان می‌دهد). (الف) چرخش صلب: چرخ با سیال می‌چرخد. (ب) برش ساده: خطوط جریان صاف‌اند ولی چرخ ساعت‌گرد می‌چرخد. (ج) گردابه‌ی آزاد: خطوط جریان دایره‌اند ولی چرخ جهتش را حفظ می‌کند.}
+  \label{fig:paddle}
+\end{figure}
+
+\begin{supp}[تاوایی را چطور تصور کنیم؟ چرخ پره‌دار کوچک]
+یک چرخ پره‌دار بسیار کوچک را در نظر می‌گیریم (شکل~\ref{fig:paddle}) که همراه جریان حرکت می‌کند و محورش بر صفحه‌ی جریان عمود است. سیالِ اطراف، چرخ را می‌چرخاند و \emph{سرعت زاویه‌ای چرخ نصف تاوایی محلی است}: $\Omega_{\text{چرخ}}=\tfrac12w_z$.
+
+\textbf{بیان دقیق‌تر «تغییر جهت».} $\tfrac12\vect w$ برابر \emph{میانگین} سرعت زاویه‌ای همه‌ی پاره‌خط‌های مادی گذرنده از یک نقطه است. در یک کرنش خالص، مثل جریان کششی $\vect v=(ax,\,-ay)$ (فصل~\ref{ch:stress})، پاره‌خط‌های مایل می‌چرخند (برخی ساعت‌گرد و برخی پادساعت‌گرد) ولی میانگین چرخش صفر است و $\vect w=0$. پس «تغییر جهت» در تعریف مفهومی بالا را باید «چرخش خالص، پس از میانگین‌گیری روی همه‌ی جهت‌ها» خواند.
+
+\textbf{رابطه با تانسور $\tens\Omega$.} در فصل~\ref{ch:stress} دیدیم $\nabla\vect v=\tens\Gamma+\tens\Omega$. سه درایه‌ی مستقل تانسور پادمتقارن $\tens\Omega$ همان مولفه‌های تاوایی‌اند؛ مثلاً $\Omega_{xy}=\tfrac12(\partial v_y/\partial x-\partial v_x/\partial y)=\tfrac12w_z$. پس $\tens\Gamma$ تغییر شکل می‌دهد و $\tens\Omega$ (یعنی $\tfrac12\vect w$) می‌چرخاند.
+
+\textbf{سه نمونه‌ی شکل~\ref{fig:paddle}:}
+\begin{enumerate}
+  \item[(الف)] \emph{چرخش صلب}: چرخ هم‌پای کل سیال می‌چرخد و $w_z=2\omega$ (زیربخش بعد).
+  \item[(ب)] \emph{برش ساده} $\vect v=(\dot\gamma y,\,0)$: خطوط جریان صاف‌اند و هیچ «چرخیدنی» دیده نمی‌شود، ولی سیالِ بالای چرخ تندتر از سیالِ پایین آن است و چرخ را ساعت‌گرد می‌چرخاند: $w_z=\partial v_y/\partial x-\partial v_x/\partial y=-\dot\gamma$. برای همین هر لایه‌ی مرزی کنار دیواره پر از تاوایی است.
+  \item[(ج)] \emph{گردابه‌ی آزاد} $v_\theta=\Gamma/(2\pi r)$ (مثل گرداب خروجی وان، دور از هسته): خطوط جریان دایره‌اند و سیال دور محور می‌گردد، ولی چرخ جهتش را حفظ می‌کند:
+  \[
+  w_z=\frac1r\od{}{r}\left(rv_\theta\right)=\frac1r\od{}{r}\left(\frac{\Gamma}{2\pi}\right)=0\qquad(r>0).
+  \]
+  تمام تاوایی در خودِ محور ($r=0$) متمرکز است.
+\end{enumerate}
+\textbf{درس:} چرخشی یا غیرچرخشی بودن به \emph{چرخش موضعی المان‌های سیال} مربوط است، نه به خمیده یا صاف بودن خطوط جریان.
+\end{supp}
+
+\subsection{مثال: تاوایی در چرخش صلب}
+سیالی را در نظر می‌گیریم که مانند یک جسم صلب (مثل دیسک شکل~\ref{fig:rotdisk}) حول محور $z$ با سرعت زاویه‌ای ثابت $\omega$ می‌چرخد. $\vect\omega$ بردار سرعت زاویه‌ای در امتداد محور $z$ و $\vect r$ بردار موقعیت است. سرعت خطی هر نقطه، که بر مسیر دایره‌ای مماس است:
+\[
+\vect v=\vect\omega\times\vect r,\qquad \vect\omega=\omega\,\uvec z,\qquad \vect r=r\,\uvec r
+\]
+\[
+\Longrightarrow\quad
+\vect v=\vect\omega\times\vect r=
+\begin{vmatrix}\uvec r&\uvec\theta&\uvec z\\ 0&0&\omega\\ r&0&0\end{vmatrix}
+=(r\omega)\,\uvec\theta .
+\]
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch08-rotating-disk}
+  \caption{چرخش صلب حول محور $z$: بردار سرعت زاویه‌ای $\vect\omega$، بردار موقعیت $\vect r$ و سرعت خطی مماسی $\vect v=\vect\omega\times\vect r$.}
+  \label{fig:rotdisk}
+\end{figure}
+در این مسئله \key{چرخش محض} داریم: $v_r=v_z=0$ و $v_\theta=r\omega$. با رابطه‌ی \lr{curl} در مختصات استوانه‌ای\footnote{\lr{BSL, Table A.7-2, Eqs.~G--I.}}:
+\begin{multline*}
+\renewcommand{\CancelColor}{\color{inkred}}
+\left[\curl\vect v\right]=\left[\frac1r\cancel{\pd{v_z}{\theta}}-\cancel{\pd{v_\theta}{z}}\right]\uvec r
++\left[\cancel{\pd{v_r}{z}}-\cancel{\pd{v_z}{r}}\right]\uvec\theta\\
++\left[\frac1r\pd{}{r}\left(rv_\theta\right)-\frac1r\cancel{\pd{v_r}{\theta}}\right]\uvec z
+\end{multline*}
+جمله‌های خط‌خورده صفرند: $v_z=0$، $v_r=0$، و $v_\theta$ تابع $z$ نیست (سیال در امتداد $z$ یکنواخت است، مثل یک استوانه‌ی بلند). پس
+\begin{equation}
+\left[\curl\vect v\right]=\left[\frac1r\pd{}{r}\left(r^2\omega\right)\right]\uvec z=2\omega\,\uvec z
+\quad\Longrightarrow\quad
+\keyresult{\vect w=2\vect\omega}
+\label{eq:w-rigid}
+\end{equation}
+بنابراین در جریان چرخش خالص، تاوایی (پیچش) دو برابر سرعت زاویه‌ای است.
+
+\subsection{جریان غیرچرخشی}
+در میدان‌های جریانی که در \emph{تمام} نقاط آن‌ها چرخش وجود ندارد،
+\[
+\left[\curl\vect v\right]=\vect 0=\vect w .
+\]
+به این جریان‌ها \term{جریان غیرچرخشی}{irrotational flow} گفته می‌شود و برای آن‌ها می‌توان \key{تابع پتانسیل} (پتانسیل سرعت) تعریف کرد. یعنی اگر بخواهیم از تابع پتانسیل برای حل مسائلی استفاده کنیم که در آن‌ها نیروهای ویسکوز وجود ندارد، یکی از شرایط آن این است که جریان غیرچرخشی باشد، یعنی در تمام نقاط $\vect w=0$ باشد. اما در جریان‌های ویسکوز چرخش ایجاد می‌شود (جهت بردار موقعیت نسبی تغییر می‌کند). بنابراین اگر جریانی بخواهد غیرچرخشی باشد، باید از نیروهای ویسکوز صرف نظر شود.
+
+\begin{supp}[پتانسیل سرعت، و رابطه‌ی واقعی لزجت و تاوایی]
+\textbf{۱. چرا پتانسیل؟} اگر همه‌جا $\curl\vect v=\vect0$ باشد، می‌توان نوشت $\vect v=\nabla\phi$ (در \lr{BSL}: $\vect v=-\nabla\phi$)، چون \lr{curl} گرادیانِ هر تابع اسکالری صفر است (اتحاد \lr{A1} در بخش بعد). برای سیال تراکم‌ناپذیر $\divg\vect v=\nabla^2\phi=0$: یک معادله‌ی \emph{خطی} لاپلاس به جای معادله‌ی غیرخطی ناویه–استوکس. این موضوع فصل~\ref{ch:potential} است.
+
+\textbf{۲. نکته‌ی ظریف.} برای سیال تراکم‌ناپذیر این اتحاد برقرار است:
+\[
+\nabla^2\vect v=\nabla(\divg\vect v)-\curl\left(\curl\vect v\right)=-\curl\vect w .
+\]
+پس در جریان غیرچرخشی جمله‌ی ویسکوز $\mu\nabla^2\vect v$ \emph{خودبه‌خود صفر است}، حتی اگر $\mu\neq0$ باشد. مشکل جای دیگری است: جریان پتانسیل فقط یک شرط مرزی (عدم نفوذ، $\vect v\cdot\vect n=0$) را می‌تواند ارضا کند و روی دیواره‌ها \emph{می‌لغزد}. در سیال واقعی شرط عدم لغزش روی دیواره تاوایی تولید می‌کند و لزجت آن را به درون سیال پخش می‌کند (بخش~\ref{sec:vort-eq}). در $\Rey$ بزرگ این تاوایی در لایه‌ی نازکی کنار جسم (\emph{لایه‌ی مرزی}، فصل~\ref{ch:boundarylayer}) و در دنباله‌ی پشت آن محبوس می‌ماند و بیرون از آن، جریان عملاً غیرچرخشی است. پس جمله‌ی پایانی زیربخش بالا را می‌توان این‌طور دقیق کرد: \emph{لزجت، تاوایی را کنار دیواره‌ها تولید و در سیال پخش می‌کند؛ جایی که این پخش نرسیده، جریان غیرچرخشی است.}
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{معادله‌ای برای $\psi$ از روی معادله‌ی تغییر تاوایی}
+\label{sec:curlNS}
+لذا دنبال معادله‌ای هستیم که بر حسب $\psi$ نوشته شود. یکی از روش‌های به دست آوردن این معادله، استفاده از معادله‌ی تغییر تاوایی است. معادله‌ی تغییر تاوایی هم بر مبنای تعریف بردار تاوایی، از اعمال عملگر \lr{curl} بر معادله‌ی ناویه–استوکس ($\rho$ و $\mu$ ثابت) به دست می‌آید:
+\[
+\rho\left[\pd{\vect v}{t}+\left[\vect v\cdot\nabla\vect v\right]\right]=-\nabla p+\mu\nabla^2\vect v+\rho\vect g
+\qquad\xrightarrow{\ \text{اعمال عملگر \lr{curl}}\ }
+\]
+\begin{equation}
+\rho\left[\pd{}{t}\left[\curl\vect v\right]+\left[\curl\left[\vect v\cdot\nabla\vect v\right]\right]\right]
+=-\curl\nabla p+\mu\nabla^2\left[\curl\vect v\right]+\rho\left[\curl\vect g\right]
+\label{eq:curlNS}
+\end{equation}
+\begin{itemize}
+  \item[\key{\lr{A1}:}] طبق تعریف \lr{curl} به‌راحتی می‌توان نشان داد (با نوشتن دترمینان) که \lr{curl} گرادیانِ یک میدان اسکالر صفر است:
+  \(\;\curl\nabla p=\vect 0 .\)
+  \item[\key{\lr{A2}:}] از طرفی \lr{curl} یک بردار ثابت هم مساوی صفر است:
+  \(\;\curl\vect g=\vect 0 .\)
+\end{itemize}
+
+% =====================================================================
+\section{ادامه‌ی استخراج: معادله‌ی تغییر تاوایی}
+\label{sec:vort-eq}
+
+\textbf{گام ۱: حذف فشار و گرانش.} اتحاد \lr{A1} با دترمینان:
+\[
+\curl\nabla p=
+\begin{vmatrix}\uvec x&\uvec y&\uvec z\\ \partial_x&\partial_y&\partial_z\\ \partial_xp&\partial_yp&\partial_zp\end{vmatrix}
+=\uvec x\left(\frac{\partial^2p}{\partial y\,\partial z}-\frac{\partial^2p}{\partial z\,\partial y}\right)+\uvec y\left(\cdots\right)+\uvec z\left(\cdots\right)=\vect 0,
+\]
+چون ترتیب مشتق‌گیری اهمیتی ندارد. با \lr{A1} و \lr{A2} و تقسیم \eqref{eq:curlNS} بر $\rho$ (با $\nu=\mu/\rho$):
+\begin{equation}
+\pd{\vect w}{t}+\left[\curl\left[\vect v\cdot\nabla\vect v\right]\right]=\nu\nabla^2\vect w .
+\label{eq:vort-a}
+\end{equation}
+فشار و گرانش کاملاً حذف شدند؛ این مزیت اصلی معادله‌ی تاوایی است.
+
+\textbf{گام ۲: جمله‌ی غیرخطی.} از اتحاد برداری\footnote{\lr{BSL, Eq.~A.4-23.}}
+\[
+\left[\vect v\cdot\nabla\vect v\right]=\nabla\left(\tfrac12v^2\right)-\left[\vect v\times\left[\curl\vect v\right]\right]
+=\nabla\left(\tfrac12v^2\right)-\vect v\times\vect w
+\]
+استفاده می‌کنیم. برای کنترل، مولفه‌ی $x$ را بررسی می‌کنیم:
+\begin{align*}
+[\vect v\times\vect w]_x&=v_yw_z-v_zw_y=v_y(\partial_xv_y-\partial_yv_x)-v_z(\partial_zv_x-\partial_xv_z),\\
+\partial_x\left(\tfrac12v^2\right)&=v_x\partial_xv_x+v_y\partial_xv_y+v_z\partial_xv_z,\\
+\Longrightarrow\quad\partial_x\left(\tfrac12v^2\right)-[\vect v\times\vect w]_x&=v_x\partial_xv_x+v_y\partial_yv_x+v_z\partial_zv_x=[\vect v\cdot\nabla\vect v]_x .
+\end{align*}
+\lr{curl} جمله‌ی اول دوباره طبق \lr{A1} صفر است، پس
+\[
+\curl\left[\vect v\cdot\nabla\vect v\right]=-\curl\left(\vect v\times\vect w\right)
+\]
+و در نتیجه\footnote{\lr{BSL, Eq.~4.2-1.}}
+\begin{equation}
+\pd{\vect w}{t}-\left[\curl\left[\vect v\times\vect w\right]\right]=\nu\nabla^2\vect w
+\label{eq:vort-b}
+\end{equation}
+
+\textbf{گام ۳: فرم مادی.} با اتحاد
+\[
+\curl(\vect v\times\vect w)=\vect v(\divg\vect w)-\vect w(\divg\vect v)+[\vect w\cdot\nabla\vect v]-[\vect v\cdot\nabla\vect w]
+\]
+و با توجه به اینکه $\divg\vect w=\divg(\curl\vect v)=0$ (همیشه) و $\divg\vect v=0$ (تراکم‌ناپذیر)، داریم $\curl(\vect v\times\vect w)=[\vect w\cdot\nabla\vect v]-[\vect v\cdot\nabla\vect w]$. با جایگذاری در \eqref{eq:vort-b}\footnote{\lr{BSL, Problem 3D.2.}}:
+\begin{equation}
+\keyresult{\frac{D\vect w}{Dt}=\pd{\vect w}{t}+\left[\vect v\cdot\nabla\vect w\right]=\left[\vect w\cdot\nabla\vect v\right]+\nu\nabla^2\vect w}
+\label{eq:vort-eq}
+\end{equation}
+معنای جمله‌ها:
+\begin{itemize}
+  \item $D\vect w/Dt$: آهنگ تغییر تاوایی یک المان سیال که همراه جریان حرکت می‌کند (\emph{جابه‌جایی} تاوایی با جریان)؛
+  \item $[\vect w\cdot\nabla\vect v]$: \term{کشیدگی و کج‌شدن گردابه}{vortex stretching \& tilting}. اگر المانی که حول یک محور می‌چرخد در امتداد همان محور کشیده شود، باریک‌تر می‌شود و برای حفظ تکانه‌ی زاویه‌ای تندتر می‌چرخد (مثل اسکیت‌بازی که دست‌هایش را جمع می‌کند). این سازوکار فقط در جریان سه‌بعدی وجود دارد و در تلاطم نقش کلیدی دارد؛
+  \item $\nu\nabla^2\vect w$: \emph{نفوذ} تاوایی با ضریب نفوذ $\nu$، درست مثل نفوذ مومنتوم.
+\end{itemize}
+فشار و گرانش در این معادله نیستند: در سیال با چگالی ثابت این نیروها (که یا بر سطح المان عمودند یا از مرکز جرم آن می‌گذرند) نمی‌توانند المان را بچرخانند. پس \emph{درون} سیال تاوایی فقط جابه‌جا، کشیده و پخش می‌شود و تولید آن فقط در مرزها (دیواره‌ها) رخ می‌دهد.
+
+\textbf{گام ۴: جریان دوبعدی.} برای جریان صفحه‌ای $\vect v=(v_x(x,y,t),\,v_y(x,y,t),\,0)$ فقط مولفه‌ی $z$ تاوایی غیرصفر است:
+\[
+\vect w=w_z\,\uvec z,\qquad w_z=\pd{v_y}{x}-\pd{v_x}{y},
+\qquad
+\left[\vect w\cdot\nabla\vect v\right]=w_z\pd{\vect v}{z}=\vect 0 .
+\]
+یعنی در جریان دوبعدی کشیدگی گردابه وجود ندارد و
+\begin{equation}
+\keyresult{\frac{Dw_z}{Dt}=\pd{w_z}{t}+v_x\pd{w_z}{x}+v_y\pd{w_z}{y}=\nu\nabla^2w_z}
+\label{eq:vort-2d}
+\end{equation}
+این دقیقاً هم‌شکل معادله‌ی انرژی برای دما در سیال بدون منبع حرارتی است ($DT/Dt=\alpha\nabla^2T$): در جریان دوبعدی تاوایی مثل \emph{گرما} با جریان جابه‌جا می‌شود و با ضریب $\nu$ نفوذ می‌کند. مثلاً در مسئله‌ی اول استوکس (فصل~\ref{ch:unsteady})، تاوایی $w_z=-\partial v_x/\partial y$ که روی صفحه‌ی متحرک تولید می‌شود، درست مثل گرما از دیواره‌ای که ناگهان گرم شده، تا عمقی از مرتبه‌ی $\sqrt{\nu t}$ در سیال نفوذ می‌کند.
+
+% =====================================================================
+\section{معادله‌ی تابع جریان در جریان صفحه‌ای}
+\label{sec:psi-eq}
+
+\textbf{تاوایی بر حسب $\psi$.} با تعریف \eqref{eq:psi-def}:
+\begin{equation}
+w_z=\pd{v_y}{x}-\pd{v_x}{y}=\pd{}{x}\left(-\pd{\psi}{x}\right)-\pd{}{y}\left(\pd{\psi}{y}\right)
+\quad\Longrightarrow\quad
+\keyresult{w_z=-\nabla^2\psi}
+\label{eq:wz-psi}
+\end{equation}
+در قرارداد \lr{BSL} همین رابطه با علامت مثبت است: $w_z=+\nabla^2\psi$.
+
+\textbf{جایگذاری در معادله‌ی تاوایی.} با قرار دادن $w_z=-\nabla^2\psi$، $v_x=\partial\psi/\partial y$ و $v_y=-\partial\psi/\partial x$ در \eqref{eq:vort-2d} و ضرب در $-1$:
+\begin{equation}
+\keyresult{\pd{}{t}\left(\nabla^2\psi\right)+\left(\pd{\psi}{y}\pd{}{x}-\pd{\psi}{x}\pd{}{y}\right)\nabla^2\psi=\nu\nabla^4\psi}
+\label{eq:psi-eq}
+\end{equation}
+که در آن
+\[
+\nabla^2=\pdd{}{x}+\pdd{}{y},\qquad
+\nabla^4\psi=\nabla^2\left(\nabla^2\psi\right)=\frac{\partial^4\psi}{\partial x^4}+2\frac{\partial^4\psi}{\partial x^2\partial y^2}+\frac{\partial^4\psi}{\partial y^4}.
+\]
+با نماد ژاکوبی $\dfrac{\partial(f,g)}{\partial(x,y)}=\pd{f}{x}\pd{g}{y}-\pd{f}{y}\pd{g}{x}$، جمله‌ی دوم برابر $-\partial(\psi,\nabla^2\psi)/\partial(x,y)$ است. پس \eqref{eq:psi-eq} همان معادله‌ی کتاب \lr{Deen} است\footnote{\lr{Deen, Eq.~5.9-8.}} و در قرارداد \lr{BSL}\footnote{\lr{BSL, Table 4.2-1, Eq.~A.}} به شکل زیر درمی‌آید:
+\begin{gather*}
+\pd{}{t}\left(\nabla^2\psi\right)-\frac{\partial(\psi,\nabla^2\psi)}{\partial(x,y)}=\nu\nabla^4\psi\qquad\text{(\lr{Deen})}\\
+\pd{}{t}\left(\nabla^2\psi\right)+\frac{\partial(\psi,\nabla^2\psi)}{\partial(x,y)}=\nu\nabla^4\psi\qquad\text{(\lr{BSL})}
+\end{gather*}
+تنها تفاوت، علامت جمله‌ی غیرخطی است: با $\psi\to-\psi$ جمله‌های خطی علامت عوض می‌کنند ولی جمله‌ی غیرخطی (درجه‌ی دو در $\psi$) نه.
+
+نکته‌ها:
+\begin{itemize}
+  \item سه معادله (پیوستگی و دو مولفه‌ی ناویه–استوکس) با سه مجهول ($v_x$، $v_y$، $p$) به \emph{یک} معادله‌ی اسکالر مرتبه‌ی چهار با یک مجهول تبدیل شد: پیوستگی خودبه‌خود ارضا می‌شود و فشار حذف شده است.
+  \item \textbf{شرایط مرزی:} روی دیواره‌ی جامد ساکن، عدم نفوذ یعنی $\psi=\text{cte}$ (دیواره خط جریان است) و عدم لغزش یعنی $\partial\psi/\partial n=0$. معادله‌ی مرتبه‌ی چهار روی هر مرز دو شرط لازم دارد و دقیقاً همین دو را داریم. دور از جسم، $\psi$ به تابع جریانِ جریان یکنواخت (مثلاً $\psi\to Uy$) میل می‌کند.
+  \item پس از حل: سرعت از \eqref{eq:psi-def}، تاوایی از \eqref{eq:wz-psi} و فشار از معادله‌ی ناویه–استوکس.
+  \item \key{جریان خزشی} ($\Rey\ll1$، فصل~\ref{ch:scaling}): جمله‌ی اینرسی (جمله‌ی دوم) در برابر جمله‌ی ویسکوز ناچیز است و در حالت پایا
+  \begin{equation}
+  \keyresult{\nabla^4\psi=0}\qquad\text{(معادله‌ی دوهارمونیک)}
+  \label{eq:biharm}
+  \end{equation}
+  که \emph{خطی} است؛ پس جمع آثار و جداسازی متغیرها مجاز است.
+  \item \key{جریان غیرچرخشی} ($w_z=0$): $\nabla^2\psi=0$، یعنی معادله‌ی لاپلاس (فصل~\ref{ch:potential}).
+\end{itemize}
+
+\begin{workedex}[$\psi$ و $w_z$ برای برش ساده و چرخش صلب]
+\textbf{۱. برش ساده} $\vect v=(\dot\gamma y,\,0)$. از \eqref{eq:psi-def}:
+\[
+\pd{\psi}{y}=\dot\gamma y\;\Rightarrow\;\psi=\tfrac12\dot\gamma y^2+f(x),\qquad
+-\pd{\psi}{x}=v_y=0\;\Rightarrow\;f'(x)=0 .
+\]
+پس $\psi=\tfrac12\dot\gamma y^2$ (ثابت جمع‌شونده اهمیتی ندارد) و خطوط جریان $y=\text{cte}$، یعنی خطوط افقی‌اند. اگر آن‌ها را با فاصله‌ی مساوی $\Delta\psi$ رسم کنیم، $y_n=\sqrt{2n\Delta\psi/\dot\gamma}$: هرچه بالاتر برویم به هم نزدیک‌ترند، چون سرعت بیشتر است. دبی بین $y=0$ و $y=h$ برابر $\psi(h)-\psi(0)=\tfrac12\dot\gamma h^2=\int_0^h\dot\gamma y\,dy$ است \checkmark. تاوایی:
+\[
+w_z=-\nabla^2\psi=-\dot\gamma\qquad(\text{یکنواخت؛ منفی یعنی ساعت‌گرد، مثل شکل~\ref{fig:paddle}-ب}).
+\]
+چون $\nabla^2\psi=\dot\gamma$ ثابت است، همه‌ی جمله‌های \eqref{eq:psi-eq} صفرند: برش ساده برای \emph{هر} $\Rey$ (با $\Pm$ ثابت) حل دقیق معادله‌ی ناویه–استوکس است.
+
+\textbf{۲. چرخش صلب} $\vect v=\vect\omega\times\vect r=(-\omega y,\,\omega x)$:
+\[
+\pd{\psi}{y}=-\omega y\;\Rightarrow\;\psi=-\tfrac12\omega y^2+f(x),\qquad
+-\pd{\psi}{x}=-f'(x)=\omega x\;\Rightarrow\;f=-\tfrac12\omega x^2 .
+\]
+پس $\psi=-\tfrac12\omega(x^2+y^2)=-\tfrac12\omega r^2$ و خطوط جریان دایره‌اند. تاوایی
+\[
+w_z=-\nabla^2\psi=-\left(-\tfrac12\omega\right)(2+2)=2\omega ,
+\]
+همان نتیجه‌ی \eqref{eq:w-rigid} که با \lr{curl} در مختصات استوانه‌ای به دست آمد. باز هم $\nabla^2\psi$ ثابت است و \eqref{eq:psi-eq} برقرار است. \emph{فشار} (بدون گرانش): چون $\vect w$ ثابت است، $\nabla^2\vect v=-\curl\vect w=\vect 0$ و ناویه–استوکس به $\rho[\vect v\cdot\nabla\vect v]=-\nabla p$ ساده می‌شود. با $[\vect v\cdot\nabla\vect v]=-\omega^2(x,\,y)$ (شتاب جانب مرکز):
+\[
+\nabla p=\rho\omega^2(x,\,y)\quad\Longrightarrow\quad p=p_0+\tfrac12\rho\omega^2r^2 ,
+\]
+همان فشاری که سطح آزاد سهمی‌گون مایع چرخان را می‌سازد.\footnote{\lr{BSL, §3.6, Example 3.6-4.}}
+
+\textbf{نتیجه:} دستور کار روش تابع جریان: سرعت $\;\to\;\psi\;\to\;w_z\;\to\;p$ (یا برعکس: با حل معادله‌ی $\psi$، سرعت و سپس فشار).
+\end{workedex}
+
+% =====================================================================
+\section{تابع جریان در جریان‌های با تقارن محوری}
+\label{sec:axisym}
+در این بخش و بخش بعد، برای اینکه روابط دقیقاً با جدول \lr{4.2-1} و مثال \lr{4.2-1} کتاب \lr{BSL} یکی باشد، \key{قرارداد علامت \lr{BSL}} به کار رفته است.\footnote{\lr{BSL, Table 4.2-1 and Example 4.2-1.}} در حالت کروی، قرارداد \lr{Deen} علامت مخالف دارد ($\psi_{\text{Deen}}=-\psi_{\text{BSL}}$)\footnote{\lr{Deen, Table 5-11.}}، همان‌طور که در حالت صفحه‌ای دیدیم؛ سرعت، فشار و شکل خطوط جریان به این قرارداد بستگی ندارند.
+
+\textbf{تعریف.} در مختصات کروی با $v_\phi=0$ و بدون وابستگی به $\phi$، معادله‌ی پیوستگی
+\[
+\frac1{r^2}\pd{}{r}\left(r^2v_r\right)+\frac1{r\sin\theta}\pd{}{\theta}\left(v_\theta\sin\theta\right)=0
+\quad\xrightarrow{\ \times\,r^2\sin\theta\ }\quad
+\pd{}{r}\left(r^2\sin\theta\,v_r\right)+\pd{}{\theta}\left(r\sin\theta\,v_\theta\right)=0
+\]
+خودبه‌خود ارضا می‌شود اگر $r^2\sin\theta\,v_r=-\partial\psi/\partial\theta$ و $r\sin\theta\,v_\theta=+\partial\psi/\partial r$ باشد:
+\begin{equation}
+\keyresult{v_r=-\frac{1}{r^2\sin\theta}\pd{\psi}{\theta},\qquad v_\theta=+\frac{1}{r\sin\theta}\pd{\psi}{r}}
+\qquad\text{(\lr{BSL})}
+\label{eq:psi-sph}
+\end{equation}
+این $\psi$ را \term{تابع جریان استوکس}{Stokes stream function} می‌نامند. سطوح $\psi=\text{cte}$ سطوح دوَرانی‌ای هستند که خطوط جریان روی آن‌ها قرار دارند و دبی حجمی بین دو سطح $\psi_1$ و $\psi_2$ برابر $2\pi|\psi_2-\psi_1|$ است (ضریب $2\pi$ از انتگرال روی $\phi$ می‌آید و واحد $\psi$ این بار $\text{m}^3/\text{s}$ است).
+
+\textbf{تاوایی و عملگر $E^2$.} تنها مولفه‌ی غیرصفر تاوایی $w_\phi$ است:
+\begin{equation}
+w_\phi=\frac{E^2\psi}{r\sin\theta},\qquad
+E^2\equiv\pdd{}{r}+\frac{\sin\theta}{r^2}\pd{}{\theta}\left(\frac1{\sin\theta}\pd{}{\theta}\right)
+\label{eq:E2}
+\end{equation}
+(در قرارداد \lr{Deen}: $E^2\psi=-r\sin\theta\,w_\phi$.) توجه شود که $E^2$ لاپلاسین نیست: جمله‌ی $(2/r)\,\partial/\partial r$ لاپلاسین کروی را ندارد و علامت جمله‌ی $\cot\theta\,\partial/\partial\theta$ آن منفی است.
+
+\textbf{معادله‌ی $\psi$.} با نوشتن مولفه‌ی $\phi$ معادله‌ی تاوایی بر حسب $\psi$، معادله‌ی زیر به دست می‌آید:\footnote{\lr{BSL, Table 4.2-1, Eq.~D.}}
+\begin{multline}
+\pd{}{t}\left(E^2\psi\right)+\frac{1}{r^2\sin\theta}\frac{\partial(\psi,E^2\psi)}{\partial(r,\theta)}\\
+-\frac{2E^2\psi}{r^2\sin^2\theta}\left(\pd{\psi}{r}\cos\theta-\frac1r\pd{\psi}{\theta}\sin\theta\right)=\nu E^4\psi,
+\qquad E^4\psi\equiv E^2\left(E^2\psi\right).
+\label{eq:psi-sph-eq}
+\end{multline}
+جمله‌ی سوم از هندسه‌ی متقارن محوری می‌آید (حلقه‌های گردابه‌ای که از محور دور می‌شوند کشیده می‌شوند؛ در جریان صفحه‌ای چنین جمله‌ای نبود). در \key{جریان خزشی پایا} کل سمت چپ صفر می‌شود:\footnote{\lr{BSL, Eq.~4.2-2.}}
+\begin{equation}
+\keyresult{E^4\psi=0}
+\label{eq:E4}
+\end{equation}
+برای تقارن محوری در مختصات استوانه‌ای ($r,z$؛ مثل میله‌ی شکل~\ref{fig:axisym}-ب) روابط مشابه‌اند (و این بار \lr{BSL} و \lr{Deen} علامت یکسان دارند):
+\[
+v_z=-\frac1r\pd{\psi}{r},\qquad v_r=+\frac1r\pd{\psi}{z},\qquad
+E^2=\pdd{}{r}-\frac1r\pd{}{r}+\pdd{}{z},\qquad w_\theta=\frac{E^2\psi}{r},
+\]
+و باز در جریان خزشی پایا $E^4\psi=0$.
+
+% =====================================================================
+\section{کاربرد: جریان خزشی حول کره}
+\label{sec:stokes-sphere}
+
+\textbf{صورت مسئله.} کره‌ای ساکن به شعاع $R$ در یک سیال نیوتنی قرار دارد و سیال از دوردست با سرعت یکنواخت $v_\infty$ در جهت $+z$ به آن نزدیک می‌شود (شکل~\ref{fig:axisym}-الف). $\Rey=2Rv_\infty\rho/\mu\ll1$ است (عملاً $\Rey<0.1$)، پس جریان خزشی و پایاست. میدان سرعت، فشار و نیروی درگ را بیابید.\footnote{\lr{BSL, Example 4.2-1 and §2.6.}}
+
+\textbf{۱. معادله و شرایط مرزی.} از \eqref{eq:E4} و \eqref{eq:E2}:
+\[
+\left[\pdd{}{r}+\frac{\sin\theta}{r^2}\pd{}{\theta}\left(\frac1{\sin\theta}\pd{}{\theta}\right)\right]^2\psi=0
+\]
+\begin{alignat*}{3}
+&\text{ش.م. ۱:}\quad && r=R: &\quad& v_r=-\frac{1}{r^2\sin\theta}\pd{\psi}{\theta}=0\\
+&\text{ش.م. ۲:}\quad && r=R: && v_\theta=+\frac{1}{r\sin\theta}\pd{\psi}{r}=0\\
+&\text{ش.م. ۳:}\quad && r\to\infty: && \psi\to-\tfrac12v_\infty r^2\sin^2\theta
+\end{alignat*}
+دو شرط اول، شرط عدم لغزش روی کره‌اند. شرط سوم یعنی دور از کره $\vect v\to v_\infty\uvec z$: با $\psi=-\tfrac12v_\infty r^2\sin^2\theta$ از \eqref{eq:psi-sph} به دست می‌آید $v_r=v_\infty\cos\theta$ و $v_\theta=-v_\infty\sin\theta$، که همان مولفه‌های کروی بردار $v_\infty\uvec z$ است.
+
+\textbf{۲. حدس شکل جواب.} شرط ۳ پیشنهاد می‌کند $\psi(r,\theta)=f(r)\sin^2\theta$. چون
+\[
+\frac{\sin\theta}{r^2}\pd{}{\theta}\left(\frac1{\sin\theta}\pd{}{\theta}\sin^2\theta\right)=\frac{\sin\theta}{r^2}\pd{}{\theta}\left(2\cos\theta\right)=-\frac{2}{r^2}\sin^2\theta ,
+\]
+عملگر $E^2$ شکل $\sin^2\theta$ را حفظ می‌کند: $E^2(f\sin^2\theta)=\left(f''-2f/r^2\right)\sin^2\theta$. پس
+\[
+E^4\psi=\left[\left(\odd{}{r}-\frac{2}{r^2}\right)\left(\odd{}{r}-\frac{2}{r^2}\right)f\right]\sin^2\theta=0 .
+\]
+متغیر $\theta$ از معادله حذف شد؛ یعنی حدس درست بوده است.
+
+\textbf{۳. حل معادله‌ی هم‌بعد (اویلر–کوشی).} با $f=r^n$ داریم $\left(\odd{}{r}-\frac2{r^2}\right)r^n=(n-2)(n+1)\,r^{n-2}$ و با اعمال دوباره‌ی عملگر:
+\[
+(n-2)(n+1)(n-4)(n-1)\,r^{n-4}=0\quad\Longrightarrow\quad n=-1,\;1,\;2,\;4
+\]
+\[
+f(r)=\frac{C_1}{r}+C_2r+C_3r^2+C_4r^4 .
+\]
+(همان نوع معادله‌ای که در مثال کره‌ی آهسته‌چرخان فصل~\ref{ch:solving} دیدیم.) شرط ۳ نتیجه می‌دهد $C_4=0$ و $C_3=-\tfrac12v_\infty$.
+
+\textbf{۴. ثابت‌ها.} از \eqref{eq:psi-sph}:
+\[
+v_r=\left(v_\infty-\frac{2C_2}{r}-\frac{2C_1}{r^3}\right)\cos\theta,\qquad
+v_\theta=\left(-v_\infty+\frac{C_2}{r}-\frac{C_1}{r^3}\right)\sin\theta .
+\]
+صفر بودن هر دو در $r=R$ (برای همه‌ی $\theta$) دو معادله‌ی خطی می‌دهد که جوابشان $C_1=-\tfrac14v_\infty R^3$ و $C_2=\tfrac34v_\infty R$ است. بنابراین
+\begin{equation}
+\keyresult{\psi=-\tfrac12v_\infty R^2\sin^2\theta\left[\left(\frac rR\right)^2-\frac32\left(\frac rR\right)+\frac12\left(\frac Rr\right)\right]}
+\label{eq:sphere-psi}
+\end{equation}
+\begin{align}
+v_r&=v_\infty\left[1-\frac32\left(\frac Rr\right)+\frac12\left(\frac Rr\right)^3\right]\cos\theta \label{eq:sphere-vr}\\
+v_\theta&=-v_\infty\left[1-\frac34\left(\frac Rr\right)-\frac14\left(\frac Rr\right)^3\right]\sin\theta \label{eq:sphere-vth}
+\end{align}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch08-sphere-creeping}
+  \caption{جریان خزشی حول کره. چپ: خطوط جریان $\psi=\text{cte}$ از \eqref{eq:sphere-psi} (ترازهای $\psi$ به‌صورت عددی محاسبه شده‌اند)؛ خط‌چین‌های خاکستری همان خطوط جریان در جریان یکنواختِ بدون کره‌اند. راست: سرعت روی صفحه‌ی استوا ($\theta=\pi/2$) در جریان خزشی و در جریان پتانسیل (غیرلزج).}
+  \label{fig:stokes}
+\end{figure}
+
+دو نکته از شکل~\ref{fig:stokes}:
+\begin{itemize}
+  \item خطوط جریان نسبت به صفحه‌ی استوا \emph{متقارن}‌اند (بالادست و پایین‌دست یکسان): جریان خزشی برگشت‌پذیر است و دنباله یا جدایش ندارد.
+  \item اثر کره تا فاصله‌های دور می‌رسد: اختلال سرعت مثل $R/r$ کم می‌شود (در جریان پتانسیل مثل $(R/r)^3$). روی استوا در $r=5R$ سرعت هنوز $0.85\,v_\infty$ و در $r=10R$ برابر $0.925\,v_\infty$ است. به همین دلیل در ویسکومتر گوی ساقط، دیواره‌ی ظرف باید بسیار دورتر از چند برابر قطر گوی باشد، یا اثر دیواره تصحیح شود.
+\end{itemize}
+
+\textbf{۵. تاوایی و فشار.} با $f''-2f/r^2=-2C_2/r$ (جمله‌های $C_1$ و $C_3$ حذف می‌شوند):
+\[
+E^2\psi=-\frac{2C_2}{r}\sin^2\theta=-\frac{3v_\infty R}{2r}\sin^2\theta
+\quad\Longrightarrow\quad
+w_\phi=\frac{E^2\psi}{r\sin\theta}=-\frac32\,v_\infty\frac{R}{r^2}\sin\theta .
+\]
+تاوایی روی سطح کره تولید شده و مثل $1/r^2$ کم می‌شود. برای فشار، \lr{BSL} سرعت‌ها را در مولفه‌های $r$ و $\theta$ معادله‌ی ناویه–استوکس می‌گذارد و پس از «محاسبات طولانی» $\nabla\Pm$ را می‌یابد. راه کوتاه‌تر استفاده از اتحاد $\nabla^2\vect v=-\curl\vect w$ (کادر زیربخش جریان غیرچرخشی) است. در جریان خزشی $\nabla\Pm=\mu\nabla^2\vect v=-\mu\curl(w_\phi\uvec\phi)$ و با \lr{curl} در مختصات کروی\footnote{\lr{BSL, Table A.7-3.}}:
+\begin{align*}
+\pd{\Pm}{r}&=-\frac{\mu}{r\sin\theta}\pd{}{\theta}\left(w_\phi\sin\theta\right)=3\left(\frac{\mu v_\infty}{R^2}\right)\left(\frac Rr\right)^3\cos\theta,\\
+\frac1r\pd{\Pm}{\theta}&=+\frac{\mu}{r}\pd{}{r}\left(rw_\phi\right)
+\quad\Longrightarrow\quad
+\pd{\Pm}{\theta}=\frac32\left(\frac{\mu v_\infty}{R}\right)\left(\frac Rr\right)^2\sin\theta ,
+\end{align*}
+که همان معادله‌های کتاب \lr{BSL} است.\footnote{\lr{BSL, Eqs.~4.2-15 and 4.2-16.}} با انتگرال‌گیری، شرط $\Pm\to p_0$ در $r\to\infty$ و $\Pm=p+\rho gz$ (گرانش در جهت $-z$):
+\begin{equation}
+\keyresult{p=p_0-\rho gz-\frac32\left(\frac{\mu v_\infty}{R}\right)\left(\frac Rr\right)^2\cos\theta}
+\label{eq:sphere-p}
+\end{equation}
+روی سطح کره، فشار در نقطه‌ی سکون جلویی ($\theta=\pi$) به اندازه‌ی $\tfrac32\mu v_\infty/R$ بیشتر و در پشت کره ($\theta=0$) به همین اندازه کمتر از $p_0-\rho gz$ است.
+
+\textbf{۶. نیروی درگ.} بردار یکه‌ی $\vect n=\uvec r$ از کره به سمت سیال است، پس نیروی سیال بر واحد سطح کره برابر $-\vect n\cdot\tens\pi$ است (قاعده‌ی فصل~\ref{ch:stress}). مولفه‌ی $z$ نیروی کل:
+\[
+F_z=\int_0^{2\pi}\!\!\int_0^{\pi}\left(-p\cos\theta+\tau_{r\theta}\sin\theta\right)\Big|_{r=R}R^2\sin\theta\,d\theta\,d\phi .
+\]
+روی سطح $\tau_{rr}=-2\mu\,\partial v_r/\partial r=0$ است و از \eqref{eq:sphere-vth} به دست می‌آید $\tau_{r\theta}|_{R}=-\mu\,\partial v_\theta/\partial r|_{R}=\tfrac32(\mu v_\infty/R)\sin\theta$. با $\int_0^\pi\cos^2\theta\sin\theta\,d\theta=\tfrac23$ و $\int_0^\pi\sin^3\theta\,d\theta=\tfrac43$:
+\begin{alignat*}{2}
+&\text{جمله‌ی $-\rho gz$ در فشار:}\qquad && F_b=\tfrac43\pi R^3\rho g\qquad\text{(شناوری)}\\
+&\text{جمله‌ی دینامیکی فشار:} && F^{(n)}=2\pi\mu Rv_\infty\qquad\text{(درگ فرم)}\\
+&\text{تنش برشی:} && F^{(t)}=4\pi\mu Rv_\infty\qquad\text{(درگ اصطکاکی)}
+\end{alignat*}
+\begin{equation}
+\keyresult{F_k=F^{(n)}+F^{(t)}=2\pi\mu Rv_\infty+4\pi\mu Rv_\infty=6\pi\mu Rv_\infty}
+\qquad\text{(قانون استوکس)}
+\label{eq:stokes-law}
+\end{equation}
+یک‌سوم درگ از فشار و دوسوم آن از اصطکاک است. \lr{BSL} همین نتیجه را از راه دیگری هم به دست می‌آورد: برابر قرار دادن توان نیروی درگ ($F_kv_\infty$) با آهنگ اتلاف ویسکوز در کل سیال.\footnote{\lr{BSL, Eqs.~4.2-18 to 4.2-20.}} قانون استوکس برای $\Rey<0.1$ معتبر است؛ با در نظر گرفتن اینرسی (روش بسط‌های مجانبی هم‌ساز) $F_k=6\pi\mu Rv_\infty\left[1+\tfrac{3}{16}\Rey+\cdots\right]$ به دست می‌آید که تا $\Rey\approx1$ خوب است.
+
+\begin{workedex}[سرعت حد سقوط گوی و ویسکومتر گوی ساقط]
+گوی فولادی به قطر $D=2.00\ \text{mm}$ و چگالی $\rho_s=7800\ \text{kg/m}^3$ در گلیسرین ($\rho=1260\ \text{kg/m}^3$ و $\mu=1.41\ \text{Pa·s}$) رها می‌شود. سرعت حد چقدر است؟
+
+\textbf{حل.} در سرعت حد برآیند نیروها صفر است. اگر دستگاه مختصات را به گوی بچسبانیم، مسئله دقیقاً همین مثال است (سیال با $v_\infty=v_t$ رو به بالا به کره‌ی ساکن می‌رسد). وزن $=$ شناوری $+$ درگ:
+\[
+\tfrac43\pi R^3\rho_sg=\tfrac43\pi R^3\rho g+6\pi\mu Rv_t
+\quad\Longrightarrow\quad
+\keyresult{v_t=\frac{2R^2(\rho_s-\rho)g}{9\mu}}
+\]
+با $R=1.00\times10^{-3}\ \text{m}$:
+\[
+v_t=\frac{2\,(1.00\times10^{-6})(6540)(9.81)}{9\,(1.41)}=1.01\times10^{-2}\ \text{m/s}\approx1.0\ \text{cm/s}.
+\]
+\textbf{کنترل فرض جریان خزشی:}
+\[
+\Rey=\frac{Dv_t\rho}{\mu}=\frac{(2\times10^{-3})(1.01\times10^{-2})(1260)}{1.41}=0.018<0.1\quad\checkmark
+\]
+
+نیروی درگ $F_k=6\pi\mu Rv_t=2.69\times10^{-4}\ \text{N}$ است (برابر وزن منهای شناوری)، که $0.90\times10^{-4}\ \text{N}$ آن درگ فرم و $1.79\times10^{-4}\ \text{N}$ درگ اصطکاکی است. ثابت زمانی رسیدن به سرعت حد (با چشم‌پوشی از جرم افزوده) $m/(6\pi\mu R)=2R^2\rho_s/(9\mu)\approx1.2\ \text{ms}$ است؛ پس فرض شبه‌پایا کاملاً موجه است (فصل~\ref{ch:scaling}).
+
+\textbf{ویسکومتر:} همین رابطه را برعکس می‌خوانند: با اندازه‌گیری $v_t$، $\mu=2R^2(\rho_s-\rho)g/(9v_t)$.
+
+\textbf{مقایسه:} برای دانه‌ی ماسه‌ی ریز ($D=40\ \mu\text{m}$، $\rho_s=2650\ \text{kg/m}^3$) در آب ($\mu=1.0\times10^{-3}\ \text{Pa·s}$): $v_t=1.4\ \text{mm/s}$ و $\Rey=0.058$؛ قانون استوکس هنوز برقرار است. ولی $\Rey\propto D\,v_t\propto D^3$ است و برای دانه‌های کمی درشت‌تر به سرعت از محدوده‌ی استوکس خارج می‌شود.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:streamfn}]
+\textbf{تابع جریان صفحه‌ای (کارتزین):}
+\begin{align*}
+&\text{\lr{Deen}:} && v_x=\pd{\psi}{y},\quad v_y=-\pd{\psi}{x},\quad w_z=-\nabla^2\psi\\
+&\text{\lr{BSL}:} && v_x=-\pd{\psi}{y},\quad v_y=+\pd{\psi}{x},\quad w_z=+\nabla^2\psi\\
+&\text{قطبی ($r,\theta$)، \lr{BSL}:} && v_r=-\frac1r\pd{\psi}{\theta},\quad v_\theta=+\pd{\psi}{r}\qquad(\text{\lr{Deen}: علامت‌ها برعکس})\\
+&\text{خط جریان:} && \psi=\text{cte}\qquad(\vect v\cdot\nabla\psi=0)\\
+&\text{دبی بر واحد عمق:} && q=\psi_2-\psi_1\quad(\text{\lr{BSL:}\ } \psi_1-\psi_2)
+\end{align*}
+\textbf{تاوایی:}
+\begin{align*}
+&\text{تعریف؛ چرخش صلب:} && \vect w=\curl\vect v;\qquad \vect w=2\vect\omega\\
+&\text{غیرچرخشی:} && \vect w=\vect0\;\Rightarrow\;\vect v=\nabla\phi\ \ (\text{\lr{BSL:}\ }\vect v=-\nabla\phi),\quad \nabla^2\phi=0\\
+&\text{معادله‌ی تاوایی:} && \frac{D\vect w}{Dt}=[\vect w\cdot\nabla\vect v]+\nu\nabla^2\vect w\\
+&\text{دوبعدی:} && \frac{Dw_z}{Dt}=\nu\nabla^2w_z
+\end{align*}
+\textbf{معادله‌ی $\psi$ (صفحه‌ای):}
+\begin{align*}
+&\text{\lr{Deen}:} && \pd{}{t}(\nabla^2\psi)-\frac{\partial(\psi,\nabla^2\psi)}{\partial(x,y)}=\nu\nabla^4\psi\\
+&\text{\lr{BSL}:} && \pd{}{t}(\nabla^2\psi)+\frac{\partial(\psi,\nabla^2\psi)}{\partial(x,y)}=\nu\nabla^4\psi\\
+&\text{ژاکوبی:} && \frac{\partial(f,g)}{\partial(x,y)}=\pd{f}{x}\pd{g}{y}-\pd{f}{y}\pd{g}{x}\\
+&\text{خزشی پایا؛ غیرچرخشی:} && \nabla^4\psi=0;\qquad \nabla^2\psi=0\\
+&\text{دیواره‌ی ساکن:} && \psi=\text{cte},\quad \partial\psi/\partial n=0
+\end{align*}
+\textbf{تقارن محوری (\lr{BSL}):}
+\begin{align*}
+&\text{کروی:} && v_r=-\frac{1}{r^2\sin\theta}\pd{\psi}{\theta},\quad v_\theta=\frac{1}{r\sin\theta}\pd{\psi}{r},\quad w_\phi=\frac{E^2\psi}{r\sin\theta}\\
+& && E^2=\pdd{}{r}+\frac{\sin\theta}{r^2}\pd{}{\theta}\left(\frac1{\sin\theta}\pd{}{\theta}\right)\\
+&\text{استوانه‌ای ($r,z$):} && v_z=-\frac1r\pd{\psi}{r},\quad v_r=\frac1r\pd{\psi}{z},\quad E^2=\pdd{}{r}-\frac1r\pd{}{r}+\pdd{}{z}\\
+&\text{خزشی پایا؛ دبی:} && E^4\psi=0;\qquad Q=2\pi|\psi_2-\psi_1|\ \text{(بین دو سطح جریان)}
+\end{align*}
+\textbf{جریان خزشی حول کره ($\Rey<0.1$):}
+\begin{align*}
+&\psi=-\tfrac12v_\infty R^2\sin^2\theta\left[(r/R)^2-\tfrac32(r/R)+\tfrac12(R/r)\right]\\
+&v_r=v_\infty\left[1-\tfrac32(R/r)+\tfrac12(R/r)^3\right]\cos\theta\\
+&v_\theta=-v_\infty\left[1-\tfrac34(R/r)-\tfrac14(R/r)^3\right]\sin\theta\\
+&p=p_0-\rho gz-\tfrac32(\mu v_\infty/R)(R/r)^2\cos\theta,\qquad \tau_{r\theta}|_R=\tfrac32(\mu v_\infty/R)\sin\theta\\
+&F_k=\underbrace{2\pi\mu Rv_\infty}_{\text{فرم}}+\underbrace{4\pi\mu Rv_\infty}_{\text{اصطکاک}}=6\pi\mu Rv_\infty,\qquad v_t=\frac{2R^2(\rho_s-\rho)g}{9\mu}
+\end{align*}
+\textbf{اتحادها:}
+\begin{align*}
+&\curl\nabla s=\vect0,\qquad \divg(\curl\vect v)=0,\qquad [\vect v\cdot\nabla\vect v]=\nabla(\tfrac12v^2)-\vect v\times\vect w\\
+&\nabla^2\vect v=-\curl\vect w\qquad(\text{اگر }\divg\vect v=0)
+\end{align*}
+\end{summary}

@@ -1,0 +1,27 @@
+% Axial flow along an inclined rod: axisymmetric flow in cylindrical coordinates (r, z)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thick},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position 0.1 with {\arrow{Stealth}},
+                mark=at position 0.93 with {\arrow{Stealth}}}},
+    declare function={th(\uu)=tanh(max(min(\uu,4),-4));
+                     off(\hh,\bb,\x)=\hh+\bb*(th((\x-0.05)/0.32)-th((\x-2.95)/0.32))/2;}]
+  \begin{scope}[rotate=42]
+    % streamlines (in a plane through the axis): parallel to the rod, bending around its ends
+    \foreach \hh/\bb in {0.5/0.16,0.8/0.10,1.1/0.06} {
+      \draw[sl,arr] plot[domain=-1.3:4.3,samples=100] (\x,{off(\hh,\bb,\x)});
+      \draw[sl,arr] plot[domain=-1.3:4.3,samples=100] (\x,{-off(\hh,\bb,\x)});
+    }
+    % rod
+    \fill[gray!25] (0,-0.35) rectangle (3,0.35);
+    \fill[gray!35] (3,0) ellipse (0.12 and 0.35);
+    \draw[thick] (0,-0.35) -- (3,-0.35);
+    \draw[thick] (0,0.35) -- (3,0.35);
+    \draw[thick] (3,0) ellipse (0.12 and 0.35);
+    \draw[thick] (0,0.35) arc (90:270:0.12 and 0.35);
+    \draw[thick,densely dotted] (0,-0.35) arc (-90:90:0.12 and 0.35);
+    % symmetry axis (z) and radial coordinate r
+    \draw[inkred,densely dashed] (-1.45,0) -- (4.3,0);
+    \draw[->,inkred,thick] (4.3,0) -- (4.75,0) node[above right=-2pt]{$z$};
+    \draw[->,inkred,thick] (1.5,0) -- (1.5,0.66) node[left=-1pt,font=\footnotesize]{$r$};
+  \end{scope}
+\end{tikzpicture}

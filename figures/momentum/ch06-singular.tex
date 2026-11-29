@@ -1,0 +1,19 @@
+% Toy singular-perturbation problem  ε y'' + y' = 0, y(0)=0, y(1)=1:
+% exact solution y = (1 - exp(-x/ε)) / (1 - exp(-1/ε)) vs. the outer solution y = 1
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[width=8.2cm,height=5.0cm,
+      xmin=0,xmax=1,ymin=0,ymax=1.15,
+      xlabel={$x$},ylabel={$y$},
+      xtick={0,0.2,0.4,0.6,0.8,1},ytick={0,0.5,1},
+      legend style={at={(0.97,0.05)},anchor=south east,font=\footnotesize,cells={anchor=west}},
+      samples=200,domain=0:1]
+    \addplot[blue!70!black,thick] {(1-exp(-x/0.1))/(1-exp(-10))};
+    \addlegendentry{$\varepsilon=0.1$}
+    \addplot[inkred,thick] {(1-exp(-x/0.03))/(1-exp(-1/0.03))};
+    \addlegendentry{$\varepsilon=0.03$}
+    \addplot[black,dashed,thick,domain=0.0:1] {1};
+    \addlegendentry{$\varepsilon=0$}
+    \draw[<->,gray] (axis cs:0,0.45) -- (axis cs:0.1,0.45);
+    \node[font=\footnotesize,anchor=west] at (axis cs:0.11,0.45) {$\sim\varepsilon$};
+  \end{axis}
+\end{tikzpicture}

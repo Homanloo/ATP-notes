@@ -1,0 +1,52 @@
+% Pillbox control volume of thickness 2l around a piece S_I of the interface:
+% (a) side (cross-section) view, (b) top view with contour C, dC, t and m  (Deen Fig. 5-7)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    declare function={yI(\x)=0.3*sin(\x*90/2.2);},
+    every node/.style={inner sep=2pt}]
+  \def\l{0.3}
+  % ================= (a) side view =================
+  \begin{scope}
+    % control volume
+    \fill[supp!12] plot[domain=-2.2:2.2,samples=40] (\x,{yI(\x)+\l})
+                   -- plot[domain=2.2:-2.2,samples=40] (\x,{yI(\x)-\l}) -- cycle;
+    \draw[dashed] plot[domain=-2.2:2.2,samples=40] (\x,{yI(\x)+\l});
+    \draw[dashed] plot[domain=-2.2:2.2,samples=40] (\x,{yI(\x)-\l});
+    \draw[very thick,supp] (-2.2,{yI(-2.2)-\l}) -- (-2.2,{yI(-2.2)+\l});
+    \draw[very thick,supp] (2.2,{yI(2.2)-\l}) -- (2.2,{yI(2.2)+\l});
+    % interface
+    \draw[inkred!45,thick] plot[domain=-2.95:-2.2,samples=10] (\x,{yI(\x)});
+    \draw[inkred!45,thick] plot[domain=2.2:2.95,samples=10] (\x,{yI(\x)});
+    \draw[very thick,inkred] plot[domain=-2.2:2.2,samples=40] (\x,{yI(\x)});
+    % m at the two ends (tangent to the interface, outward)
+    \draw[->,thick] (2.2,0.3) -- (3.05,0.3) node[right]{$\vect m$};
+    \draw[->,thick] (-2.2,-0.3) -- (-3.05,-0.3) node[left]{$\vect m$};
+    % normal at the centre (local normal (-0.209,0.978))
+    \draw[->,thick,blue!70!black] (0,0) -- (-0.27,1.25) node[above]{$\vect n$};
+    % thickness 2l
+    \draw[|<->|,thin] (1.15,{yI(1.15)-\l}) -- (1.15,{yI(1.15)+\l});
+    \node[above right,inner sep=1pt] at (1.15,{yI(1.15)+\l}) {$2\ell$};
+    % S_I
+    \draw[thin] (0.75,{yI(0.75)}) -- (0.55,-0.85) node[below]{$S_I$};
+    % fluids
+    \node at (-1.35,0.95) {\rl{سیال ۲}};
+    \node at (-1.35,-1.05) {\rl{سیال ۱}};
+    \node[font=\footnotesize] at (0,-1.75) {\rl{(الف) نمای جانبی (برش)}};
+  \end{scope}
+  % ================= (b) top view =================
+  \begin{scope}[shift={(7.4,0)}]
+    \filldraw[thick,fill=supp!12] (0,0) ellipse (2 and 0.85);
+    \node at (-0.85,0.22) {$S_I$};
+    \node at (-2.15,0.62) {$C$};
+    % normal at the centre
+    \draw[->,thick,blue!70!black] (0,0) -- (0,1.55) node[above]{$\vect n$};
+    \draw[thin,blue!70!black] (0,0.16) -- (0.16,0.16) -- (0.16,0);
+    % m at two points of C (outward, tangent to S_I)
+    \draw[->,thick] (1.970,0.148) -- (2.709,0.455) node[right]{$\vect m$};
+    \draw[->,thick] (-1.286,-0.651) -- (-1.554,-1.405) node[below left]{$\vect m$};
+    % line element dC with unit tangent t
+    \draw[line width=2.2pt,exmp] plot[domain=-104:-76,samples=12] ({2*cos(\x)},{0.85*sin(\x)});
+    \node[exmp,below] at (0,-0.9) {$dC$};
+    \draw[->,thick,exmp] (0.48,-0.825) -- (1.25,-0.745) node[right]{$\vect t$};
+    \node[font=\footnotesize] at (0,-1.75) {\rl{(ب) نمای بالا}};
+  \end{scope}
+\end{tikzpicture}

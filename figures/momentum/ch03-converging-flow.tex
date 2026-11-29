@@ -1,0 +1,29 @@
+% steady plane stagnation (converging) flow v = (a x, -a y, 0).
+% Streamlines x y = C; red dots = positions of one fluid particle at equal time steps
+% (x_k = x_0 e^{k a Δt}, e^{a Δt} = 1.35, x_0 = 0.35, C = 0.7).
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.25cm,y=1.25cm,
+    flow/.style={thick,blue!70!black,postaction={decorate},
+      decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=2.2mm]}}}}]
+  % axes
+  \draw[->] (-2.7,0) -- (2.8,0) node[right]{$x$};
+  \draw[->] (0,0) -- (0,2.45) node[above]{$y$};
+  % streamlines x y = C (both sides of the symmetry axis x = 0)
+  % parametrised by s = ln x (even point spacing); start at y = 2.25, end at x = 2.6
+  \foreach \C/\ls in {0.3/-2.0144,0.7/-1.1673,1.2/-0.6285,1.8/-0.2231}{
+    \draw[flow] plot[domain=\ls:0.9555,samples=60] ({exp(\x)},{\C/exp(\x)});
+    \draw[flow] plot[domain=\ls:0.9555,samples=60] ({-exp(\x)},{\C/exp(\x)});
+  }
+  \draw[flow] (0,2.25) -- (0,0.05);
+  % particle positions at equal time intervals on the streamline C = 0.7
+  \foreach \X/\Y in {0.35/2.0,0.4725/1.481,0.638/1.097,0.861/0.813,1.163/0.602,1.570/0.446,2.119/0.330}
+    \fill[inkred] (\X,\Y) circle (2.3pt);
+  \node[inkred,font=\footnotesize,anchor=west,align=left] at (1.6,1.85)
+    {\rl{یک ذره در زمان‌های}\\ $t_0,\ t_0+\Delta t,\ t_0+2\Delta t,\ \dots$};
+  % fixed probe
+  \draw[thick,fill=white] (-1.53,0.67) rectangle ++(0.16,0.16);
+  \draw[thin] (-1.53,0.83) -- (-2.0,1.5);
+  \node[font=\footnotesize,anchor=south] at (-2.0,1.5) {\rl{پروب ثابت}};
+  % stagnation point
+  \fill (0,0) circle (1.6pt);
+  \node[font=\footnotesize,below] at (0,-0.05) {\rl{نقطه‌ی سکون}};
+\end{tikzpicture}

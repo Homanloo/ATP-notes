@@ -1,0 +1,29 @@
+% simple shear = pure straining (Γ) + rigid rotation (Ω)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    orig/.style={thick,gray!70!black},
+    def/.style={thick,inkred,fill=inkred!10}]
+  \def\s{1.5}\def\g{0.5}   % side, shear amount γ = γ̇ Δt
+  % simple shear: (x,y) -> (x + g y, y)
+  \begin{scope}[shift={(0,0)}]
+    \draw[def] (0,0) -- (\s,0) -- (\s+\g*\s,\s) -- (\g*\s,\s) -- cycle;
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \node[align=center,font=\footnotesize] at (0.9,-0.6) {\rl{برش ساده}\\ $\nabla\vect v$};
+  \end{scope}
+  \node at (2.95,0.75) {\Large $=$};
+  % pure strain: (x,y) -> (x + g/2 y, y + g/2 x)
+  \begin{scope}[shift={(3.6,0)}]
+    \draw[def] (0,0) -- (\s,0.5*\g*\s) -- (\s+0.5*\g*\s,\s+0.5*\g*\s) -- (0.5*\g*\s,\s) -- cycle;
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[->,supp,thick] (0.2,0.2) -- (1.95,1.95);
+    \draw[->,supp,thick] (1.25,0.25) -- (0.55,0.95);
+    \node[align=center,font=\footnotesize] at (0.9,-0.6) {\rl{کشش خالص در امتداد ۴۵°}\\ $\tens\Gamma$};
+  \end{scope}
+  \node at (6.55,0.75) {\Large $+$};
+  % rigid rotation by -g/2 rad (clockwise)
+  \begin{scope}[shift={(7.3,0)}]
+    \draw[def,rotate around={-14.3:(\s/2,\s/2)}] (0,0) rectangle (\s,\s);
+    \draw[orig] (0,0) rectangle (\s,\s);
+    \draw[->,supp,thick] ($(\s/2,\s/2)+(110:1.15)$) arc (110:70:1.15);
+    \node[align=center,font=\footnotesize] at (0.75,-0.6) {\rl{چرخش صلب ساعت‌گرد}\\ $\tens\Omega$};
+  \end{scope}
+\end{tikzpicture}

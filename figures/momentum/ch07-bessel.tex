@@ -1,0 +1,23 @@
+% Bessel functions J0 and J1 with the first zeros of J0 (data/ch07-bessel.dat from data/ch07-data.py).
+\begin{tikzpicture}
+  \begin{axis}[width=11.5cm,height=5.0cm,
+      xmin=0,xmax=14,ymin=-0.65,ymax=1.08,
+      xtick={0,2,...,14},ytick={-0.5,0,0.5,1},
+      xlabel={$x$},
+      grid=major,grid style={gray!18},
+      tick label style={font=\scriptsize},label style={font=\small},
+      legend style={font=\footnotesize,draw=gray!50,at={(0.98,0.97)},anchor=north east},
+      legend cell align=left]
+    \draw[gray!70] (axis cs:0,0) -- (axis cs:14,0);
+    \addplot[blue!70!black,thick] table[x=x,y=J0] {figures/momentum/data/ch07-bessel.dat};
+    \addlegendentry{$J_0(x)$}
+    \addplot[inkred,thick,densely dashed] table[x=x,y=J1] {figures/momentum/data/ch07-bessel.dat};
+    \addlegendentry{$J_1(x)$}
+    \addplot[only marks,mark=*,mark size=1.6pt,blue!70!black,forget plot]
+      coordinates {(2.4048,0) (5.5201,0) (8.6537,0) (11.7915,0)};
+    \node[font=\scriptsize,anchor=north east] at (axis cs:2.38,-0.02) {$\alpha_1$};
+    \node[font=\scriptsize,anchor=south east] at (axis cs:5.48,0.02) {$\alpha_2$};
+    \node[font=\scriptsize,anchor=north east] at (axis cs:8.62,-0.02) {$\alpha_3$};
+    \node[font=\scriptsize,anchor=south east] at (axis cs:11.75,0.02) {$\alpha_4$};
+  \end{axis}
+\end{tikzpicture}

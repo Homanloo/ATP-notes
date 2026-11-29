@@ -1,0 +1,37 @@
+% Blasius velocity profile (computed: data/ch10-blasius.dat from data/ch10-blasius.py, RK4 + shooting)
+% vs the cubic profile of the von Karman method (BSL Eq. 4.4-18) and the "Stokes-problem" estimate
+% erf(xi/2) (supplementary box on similarity).  Cf. BSL Fig. 4.4-3.
+\begin{tikzpicture}
+  \begin{axis}[
+      width=11.8cm,height=7.0cm,
+      xmin=0,xmax=7,ymin=0,ymax=1.1,
+      xtick={0,1,...,7},ytick={0,0.2,...,1.0},
+      xlabel={$\xi=y\sqrt{v_\infty/\nu x}=\sqrt2\,\eta$},
+      ylabel={$v_x/v_\infty=f'$},
+      grid=major,grid style={gray!20},
+      tick label style={font=\small},label style={font=\small},
+      legend pos=south east,
+      legend style={font=\footnotesize,draw=gray!50,fill=white,row sep=1pt,cells={anchor=east}},
+      legend cell align=right]
+    % exact (numerical) Blasius
+    \addplot[blue!70!black,very thick] table[x=xi,y=fp] {figures/momentum/data/ch10-blasius.dat};
+    \addlegendentry{\rl{حل دقیق بلازیوس (عددی)}}
+    % cubic profile of the integral method, delta = 4.64 x / sqrt(Re_x)
+    \addplot[inkred,thick,dashed,domain=0:4.641,samples=60] {1.5*(x/4.641)-0.5*(x/4.641)^3};
+    \addlegendentry{\rl{پروفایل درجه‌ی سه (فون کارمن)}}
+    \addplot[inkred,thick,dashed,domain=4.641:7,forget plot] {1};
+    % Stokes-problem analogue erf(xi/2)
+    \addplot[gray!70!black,thick,dotted,domain=0:7,samples=80] {erf(x/2)};
+    \addlegendentry{\rl{تقریب مسئله‌ی استوکس}: $\operatorname{erf}(\xi/2)$}
+    % wall slope 0.332
+    \addplot[blue!70!black,thin,domain=0:2.0,forget plot] {0.33206*x};
+    \node[blue!70!black,font=\footnotesize,anchor=west] at (axis cs:1.55,0.36) {$0.332\,\xi$};
+    % delta_99 and polynomial delta
+    \draw[gray,densely dashed] (axis cs:0,0.99) -- (axis cs:7,0.99);
+    \node[font=\footnotesize,anchor=south west] at (axis cs:0.05,0.99) {$0.99$};
+    \draw[blue!70!black,densely dashed] (axis cs:4.91,0) -- (axis cs:4.91,0.99);
+    \node[blue!70!black,font=\footnotesize,anchor=south west] at (axis cs:4.93,1.0) {$\delta_{99}{:}\ 4.91$};
+    \draw[inkred,densely dashed] (axis cs:4.641,0) -- (axis cs:4.641,1);
+    \node[inkred,font=\footnotesize,anchor=south east] at (axis cs:4.62,1.0) {$\delta{:}\ 4.64$};
+  \end{axis}
+\end{tikzpicture}

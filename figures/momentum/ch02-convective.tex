@@ -1,0 +1,19 @@
+% Convective transport of momentum through a plane normal to x  (BSL Fig. 1.7-1)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    x={(1cm,0cm)},y={(-0.5cm,-0.35cm)},z={(0cm,1cm)}]
+  \draw[->,inkred] (0,0,0) -- (3.4,0,0) node[right]{$x$};
+  \draw[->,inkred] (0,0,0) -- (0,2.6,0) node[below left]{$y$};
+  \draw[->,inkred] (0,0,0) -- (0,0,2.5) node[above]{$z$};
+  % cube
+  \draw[inkred,thick] (1.0,0.3,0.3) -- (2.6,0.3,0.3) -- (2.6,0.3,1.8) -- (1.0,0.3,1.8) -- cycle;
+  \draw[inkred,thick] (1.0,1.6,0.3) -- (2.6,1.6,0.3) -- (2.6,1.6,1.8) -- (1.0,1.6,1.8) -- cycle;
+  \foreach \p in {(1.0,0.3,0.3),(2.6,0.3,0.3),(2.6,0.3,1.8),(1.0,0.3,1.8)}
+    \draw[inkred,thick] \p -- ++(0,1.3,0);
+  % plane x = const (blue)
+  \fill[exmp!18,opacity=0.85] (1.8,0.3,0.3) -- (1.8,1.6,0.3) -- (1.8,1.6,1.8) -- (1.8,0.3,1.8) -- cycle;
+  \draw[exmp,thick] (1.8,0.3,0.3) -- (1.8,1.6,0.3) -- (1.8,1.6,1.8) -- (1.8,0.3,1.8) -- cycle;
+  \node[exmp,font=\footnotesize] at (2.2,0.3,2.25) {\rl{سطح عمود بر محور $x$}};
+  % velocity vector crossing the plane
+  \draw[->,very thick,blue!60!black] (0.9,1.2,0.6) -- (2.4,0.9,1.3) node[right]{$\vect v$};
+  \node[font=\footnotesize,text=blue!60!black] at (0.3,2.0,0.4) {\rl{بردار سرعت}};
+\end{tikzpicture}

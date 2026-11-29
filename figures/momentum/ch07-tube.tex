@@ -1,0 +1,24 @@
+% Pressure-driven start-up flow in a tube of length L.  The gray profile is for orientation only.
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\L{6.0}\def\R{0.9}
+  \fill[blue!4] (0,-\R) rectangle (\L,\R);
+  \draw[very thick] (0,\R) -- (\L,\R);
+  \draw[very thick] (0,-\R) -- (\L,-\R);
+  \draw[thin] (0,-\R) -- (0,\R);  \draw[thin] (\L,-\R) -- (\L,\R);
+  \draw[dash dot,gray] (-0.3,0) -- (\L+0.3,0);
+  \node[left] at (-0.15,0.45) {$\Pm_1$};
+  \node[right] at (\L+0.15,0.45) {$\Pm_2$};
+  % axes at the inlet
+  \draw[->,inkred] (0.25,0) -- (0.25,0.75) node[right] {$r$};
+  \draw[->,inkred] (0.25,0) -- (0.95,0) node[below] {$z$};
+  % a developing profile (gray)
+  \draw[gray!60!black,thin] (3.6,-\R) -- (3.6,\R);
+  \foreach \y in {-0.75,-0.5,...,0.8}
+    \draw[->,gray!60!black,thin] (3.6,\y) -- ++({1.0*(1-(\y/\R)^2)},0);
+  \draw[gray!60!black,thick,domain=-\R:\R,samples=40,smooth] plot ({3.6+1.0*(1-(\x/\R)^2)},\x);
+  \node[gray!50!black,font=\footnotesize,anchor=west] at (4.75,0.35) {$v_z(r,t)$};
+  % length
+  \draw[gray,densely dotted] (0,-\R) -- (0,-1.5);  \draw[gray,densely dotted] (\L,-\R) -- (\L,-1.5);
+  \draw[<->] (0,-1.35) -- node[fill=white,inner sep=1pt] {$L$} (\L,-1.35);
+  \node[inkred,font=\footnotesize] at (\L/2,1.25) {\lr{``pressure driven''}};
+\end{tikzpicture}

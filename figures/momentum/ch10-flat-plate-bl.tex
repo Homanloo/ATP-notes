@@ -1,0 +1,46 @@
+% Boundary-layer growth on a flat plate: delta(x) ~ sqrt(x), uniform ("plug") outer flow,
+% velocity profiles at two stations.
+% (cf. BSL Fig. 4.4-2).  Profiles: cubic approximation 3/2 z - 1/2 z^3 (Ex. 4.4-1).
+\begin{tikzpicture}[>=Stealth,font=\small,
+    declare function={phi(\z)=1.5*\z-0.5*\z^3; dl(\x)=0.74*sqrt(\x);},
+    prof/.style={->,thin}]
+  \def\U{1.2}\def\top{3.0}\def\Lp{9.6}
+  % ---------- plate ----------
+  \fill[pattern=north east lines,pattern color=black!45] (0,-0.2) rectangle (\Lp,0);
+  \draw[very thick] (0,0) -- (\Lp,0);
+  % ---------- approaching uniform stream ----------
+  \foreach \y in {0.3,0.75,...,2.8}
+    \draw[->,blue!70!black] (-2.15,\y) -- ++(\U,0);
+  \node[blue!70!black,above] at (-1.55,2.85) {$v_\infty$};
+  % ---------- boundary-layer edge delta(x) ----------
+  \fill[inkred!7,domain=0:\Lp,samples=60] (0,0) -- plot (\x,{dl(\x)}) -- (\Lp,0) -- cycle;
+  \draw[thick,inkred,domain=0:\Lp,samples=60,smooth] plot (\x,{dl(\x)});
+  % ---------- station A (light) ----------
+  \pgfmathsetmacro{\dA}{dl(2.6)}
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[gray] (0,0) -- (0,\top);
+    \foreach \y in {0.2,0.5,...,2.9} {
+      \pgfmathsetmacro{\u}{(\y<\dA) ? \U*phi(\y/\dA) : \U}
+      \draw[prof,gray] (0,\y) -- (\u,\y);}
+    \draw[gray,thick,domain=0:1,samples=30] plot ({\U*phi(\x)},{\dA*\x}) -- (\U,\top);
+  \end{scope}
+  % ---------- station B (red) ----------
+  \pgfmathsetmacro{\dB}{dl(7.0)}
+  \begin{scope}[shift={(7.0,0)}]
+    \draw (0,0) -- (0,\top);
+    \foreach \y in {0.15,0.4,...,2.9} {
+      \pgfmathsetmacro{\u}{(\y<\dB) ? \U*phi(\y/\dB) : \U}
+      \draw[prof,inkred] (0,\y) -- (\u,\y);}
+    \draw[inkred,thick,domain=0:1,samples=30] plot ({\U*phi(\x)},{\dB*\x}) -- (\U,\top);
+    \draw[<->] (-0.3,0) -- (-0.3,\dB) node[midway,left]{$\delta(x)$};
+    \node[inkred,right] at (\U+0.02,1.62) {$v_x(x,y)$};
+  \end{scope}
+  % ---------- axes at the leading edge and x ----------
+  \draw[->,inkred] (0,0) -- (0,0.9) node[left]{$y$};
+  \draw[<->] (0,-0.45) -- (7.0,-0.45) node[midway,fill=white,inner sep=1pt]{$x$};
+  \node[font=\footnotesize,anchor=east] at (-0.1,-0.45) {\rl{لبه‌ی جلویی}};
+  % ---------- region labels ----------
+  \node[align=center,font=\footnotesize] at (4.85,3.35) {\rl{جریان بیرونی: یکنواخت (\lr{plug})، غیرلزج و پتانسیل}};
+  \node[font=\footnotesize,align=center] at (9.0,0.7) {\rl{لایه‌ی}\\\rl{مرزی}\\\rl{(لزج)}};
+  \node[inkred,font=\footnotesize,align=center,anchor=west] at (\Lp-0.3,2.62) {$v_x\to v_\infty$};
+\end{tikzpicture}

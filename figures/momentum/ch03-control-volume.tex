@@ -1,0 +1,30 @@
+% Arbitrary control volume V bounded by S; surface element dS with outward normal n and velocity v.
+% Right: the rectangular element Δx Δy Δz used by BSL §3.1
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------- arbitrary control volume ----------
+  \begin{scope}[rotate=35]
+    \draw[thick,inkred,fill=inkred!5] (0,0) ellipse (2.3cm and 1.3cm);
+    \coordinate (P) at (2.161,0.445);              % point on the ellipse (t = 20 deg)
+    \filldraw[inkred,fill=inkred!30,pattern=north east lines,pattern color=inkred]
+      (P) circle (0.17);
+    \draw[inkred] (P) circle (0.17);
+    \draw[->,thick,blue!70!black] (P) -- ++(1.09,0.70) node[above]{$\vect n$};
+    \draw[->,thick,exmp] (P) -- ++(1.55,-0.27) node[right]{$\vect v$};
+    \node[inkred] at (-0.5,-0.15) {\Large $V$};
+    \node[inkred] at (-2.75,-0.55) {\Large $S$};
+    \node[inkred,font=\footnotesize] at (1.75,-0.05) {$dS$};
+  \end{scope}
+  % ---------- arrow and the BSL cube ----------
+  \draw[->,thick] (3.55,0.9) -- (4.45,0.9);
+  \begin{scope}[shift={(4.9,0.15)},inkred,thick]
+    \draw (0,0) rectangle (1.4,1.4);
+    \draw (0,1.4) -- ++(0.55,0.4) -- ++(1.4,0) -- ++(0,-1.4) -- (1.4,0);
+    \draw (1.4,1.4) -- ++(0.55,0.4);
+    \draw[dashed,thin] (0,0) -- ++(0.55,0.4) -- ++(1.4,0);
+    \draw[dashed,thin] (0.55,0.4) -- ++(0,1.4);
+    \node[below,font=\footnotesize] at (0.7,0) {$\Delta x$};
+    \node[right,font=\footnotesize] at (1.95,1.0) {$\Delta z$};
+    \node[below right,font=\footnotesize] at (1.62,0.15) {$\Delta y$};
+  \end{scope}
+  \node[font=\footnotesize,align=center] at (5.9,-0.75) {\rl{المان مکعبی \lr{BSL}}};
+\end{tikzpicture}

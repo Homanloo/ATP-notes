@@ -1,0 +1,12 @@
+% Two parallel plates; the lower one moves with v0, gap l0 — used to define the viscous time scale
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\W{4.2}\def\H{1.6}\def\t{0.12}
+  \filldraw[fill=gray!25,draw=black] (0,\H) rectangle (\W,\H+\t);
+  \filldraw[fill=gray!25,draw=black] (0,-\t) rectangle (\W,0);
+  \fill[blue!5] (0,0) rectangle (\W,\H);
+  \draw[->,very thick] (\W+0.15,-\t/2) -- ++(0.9,0) node[right]{$v_0$};
+  \draw[<->] (3.3,0) -- (3.3,\H) node[midway,right]{$\ell_0$};
+  \draw[->,inkred] (-0.45,-\t) -- (-0.45,0.65) node[left]{$y$};
+  \draw[->,inkred] (-0.45,-\t) -- (0.25,-\t) node[below]{$x$};
+  \node[font=\footnotesize] at (1.6,\H/2) {\rl{سیال (در ابتدا ساکن)}};
+\end{tikzpicture}

@@ -1,0 +1,605 @@
+% =====================================================================
+%  Chapter 7 — Unsteady viscous flows: combination of variables (similarity
+%              solutions) and separation of variables
+%  (BSL §4.1, Examples 4.1-1 and 4.1-2, Problem 4D.2)
+% =====================================================================
+\chapter{جریان‌های ناپایا: ترکیب متغیرها و جداسازی متغیرها}
+\label{ch:unsteady}
+
+تمرکز این فصل بیشتر بر حل تحلیلی و ریاضی معادلات تغییر است و از نظر مفهومی چیز~تازه‌ای~ندارد.\footnote{\lr{BSL, §4.1, Examples 4.1-1 and 4.1-2, and Problem 4D.2.}} سرعت در این مسائل به بیش از یک متغیر مستقل (مثلاً مکان و زمان) بستگی دارد، پس معادله‌ی حرکت یک معادله‌ی دیفرانسیل پاره‌ای (\lr{PDE}) است.
+
+% ---------------------------------------------------------------------
+\section{روش ترکیب متغیرها (جواب‌های مشابه)}
+\label{sec:combination}
+در این روش، در صورت وجود شرایط لازم، می‌پرسیم چه \key{ترکیبی~از~متغیرهای~مستقل} مسئله وجود دارد که اگر معادله‌ی دیفرانسیل پاره‌ای را بر حسب آن ترکیب بنویسیم،
+\lr{PDE} به یک \key{معادله‌ی~دیفرانسیل~معمولی} (\lr{ODE}) بر حسب همان متغیر ترکیبی تبدیل شود. در پدیده‌های انتقال، این روش برای مسائلی قابل استفاده است که مقیاس طولی‌شان \key{بر~حسب~ابعاد~هندسی} سیستم بیان نمی‌شود؛ یعنی سیستم‌هایی که محدوده‌ی جریانشان یک محیط \emph{بی‌نهایت} یا \emph{نیمه‌بی‌نهایت} است. مثال زیر نمونه‌ای از این حالت است.
+
+\key{مثال~ناپایا.} صفحه‌ای داریم که روی آن سیالی با عمق بی‌نهایت قرار دارد (یک محیط نیمه‌بی‌نهایت). این صفحه را ناگهان با سرعت $V_0$ می‌کشیم و فرض می‌کنیم صفحه بسیار بزرگ است (شکل~\ref{fig:stokesplate}).
+\begin{itemize}
+  \item مشخصه‌ی طولی این مسئله بر اساس هندسه‌ی سیستم بیان نمی‌شود؛ برخلاف مسئله‌ای که قبلاً حل کردیم (سیال بین دو صفحه).
+  \item علاوه بر این، مشخصه‌ی طولی این سیستم \key{با~زمان~تغییر~می‌کند}. در مسئله‌ی دو صفحه، سرعت سیال (طبق شرایط مرزی) در فاصله‌ی $b$ از $V_0$ به صفر می‌رسید و $b$ را مقیاس طولی می‌گرفتیم. اینجا این فاصله بی‌نهایت است. اگر مقیاس طولی را \emph{عمقی از سیال} تعریف کنیم که در آن سرعت از $V_0$ به $0.01V_0$ می‌رسد، این مقیاس تابع زمان می‌شود. آن را $\delta(t)$ می‌نامیم: یک \term{مقیاس طولی دینامیک}{dynamic length scale}.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-stokes-plate}
+  \caption{صفحه‌ای بزرگ زیر سیالی با عمق بی‌نهایت که در $t=0$ ناگهان با سرعت $V_0$ کشیده می‌شود. طول مشخصه بر اساس هندسه‌ی سیستم مطرح نیست و تابع زمان است: عمق نفوذ $\delta(t)$. پروفایل با جواب دقیق \eqref{eq:stokes-sol} رسم شده است.}
+  \label{fig:stokesplate}
+\end{figure}
+
+\key{مثال~ناپایای~دوم.} در همین مثال فرض می‌کنیم علاوه بر صفحه‌ی پایینی، یک صفحه‌ی ثابت هم بالای سیال باشد و فاصله‌ی دو صفحه $b_0$ باشد (شکل~\ref{fig:platesearly})؛ اما می‌خواهیم سیستم را \emph{در لحظات اولیه} تحلیل کنیم، یعنی لحظاتی که
+سرعت فقط تا عمق کمی در سیال نفوذ کرده است. به عبارت دیگر، عمقی که در آن شاهد تغییر مومنتوم در داخل سیال هستیم (عمق نفوذ) نسبت به طول مشخصه‌ی سیستم، $b_0$، بسیار کوچک‌تر است. برای ناحیه‌ای از سیال که تغییرات سرعت در آن اتفاق می‌افتد، انگار صفحه‌ی بالایی در بی‌نهایت است. پس اگر در مسئله‌ی دو صفحه بخواهیم تشکیل پروفایل سرعت را در لحظات اولیه بررسی کنیم، می‌توانیم سیستم را نیمه‌بی‌نهایت در نظر بگیریم؛ چون تا آن زمان صفحه‌ی بالایی روی پروفایل سرعتی که در حال شکل‌گیری است اثری ندارد.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-plates-early}
+  \caption{دو صفحه به فاصله‌ی $b_0$؛ صفحه‌ی پایینی ناگهان حرکت می‌کند. در لحظات اولیه $\delta\ll b_0$ و صفحه‌ی بالایی هنوز «حس» نمی‌شود.}
+  \label{fig:platesearly}
+\end{figure}
+
+\key{نتیجه:} چه وقتی محیط واقعاً نیمه‌بی‌نهایت است، و چه وقتی محیط محدود است ولی سیستم در زمان‌های اولیه تحلیل می‌شود، می‌توان مسئله را با روش ترکیب متغیرها حل کرد.
+
+\key{مثال~پایا:} لایه‌ی مرزی روی صفحه‌ی تخت. فرض می‌کنیم سیالی با سرعت یکنواخت به یک صفحه‌ی تخت نزدیک می‌شود (شکل~\ref{fig:flatplatebl}). یک \term{لایه‌ی مرزی}{boundary layer} روی سطح صفحه ایجاد می‌شود. خارج از لایه‌ی مرزی، با فرض غیرلزج بودن سیال، جریان غیرلزج برقرار است و پروفایل سرعت تخت است (جریان \lr{plug}). در داخل لایه‌ی مرزی پروفایل سرعت شکل می‌گیرد، چون در آنجا نیروهای ویسکوز وجود دارند و قابل توجه‌اند؛ بنابراین شرط عدم لغزش (\lr{no slip}) روی صفحه برقرار است.
+
+$\delta$ طول مشخصه‌ی سیستم است: فاصله‌ی جایی که سرعت صفر است (دیواره) تا لبه‌ی لایه‌ی مرزی. همان‌طور که در شکل دیده می‌شود، $\delta$ تابعی از $x$ است؛ پس طول مشخصه‌ی سیستم بر اساس هندسه‌ی سیستم مطرح نمی‌شود. بنابراین می‌توان ترکیبی از متغیرهای مستقل مسئله پیدا کرد که اگر معادله‌ی پاره‌ای را بر حسب آن بنویسیم، به یک \lr{ODE} تبدیل شود. (این همان مسئله‌ی بلازیوس است؛ فصل~\ref{ch:boundarylayer}.)
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-flat-plate-bl}
+  \caption{لایه‌ی مرزی روی صفحه‌ی تخت: ضخامت $\delta(x)$ در طول صفحه رشد می‌کند. بیرون از لایه‌ی مرزی، با فرض غیرلزج بودن سیال، جریان تخت (\lr{plug}) است.}
+  \label{fig:flatplatebl}
+\end{figure}
+
+دلیل آنکه نام دیگر این روش \key{«جواب‌های مشابه»} (\lr{similarity solutions}) است، این است که \emph{شکل پروفایل کمیت انتقالی مورد نظر در زمان‌های مختلف شبیه هم است}. اگر $y$ را بر اساس عمق نفوذ $\delta(t)$ مقیاس کنیم، همه‌ی پروفایل‌ها روی یک منحنی می‌افتند (شکل~\ref{fig:similarity}): به جای تابع دومتغیره‌ی $v_x(y,t)$ (\lr{PDE}) یک تابع یک‌متغیره‌ی $v\big(y/\delta(t)\big)$ (\lr{ODE}) داریم.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-similarity}
+  \caption{جواب‌های مشابه. چپ: پروفایل سرعت در سه زمان $t_1<t_2<t_3$ (برای آب در $t=1$، $4$ و $16\ \text{s}$)؛ $\delta_1$ تا $\delta_3$ عمق نفوذ $4\sqrt{\nu t}$ در این سه زمان‌اند. راست: همان پروفایل‌ها بر حسب $\eta=y/\sqrt{4\nu t}$ روی یک منحنی می‌افتند (نشانه‌ها نقاطی از سه منحنی سمت چپ‌اند). منحنی‌ها با جواب دقیق \eqref{eq:stokes-sol} رسم شده‌اند. به جای $\eta$ می‌توان $y/\delta(t)$ را نیز به کار برد که با $\eta$ فقط یک ضریب ثابت فرق دارد.}
+  \label{fig:similarity}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{حل مسئله‌ی نیمه‌بی‌نهایت: صفحه‌ای که ناگهان به حرکت درمی‌آید}
+\label{sec:stokes}
+در ادامه مسئله‌ی محیط نیمه‌بی‌نهایت را حل می‌کنیم\footnote{\lr{BSL, §4.1, Example 4.1-1.}}؛ این مسئله به \term{مسئله‌ی اول استوکس}{Stokes' first problem} هم معروف است. جریان از نوع \lr{shear driven} است: سیال فقط به دلیل حرکت صفحه به حرکت درمی‌آید (شکل~\ref{fig:shearplate}).
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-shear-plate}
+  \caption{جریان برشی (\lr{shear driven}) بالای صفحه‌ای که با سرعت $V_0$ حرکت می‌کند. محور $y$ رو به بالا و گرانش رو به پایین است.}
+  \label{fig:shearplate}
+\end{figure}
+
+\textbf{فرضیات:} $v_x=v_x(x,y,t)$ و $v_y=v_z=0$؛ سیال نیوتنی و تراکم‌ناپذیر. محور $y$ رو به بالا و گرانش رو به پایین است، پس $g_x=g_z=0$ و $g_y=-g$.
+
+معادله‌ی پیوستگی:
+\begin{equation}
+\pd{v_x}{x}=0\quad\Longrightarrow\quad v_x=v_x(y,t)
+\label{eq:st-cont}
+\end{equation}
+معادله‌ی حرکت (بر حسب فشار اصلاح‌شده‌ی $\Pm$):
+\begin{align}
+x:&\quad \rho\pd{v_x}{t}=-\pd{\Pm}{x}+\mu\pdd{v_x}{y}\label{eq:st-x}\\
+y,\ z:&\quad -\pd{\Pm}{y}=0,\quad -\pd{\Pm}{z}=0\qquad\Longrightarrow\qquad \Pm=\Pm(x,t)\label{eq:st-P}
+\end{align}
+از \eqref{eq:st-cont}، \eqref{eq:st-x} و \eqref{eq:st-P}:
+\[
+\underbrace{\pd{\Pm}{x}}_{\text{تابع } x,\,t}
+=\underbrace{-\rho\pd{v_x}{t}+\mu\pdd{v_x}{y}}_{\text{تابع } y,\,t}=G(t).
+\]
+این تساوی فقط وقتی برقرار است که هر دو طرف فقط تابع $t$ باشند؛ آن را $G(t)$ نامیدیم. پس
+\[
+\pd{\Pm}{x}=G(t),\qquad \rho\pd{v_x}{t}=-G(t)+\mu\pdd{v_x}{y}.
+\]
+در مسئله‌ی فوق حرکت سیال فقط ناشی از حرکت صفحه با سرعت $V_0$ است و گرادیان فشاری در جهت $x$ اعمال نشده است. بنابراین $G(t)=0$.
+
+اگر سیال از بالا محدود باشد، یعنی مسئله یک طول مشخصه‌ی هندسی داشته باشد، آن‌گاه این روش کارساز~نیست (مگر در زمان‌های اولیه؛ بخش~\ref{sec:couette}).
+
+\begin{supp}[چرا در محیط نیمه‌بی‌نهایت $G$ باید صفر باشد؟]
+اگر $G\neq0$ بود، در فاصله‌ی خیلی دور از صفحه، جایی که هنوز گرادیان سرعتی وجود ندارد و جمله‌ی ویسکوز صفر است، معادله به $\rho\,\partial v_x/\partial t=-G$ تبدیل می‌شد. یعنی تمام سیالِ دوردست مثل یک جسم صلب با شتاب ثابت $-G/\rho$ حرکت می‌کرد و $v_x(\infty,t)=-Gt/\rho\neq0$؛ این با شرط «سیالِ دوردست ساکن است» نمی‌خواند. پس در مسئله‌ی صفحه‌ی متحرک فقط $G=0$ سازگار است. برای داشتن گرادیان فشار باید مرز دیگری باشد که سرعت را مهار کند؛ مثل دیواره‌ی لوله در بخش~\ref{sec:tube}، که در آنجا هم در لحظات اولیه هسته‌ی سیال دقیقاً همین شتاب یکنواخت را دارد.
+\end{supp}
+
+با $G=0$، معادله‌ی پایه‌ای مسئله یک \key{معادله‌ی~نفوذ} است:
+\begin{equation}
+\rho\pd{v_x}{t}=\mu\pdd{v_x}{y}
+\label{eq:st-pde}
+\end{equation}
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{rll}
+\text{شرط اولیه:} & t\le0: & v_x=0\quad\text{(برای همه‌ی $y$)}\\
+\text{شرط مرزی ۱:} & y=0: & v_x=V_0\quad(t>0)\\
+\text{شرط مرزی ۲:} & y\to\infty: & v_x=0
+\end{array}
+\]
+شرط مرزی ۲ از این فرض می‌آید که سیال در $t\le0$ ساکن بوده است؛ پس سیالِ دوردست ساکن می‌ماند.
+
+با تعریف $\phi=v_x/V_0$ و $\nu=\mu/\rho$، معادله‌ی \eqref{eq:st-pde} چنین می‌شود:
+\begin{equation}
+\pd{\phi}{t}=\nu\pdd{\phi}{y},\qquad
+\phi(y,0)=0,\quad \phi(0,t)=1,\quad \phi(\infty,t)=0 .
+\label{eq:st-phi}
+\end{equation}
+این مسئله شرایط گفته‌شده برای حل به روش ترکیب متغیرها را دارد. پس به دنبال ترکیبی به شکل
+\[
+\eta=\frac{y}{\delta(t)}\qquad(\delta:\ \text{عمق نفوذ})
+\]
+هستیم تا $\phi$ فقط تابع $\eta$ شود و \lr{PDE} به \lr{ODE} تبدیل شود. با جایگذاری $\eta$ در \eqref{eq:st-phi} و استفاده از قاعده‌ی مشتق زنجیره‌ای (کادر زیر):
+\begin{equation}
+\odd{\phi}{\eta}+\frac{\delta\delta'}{\nu}\,\eta\,\od{\phi}{\eta}=0,\qquad \delta'=\od{\delta}{t}.
+\label{eq:st-ode-delta}
+\end{equation}
+$\phi$ فقط وقتی تابع $\eta$ تنهاست که معادله‌ی فوق فقط بر حسب متغیر مستقل $\eta$ نوشته شده باشد. در حالت فعلی چیزی که مانع این کار می‌شود $\delta\delta'$ است که تابع زمان است؛ پس در معادله‌ی فوق $t$ هم حضور دارد، مگر اینکه $\delta\delta'/\nu$ یک عدد ثابت باشد:
+\begin{equation}
+\frac{\delta\delta'}{\nu}=c\quad\Longrightarrow\quad \delta(t)=(2c\nu t)^{1/2}\quad\Longrightarrow\quad \eta=\frac{y}{\sqrt{2c\nu t}}
+\label{eq:st-eta}
+\end{equation}
+این همان ترکیب مورد نظر است که \lr{PDE} را به \lr{ODE} تبدیل می‌کند. بنابراین:
+\begin{equation}
+\odd{\phi}{\eta}+c\,\eta\,\od{\phi}{\eta}=0,\qquad
+\begin{cases}\eta=0: & \phi=1\\ \eta\to\infty: & \phi=0\end{cases}
+\label{eq:st-ode}
+\end{equation}
+بعد از حل و اعمال شرایط مرزی:
+\begin{equation}
+\phi(\eta)=1-\sqrt{\frac{2c}{\pi}}\int_0^\eta \exp\!\Big(-\frac{c\,\bar\eta^2}{2}\Big)\,d\bar\eta
+=1-\operatorname{erf}\!\Big(\eta\sqrt{\tfrac c2}\Big)=\operatorname{erfc}\!\Big(\eta\sqrt{\tfrac c2}\Big)
+\label{eq:st-phi-sol}
+\end{equation}
+
+\begin{supp}[جزئیات: مشتق زنجیره‌ای و حل \lr{ODE}]
+\textbf{۱. مشتق‌ها.} با $\phi=\phi(\eta)$ و $\eta=y/\delta(t)$:
+\[
+\pd{\eta}{t}=-\frac{y\,\delta'}{\delta^2}=-\eta\,\frac{\delta'}{\delta},\qquad \pd{\eta}{y}=\frac1\delta
+\quad\Longrightarrow\quad
+\pd{\phi}{t}=-\eta\,\frac{\delta'}{\delta}\,\od{\phi}{\eta},\qquad
+\pdd{\phi}{y}=\frac{1}{\delta^2}\,\odd{\phi}{\eta}.
+\]
+با جایگذاری در \eqref{eq:st-phi} و ضرب دو طرف در $\delta^2/\nu$، معادله‌ی \eqref{eq:st-ode-delta} به دست می‌آید.
+
+\textbf{۲. انتگرال $\delta\delta'=c\nu$.} چون $\delta\delta'=\tfrac12\,d(\delta^2)/dt$، داریم $\delta^2=2c\nu t+\text{ثابت}$. در $t=0$ هنوز هیچ مومنتومی نفوذ نکرده است، پس $\delta(0)=0$ و ثابت صفر است.
+
+\textbf{۳. حل \lr{ODE}.} با $\chi=d\phi/d\eta$، معادله‌ی \eqref{eq:st-ode} مرتبه‌ی اول و جداپذیر می‌شود:
+\[
+\od{\chi}{\eta}=-c\,\eta\,\chi\quad\Longrightarrow\quad\chi=C_1e^{-c\eta^2/2}
+\quad\Longrightarrow\quad\phi=C_1\int_0^\eta e^{-c\bar\eta^2/2}\,d\bar\eta+C_2 .
+\]
+شرط $\eta=0$ می‌دهد $C_2=1$. برای شرط $\eta\to\infty$ از انتگرال گاوسی $\int_0^\infty e^{-c\bar\eta^2/2}\,d\bar\eta=\sqrt{\pi/2c}$ استفاده می‌کنیم:
+\[
+0=C_1\sqrt{\frac{\pi}{2c}}+1\quad\Longrightarrow\quad C_1=-\sqrt{\frac{2c}{\pi}} .
+\]
+\textbf{۴. تبدیل به $\operatorname{erf}$.} با تغییر متغیر $s=\bar\eta\sqrt{c/2}$:
+\[
+\sqrt{\frac{2c}{\pi}}\int_0^\eta e^{-c\bar\eta^2/2}\,d\bar\eta=\frac{2}{\sqrt\pi}\int_0^{\eta\sqrt{c/2}}e^{-s^2}\,ds=\operatorname{erf}\!\Big(\eta\sqrt{\tfrac c2}\Big),
+\]
+که همان \eqref{eq:st-phi-sol} است.
+\end{supp}
+
+با جایگذاری $\eta$ و $\phi$:
+\begin{align}
+v_x(y,t)&=V_0\left[1-\operatorname{erf}\!\Big(\frac{y}{\sqrt{2c\nu t}}\cdot\sqrt{\frac c2}\Big)\right]
+=V_0\left[1-\operatorname{erf}\Big(\frac{y}{\sqrt{4\nu t}}\Big)\right]\notag\\[2pt]
+&\Longrightarrow\qquad\keyresult{\frac{v_x}{V_0}=\operatorname{erfc}\Big(\frac{y}{\sqrt{4\nu t}}\Big)}
+\label{eq:stokes-sol}
+\end{align}
+
+\begin{supp}[چرا $c$ از جواب حذف شد؟ و روش ترکیب متغیرها کِی کار می‌کند؟]
+\textbf{۱. $c$ دلخواه است.} ثابت $c$ فقط «واحد» اندازه‌گیری $\eta$ را تعیین می‌کند. هر $c>0$ که انتخاب کنیم، در جواب نهایی ترکیب $\eta\sqrt{c/2}=y/\sqrt{4\nu t}$ ظاهر می‌شود و $c$ حذف می‌شود. انتخاب $c=2$ همان $\eta=y/\sqrt{4\nu t}$ کتاب \lr{BSL}\footnote{\lr{BSL, Example 4.1-1.}} را می‌دهد و جواب را به ساده‌ترین شکل، $\phi=\operatorname{erfc}\eta$، درمی‌آورد. به همین دلیل $\delta(t)$ در $\eta=y/\delta(t)$ فقط تا یک ضریب ثابت معین است: با $c=2$ داریم $\delta=2\sqrt{\nu t}$، در حالی که «عمق نفوذ» که در ادامه تعریف می‌شود $4\sqrt{\nu t}$ است. هر دو با $\sqrt{\nu t}$ متناسب‌اند و فقط ضریبشان فرق می‌کند.
+
+\textbf{۲. ادغام شرط اولیه و شرط بی‌نهایت.} در متغیرهای اصلی سه شرط داریم (یک شرط اولیه و دو شرط مرزی)، ولی \lr{ODE} مرتبه‌ی دوم فقط دو شرط می‌پذیرد. کلید روش این است که $t=0$ (با $y>0$) و $y\to\infty$ (با $t$ محدود) هر دو به $\eta\to\infty$ نگاشته می‌شوند و در هر دو $\phi=0$ است؛ پس این دو شرط به یک شرط تبدیل می‌شوند. اگر مقدار $\phi$ در این دو شرط فرق داشت، روش کار نمی‌کرد.
+
+\textbf{۳. کِی کار می‌کند؟}
+\begin{itemize}
+  \item ناحیه بی‌نهایت یا نیمه‌بی‌نهایت باشد (یا محدود، ولی در زمان‌های کوتاه)؛ یعنی \emph{هیچ مقیاس طولی هندسی} وجود نداشته باشد.
+  \item شرط اولیه و شرط در بی‌نهایت یکسان باشند.
+  \item شرط مرزی دیواره هم مقیاس تازه‌ای وارد نکند. سرعت ثابت $V_0$ مقیاسی وارد نمی‌کند، ولی مثلاً صفحه‌ی نوسانی با بسامد $\omega$ مقیاس زمانی $1/\omega$ وارد می‌کند و جواب دیگر مشابه نیست.\footnote{\lr{BSL, Example 4.1-3.}}
+\end{itemize}
+\textbf{مراحل:} (الف) متغیر وابسته بی‌بعد می‌شود ($\phi$)؛ (ب) $\eta=y/\delta(t)$ جایگذاری می‌شود؛ (ج) شرط حذف $t$ نوشته می‌شود تا $\delta(t)$ به دست آید؛ (د) \lr{ODE} با دو شرط $\eta=0$ و $\eta\to\infty$ حل می‌شود. میان‌بُر: وقتی طول دیگری در مسئله نیست، تنها ترکیب بی‌بعد از $y$، $t$ و $\nu$ همان $y/\sqrt{\nu t}$ (یا توان‌ها و مضرب‌هایش) است؛ پس تحلیل ابعادی از همان اول شکل $\eta$ را می‌گوید.\bsl{4.1}
+\end{supp}
+
+بنابراین اگر پروفایل سرعت را بر حسب $y/\sqrt{4\nu t}$ رسم کنیم، فقط \emph{یک} پروفایل به دست می‌آید (جواب‌های مشابه؛ شکل~\ref{fig:erfc}).
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-erfc}
+  \caption{پروفایل بی‌بعد سرعت برای صفحه‌ای که ناگهان به حرکت درمی‌آید؛ یک منحنی برای همه‌ی زمان‌ها. خط‌چین: $v_x=0.01V_0$. قاب کوچک دنباله‌ی منحنی را بزرگ‌تر نشان می‌دهد: $\operatorname{erfc}(2)=0.0047$ و سرعت در $\eta\approx1.82$ به $0.01V_0$ می‌رسد.}
+  \label{fig:erfc}
+\end{figure}
+
+اگر $y/\sqrt{4\nu t}=2$ باشد، $v_x\approx0.005\,V_0$، یعنی سرعت عملاً به صفر رسیده است. این مبنای تعریف \key{عمق~نفوذ} است: $y=\delta$. بنابراین
+\begin{equation}
+\keyresult{\delta(t)=4\sqrt{\nu t}}\qquad\text{(عمق نفوذ)}
+\label{eq:penetration}
+\end{equation}
+
+\begin{supp}[یادآوری: تابع خطا $\operatorname{erf}$ و مکمل آن $\operatorname{erfc}$]
+\[
+\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_0^x e^{-s^2}\,ds,\qquad
+\operatorname{erfc}x=1-\operatorname{erf}x=\frac{2}{\sqrt\pi}\int_x^\infty e^{-s^2}\,ds .
+\]
+\begin{itemize}
+  \item ضریب $2/\sqrt\pi$ برای این است که $\operatorname{erf}\infty=1$ شود (انتگرال گاوسی $\int_0^\infty e^{-s^2}ds=\sqrt\pi/2$).
+  \item $\operatorname{erf}0=0$ و $\operatorname{erf}\infty=1$؛ پس $\operatorname{erfc}0=1$ و $\operatorname{erfc}\infty=0$. $\operatorname{erf}$ تابعی فرد است: $\operatorname{erf}(-x)=-\operatorname{erf}x$.
+  \item مشتق: $\dfrac{d}{dx}\operatorname{erf}x=\dfrac{2}{\sqrt\pi}e^{-x^2}$ و $\dfrac{d}{dx}\operatorname{erfc}x=-\dfrac{2}{\sqrt\pi}e^{-x^2}$.
+  \item تقریب‌ها: برای $x$ کوچک $\operatorname{erf}x\approx\frac{2}{\sqrt\pi}\big(x-\frac{x^3}{3}\big)$؛ برای $x$ بزرگ $\operatorname{erfc}x\approx e^{-x^2}/(x\sqrt\pi)$.
+\end{itemize}
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{c|ccccccccccc}
+$x$ & $0$ & $0.1$ & $0.2$ & $0.4$ & $0.6$ & $0.8$ & $1.0$ & $1.5$ & $1.82$ & $2.0$ & $3.0$\\\hline
+$\operatorname{erf}x$ & $0$ & $0.1125$ & $0.2227$ & $0.4284$ & $0.6039$ & $0.7421$ & $0.8427$ & $0.9661$ & $0.9899$ & $0.9953$ & $0.99998$\\
+$\operatorname{erfc}x$ & $1$ & $0.8875$ & $0.7773$ & $0.5716$ & $0.3961$ & $0.2579$ & $0.1573$ & $0.0339$ & $0.0101$ & $0.0047$ & $0.00002$
+\end{tabular}
+\end{center}
+\textbf{کاربرد: تنش برشی روی صفحه.} با قاعده‌ی مشتق بالا،
+\[
+\pd{v_x}{y}=V_0\,\od{\operatorname{erfc}\eta}{\eta}\,\pd{\eta}{y}=-\frac{V_0}{\sqrt{\pi\nu t}}\,e^{-\eta^2}
+\quad\Longrightarrow\quad
+\tau_{yx}\big|_{y=0}=-\mu\pd{v_x}{y}\Big|_{y=0}=\frac{\mu V_0}{\sqrt{\pi\nu t}} .
+\]
+نیروی لازم برای کشیدن صفحه با $t^{-1/2}$ کم می‌شود (و در $t=0$ بی‌نهایت است؛ نتیجه‌ی ایده‌آل‌سازیِ شروع ناگهانی). برای آب و $V_0=1\ \text{m/s}$: در $t=1\ \text{s}$، $\tau_{yx}|_0\approx0.56\ \text{Pa}$.
+\end{supp}
+
+\begin{supp}[تصویر فیزیکی: مومنتوم مثل گرما نفوذ می‌کند]
+معادله‌ی \eqref{eq:st-phi} دقیقاً همان معادله‌ی هدایت گرمای ناپایا ($\partial T/\partial t=\alpha\,\partial^2T/\partial y^2$) و نفوذ جرم ($\partial c_A/\partial t=\mathscr D_{AB}\,\partial^2c_A/\partial y^2$) است. پس $\nu=\mu/\rho$ را باید \term{نفوذپذیری مومنتوم}{momentum diffusivity} دانست؛ واحدش هم مثل $\alpha$ و $\mathscr D_{AB}$ برابر $\text{m}^2/\text{s}$ است. اگر دمای سطح یک جسم نیمه‌بی‌نهایت ناگهان عوض شود، همین جواب، $\operatorname{erfc}\big(y/\sqrt{4\alpha t}\big)$، به دست می‌آید.\bsl{12.1}
+
+پیام اصلی \eqref{eq:penetration} این است که عمق نفوذ با $\sqrt t$ رشد می‌کند، نه با $t$: برای دو برابر شدن عمق نفوذ، چهار برابر زمان لازم است. نفوذ در فاصله‌های کوتاه سریع و در فاصله‌های بلند بسیار کند است. چند عدد ($\delta=4\sqrt{\nu t}$):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcccc}
+\toprule
+سیال & $\nu\ [\text{m}^2/\text{s}]$ & $t=1\ \text{s}$ & $t=1\ \text{min}$ & $t=1\ \text{h}$\\
+\midrule
+آب ($20^\circ\text{C}$) & $1.0\times10^{-6}$ & $4\ \text{mm}$ & $3.1\ \text{cm}$ & $24\ \text{cm}$\\
+هوا ($20^\circ\text{C}$) & $1.5\times10^{-5}$ & $1.5\ \text{cm}$ & $12\ \text{cm}$ & $0.93\ \text{m}$\\
+گلیسرین & $1.1\times10^{-3}$ & $13\ \text{cm}$ & $1.0\ \text{m}$ & $8\ \text{m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+نکته‌ی جالب: ویسکوزیته‌ی هوا ($\mu\approx1.8\times10^{-5}\ \text{Pa·s}$) حدود ۵۵ برابر کمتر از آب است، ولی $\nu$ آن حدود ۱۵ برابر بیشتر است، چون چگالی‌اش حدود ۸۰۰ برابر کمتر است. در جریان ناپایا آنچه سرعت پخش مومنتوم را تعیین می‌کند $\nu$ است، نه $\mu$.
+
+وارونِ همین رابطه یک \emph{مقیاس زمانی} می‌دهد: مومنتوم در زمانی از مرتبه‌ی $L^2/\nu$ به فاصله‌ی $L$ نفوذ می‌کند. این همان مقیاس زمانی ویسکوز فصل~\ref{ch:scaling} است و در بخش بعد مستقیماً ظاهر می‌شود.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{حل مسئله‌ی جریان بین دو صفحه‌ی موازی (ناپایا)}
+\label{sec:couette}
+هدف به دست آوردن پروفایل سرعت است (شکل~\ref{fig:couettesketch}).\footnote{\lr{BSL, §4.1, Example 4.1-2.}} این مسئله را در حالت کلی نمی‌توان با روش ترکیب متغیرها حل کرد، چون در حالت کلی طول مشخصه‌ی سیستم بر اساس هندسه‌ی سیستم ($b$) بیان می‌شود. در حالت حدی، وقتی سیستم به $\nu t/b^2\gg1$ برسد، یک پروفایل سرعت خطی در سیستم شکل می‌گیرد. اما قبل از آن، پروفایل سرعت منحنی‌شکل است و طول مشخصه‌ی آن، $\delta$، دیگر در مقایسه با هندسه‌ی سیستم، $b$، کوچک نیست؛ پس نمی‌توان مسئله را با روش ترکیب متغیرها حل کرد. به طور خلاصه:
+\begin{itemize}
+  \item برای $\nu t/b^2\ll1$، این مسئله شبیه مسئله‌ی قبل (محیط نیمه‌بی‌نهایت) است و با روش جواب‌های مشابه حل می‌شود؛
+  \item برای همه‌ی زمان‌ها، مسئله با روش جداسازی (تفکیک) متغیرها حل می‌شود.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-couette-sketch}
+  \caption{راه‌اندازی جریان کوئت بین دو صفحه به فاصله‌ی $b$: پروفایل خطی پایا (قرمز) و یک پروفایل گذرا (سیاه) با عمق نفوذ $\delta$.}
+  \label{fig:couettesketch}
+\end{figure}
+
+معادله‌ی حاکم بر سیستم مانند مسئله‌ی قبل است:
+\begin{equation}
+\pd{v_x}{t}=\nu\pdd{v_x}{y},\qquad
+\begin{cases}
+t=0: & v_x=0\\
+y=0: & v_x=V_0\\
+y=b: & v_x=0\quad\text{(\lr{no slip})}
+\end{cases}
+\label{eq:cou-pde}
+\end{equation}
+
+با استفاده از مقیاس‌هایی که در فصل~\ref{ch:scaling} دیدیم، متغیرهای بی‌بعد را تعریف می‌کنیم:
+\[
+\phi=\frac{v_x}{V_0},\qquad \eta=\frac yb,\qquad \tau=\frac{\nu t}{b^2}=\frac{t}{t_0},\qquad t_0=\frac{\ell_0^2}{\nu}=\frac{b^2}{\nu}\quad\text{(مقیاس زمانی)}
+\]
+(توجه: این $\eta$ با متغیر ترکیبی بخش قبل فرق دارد.) نتیجه، معادله‌ی نفوذ (\lr{diffusion}) بی‌بعد است:
+\begin{equation}
+\pd{\phi}{\tau}=\pdd{\phi}{\eta},\qquad
+\tau=0:\ \phi=0;\qquad \eta=0:\ \phi=1;\qquad \eta=1:\ \phi=0 .
+\label{eq:cou-dimless}
+\end{equation}
+مسئله‌ی فوق را در حالت کلی نمی‌توان با روش ترکیب متغیرها حل کرد، اما با روش \key{تفکیک~(جداسازی)~متغیرها} قابل حل است. شرط حل یک معادله با روش جداسازی متغیرها این است که هم خود معادله و هم شرایط مرزی \key{همگن} باشند؛ اینجا شرط مرزی $\phi=1$ در $\eta=0$ همگن نیست. پس باید مسئله را به دو مسئله تبدیل کنیم: یکی فقط تابع $\eta$ (حالت پایا) و دیگری تابع $\eta$ و $\tau$ (بخش گذرا)، به طوری که هر دو قابل حل باشند. در نهایت:
+\begin{equation}
+\keyresult{\phi(\eta,\tau)=(1-\eta)-\sum_{n=1}^{\infty}\frac{2}{n\pi}\,e^{-n^2\pi^2\tau}\sin n\pi\eta}
+\label{eq:couette-series}
+\end{equation}
+
+\begin{supp}[حل کامل با جداسازی متغیرها]
+\textbf{۱. جدا کردن حالت پایا.}\footnote{\lr{BSL, Example 4.1-2.}} در $\tau\to\infty$ مشتق زمانی صفر می‌شود: $d^2\phi_\infty/d\eta^2=0$ با $\phi_\infty(0)=1$ و $\phi_\infty(1)=0$؛ پس $\phi_\infty=1-\eta$. حال می‌نویسیم
+\[
+\phi(\eta,\tau)=\phi_\infty(\eta)-\phi_t(\eta,\tau),
+\]
+که $\phi_t$ بخش گذراست و با گذشت زمان محو می‌شود (علامت منفی فقط یک قرارداد است تا $\phi_t$ مثبت شود). با جایگذاری در \eqref{eq:cou-dimless} و با توجه به $\phi_\infty''=0$:
+\begin{gather*}
+\pd{\phi_t}{\tau}=\pdd{\phi_t}{\eta};\\
+\phi_t(0,\tau)=1-1=0,\qquad \phi_t(1,\tau)=0-0=0,\qquad \phi_t(\eta,0)=\phi_\infty(\eta)=1-\eta .
+\end{gather*}
+شرایط مرزی $\phi_t$ حالا \emph{همگن} (صفر) هستند؛ ناهمگنی به شرط اولیه منتقل شده که اشکالی ندارد.
+
+\textbf{۲. جداسازی.} جوابی به شکل $\phi_t=f(\eta)\,g(\tau)$ فرض می‌کنیم. با جایگذاری و تقسیم بر $fg$:
+\[
+\frac1g\od{g}{\tau}=\frac1f\odd{f}{\eta}.
+\]
+طرف چپ فقط تابع $\tau$ و طرف راست فقط تابع $\eta$ است؛ پس هر دو برابر یک ثابت‌اند که آن را $-c^2$ می‌نامیم:
+\[
+\od{g}{\tau}=-c^2g\ \Longrightarrow\ g=A\,e^{-c^2\tau},\qquad
+\odd{f}{\eta}+c^2f=0\ \Longrightarrow\ f=B\sin c\eta+C\cos c\eta .
+\]
+(ثابت مثبت جمله‌ای می‌داد که با زمان \emph{رشد} می‌کند، که برای بخش گذرا بی‌معنی است؛ ثابت صفر $f$ خطی می‌داد که با شرایط مرزی همگن فقط $f=0$ است.)
+
+\textbf{۳. شرایط مرزی و مقادیر ویژه.} $f(0)=0$ می‌دهد $C=0$. $f(1)=0$ می‌دهد $B\sin c=0$؛ $B=0$ جواب بدیهی است، پس $\sin c=0$:
+\[
+c_n=n\pi,\qquad f_n=\sin n\pi\eta,\qquad n=1,2,3,\ldots
+\]
+$c_n$ را \term{مقادیر ویژه}{eigenvalues} و $f_n$ را \term{توابع ویژه}{eigenfunctions} می‌نامند. ($n=0$ جواب صفر می‌دهد و $n$های منفی همان توابع را تکرار می‌کنند.)
+
+\textbf{۴. برهم‌نهی.} هر حاصل‌ضرب $f_ng_n$ در معادله و شرایط مرزی صدق می‌کند و معادله خطی است؛ پس مجموع آن‌ها هم جواب است:
+\[
+\phi_t(\eta,\tau)=\sum_{n=1}^\infty D_n\,e^{-n^2\pi^2\tau}\sin n\pi\eta .
+\]
+
+\textbf{۵. شرط اولیه و تعامد.} در $\tau=0$ باید $1-\eta=\sum_n D_n\sin n\pi\eta$ باشد (سری فوریه‌ی سینوسی). از تعامد توابع ویژه استفاده می‌کنیم:
+\[
+\int_0^1\sin n\pi\eta\,\sin m\pi\eta\,d\eta=\begin{cases}0 & n\neq m\\[1pt] \tfrac12 & n=m\end{cases}
+\]
+دو طرف را در $\sin m\pi\eta$ ضرب و از $0$ تا $1$ انتگرال می‌گیریم؛ از کل سری فقط جمله‌ی $n=m$ باقی می‌ماند:
+\[
+\int_0^1(1-\eta)\sin m\pi\eta\,d\eta=\frac{D_m}{2}.
+\]
+انتگرال‌ها: $\int_0^1\sin m\pi\eta\,d\eta=\dfrac{1-(-1)^m}{m\pi}$ و با جزءبه‌جزء
+\[
+\int_0^1\eta\sin m\pi\eta\,d\eta=\Big[-\frac{\eta\cos m\pi\eta}{m\pi}\Big]_0^1+\int_0^1\frac{\cos m\pi\eta}{m\pi}\,d\eta=-\frac{(-1)^m}{m\pi}+0 .
+\]
+پس $\int_0^1(1-\eta)\sin m\pi\eta\,d\eta=\dfrac{1-(-1)^m+(-1)^m}{m\pi}=\dfrac{1}{m\pi}$ و
+\[
+D_m=\frac{2}{m\pi}.
+\]
+
+\textbf{۶. نتیجه.} با $\phi=\phi_\infty-\phi_t$ دقیقاً رابطه‌ی \eqref{eq:couette-series} به دست می‌آید\footnote{\lr{BSL, Eq.~4.1-40.}}: یک جمله‌ی پایا منهای یک جمله‌ی گذرا که با زمان محو می‌شود.
+\end{supp}
+
+دو حد این جواب:
+\begin{itemize}
+  \item اگر $\tau\to\infty$: همه‌ی جمله‌های سری صفر می‌شوند و $\phi=1-\eta=1-y/b$؛ یعنی همان پروفایل خطی در حالت پایا (\lr{steady state}).
+  \item در این مسئله اگر حل را در زمان‌های اولیه بخواهیم، می‌توان نشان داد که جواب فوق به جواب مسئله‌ی قبل (محیط نیمه‌بی‌نهایت) تبدیل می‌شود:
+  \[
+  \text{اگر }\ \nu t/b^2\ll1:\qquad \phi\simeq\operatorname{erfc}\Big(\frac{y}{\sqrt{4\nu t}}\Big)=\operatorname{erfc}\Big(\frac{\eta}{2\sqrt\tau}\Big).
+  \]
+\end{itemize}
+
+\begin{supp}[چرا برای $\nu t/b^2\ll1$ همان $\operatorname{erfc}$ به دست می‌آید؟]
+سری \eqref{eq:couette-series} در $\tau$ کوچک کند همگرا می‌شود (جمله‌ها تا $n\sim1/(\pi\sqrt\tau)$ مهم‌اند)؛ پس شکل دیگری از همین جواب مفید است که از برهم‌نهی جواب‌های مسئله‌ی نیمه‌بی‌نهایت ساخته می‌شود (\term{روش تصویرها}{method of images}):
+\[
+\phi(\eta,\tau)=\sum_{k=0}^{\infty}\left[\operatorname{erfc}\frac{2k+\eta}{2\sqrt\tau}-\operatorname{erfc}\frac{2k+2-\eta}{2\sqrt\tau}\right].
+\]
+\textbf{کنترل:} (۱) هر جمله همان جواب \eqref{eq:stokes-sol} است که در فضا جابه‌جا یا قرینه شده، پس در معادله‌ی نفوذ صدق می‌کند؛ (۲) در $\eta=0$ سری تلسکوپی است: $[\operatorname{erfc}0-\operatorname{erfc}\frac{2}{2\sqrt\tau}]+[\operatorname{erfc}\frac{2}{2\sqrt\tau}-\operatorname{erfc}\frac{4}{2\sqrt\tau}]+\cdots=\operatorname{erfc}0=1$؛ (۳) در $\eta=1$ هر کروشه صفر است؛ (۴) در $\tau\to0$ همه‌ی آرگومان‌ها به $+\infty$ می‌روند و $\phi\to0$. پس طبق یکتایی جواب، این همان سری \eqref{eq:couette-series} است (عددی هم تا دقت ماشین یکسان‌اند).
+
+\textbf{تعبیر:} جمله‌ی اول، جواب صفحه‌ی متحرک در محیط نیمه‌بی‌نهایت است؛ جمله‌ی دوم «تصویر» آن نسبت به صفحه‌ی بالایی است که سرعت را در $y=b$ صفر می‌کند؛ بقیه بازتاب‌های پی‌درپی‌اند. همه‌ی جمله‌ها به جز اولی حداکثر از مرتبه‌ی $\operatorname{erfc}\big(1/2\sqrt\tau\big)$ هستند: در $\tau=0.05$ برابر $0.0016$ و در $\tau=0.1$ برابر $0.025$. پس تا وقتی $\tau\lesssim0.06$، یعنی عمق نفوذ $4\sqrt{\nu t}$ هنوز به $b$ نرسیده، $\phi\simeq\operatorname{erfc}(\eta/2\sqrt\tau)$ و صفحه‌ی بالایی «حس» نمی‌شود (شکل~\ref{fig:couetteprofiles}).
+\end{supp}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-couette-profiles}
+  \caption{راه‌اندازی جریان کوئت: پروفایل‌های دقیق \eqref{eq:couette-series} در چند زمان بی‌بعد $\tau=\nu t/b^2$. خط‌چین‌ها جواب نیمه‌بی‌نهایت $\operatorname{erfc}(\eta/2\sqrt\tau)$ هستند: در $\tau=0.05$ بر جواب دقیق منطبق است و در $\tau=0.2$ آشکارا از آن فاصله دارد (صفحه‌ی بالایی حس شده است).}
+  \label{fig:couetteprofiles}
+\end{figure}
+
+\begin{workedex}[چه زمانی جریان کوئت به حالت پایا می‌رسد؟]
+\textbf{صورت مسئله.} دو صفحه‌ی موازی به فاصله‌ی $b=1\ \text{mm}$ با آب پر شده‌اند ($\nu=1.0\times10^{-6}\ \text{m}^2/\text{s}$). صفحه‌ی پایینی در $t=0$ ناگهان با سرعت $V_0$ حرکت می‌کند. (الف) پس از چه مدت سرعت در همه‌جا کمتر از $0.01V_0$ با مقدار پایا فاصله دارد؟ (ب) صفحه‌ی بالایی تقریباً از چه لحظه‌ای حرکت را «حس» می‌کند؟
+
+\textbf{حل (الف).} فاصله تا حالت پایا همان بخش گذراست:
+\[
+\phi_\infty-\phi=\sum_{n=1}^\infty\frac{2}{n\pi}\,e^{-n^2\pi^2\tau}\sin n\pi\eta .
+\]
+جمله‌ی دوم نسبت به جمله‌ی اول با ضریب $e^{-3\pi^2\tau}$ کوچک‌تر است؛ پس جز در زمان‌های خیلی کوتاه، جمله‌ی اول غالب است و بیشینه‌ی آن در وسط کانال ($\eta=\tfrac12$) است:
+\[
+\max_\eta\,(\phi_\infty-\phi)\simeq\frac{2}{\pi}e^{-\pi^2\tau}=0.01
+\quad\Longrightarrow\quad
+\tau=\frac{\ln(200/\pi)}{\pi^2}=\frac{4.154}{9.870}=0.421 .
+\]
+کنترل: در این $\tau$ جمله‌ی دوم از مرتبه‌ی $\tfrac1\pi e^{-4\pi^2(0.421)}\approx2\times10^{-8}$ است؛ پس تقریب یک‌جمله‌ای کاملاً دقیق است (جمع کامل سری هم $\tau=0.4208$ می‌دهد). در متغیرهای اصلی:
+\[
+t=\tau\,\frac{b^2}{\nu}=0.421\times\frac{(10^{-3})^2}{1.0\times10^{-6}}\approx0.42\ \text{s}.
+\]
+برای همین فاصله، هوا ($\nu=1.5\times10^{-5}$) در حدود $0.03\ \text{s}$ و گلیسرین ($\nu\approx1.1\times10^{-3}$) در حدود $0.4\ \text{ms}$ به حالت پایا می‌رسد.
+
+\textbf{حل (ب).} صفحه‌ی بالایی وقتی اثر را حس می‌کند که عمق نفوذ به $b$ برسد:
+\[
+4\sqrt{\nu t}=b\quad\Longrightarrow\quad t=\frac{b^2}{16\nu}=0.0625\,\frac{b^2}{\nu}\approx0.06\ \text{s}.
+\]
+تا این لحظه ($\tau\lesssim0.06$) جواب ساده‌ی $\operatorname{erfc}$ مسئله‌ی نیمه‌بی‌نهایت معتبر است.
+
+\textbf{قاعده‌ی سرانگشتی:} جریان پس از حدود $0.4$ تا $0.5$ برابرِ مقیاس زمانی ویسکوز $b^2/\nu$ عملاً پایا می‌شود. (اگر معیار دبی باشد، انحراف نسبی دبی $\tfrac{8}{\pi^2}e^{-\pi^2\tau}$ است و $\tau=\ln(800/\pi^2)/\pi^2=0.45$ به دست می‌آید.)
+\end{workedex}
+
+\begin{supp}[دو روش در یک نگاه]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.98\linewidth}{>{\raggedleft\arraybackslash}p{1.6cm}XX}
+\toprule
+ & \textbf{ترکیب متغیرها (جواب مشابه)} & \textbf{جداسازی متغیرها}\\
+\midrule
+کِی؟ & ناحیه‌ی بی‌نهایت یا نیمه‌بی‌نهایت (یا محدود در زمان کوتاه)؛ بدون مقیاس طولی هندسی؛ شرط اولیه = شرط در بی‌نهایت & ناحیه‌ی محدود؛ معادله‌ی خطی؛ شرایط مرزی همگن (پس از کم کردن حالت پایا)\\
+ایده & یک متغیر ترکیبی $\eta=y/\sqrt{4\nu t}$؛ \lr{PDE} به \emph{یک} \lr{ODE} تبدیل می‌شود & حاصل‌ضرب $f(\eta)g(\tau)$؛ \lr{PDE} به \emph{دو} \lr{ODE} تبدیل می‌شود\\
+مراحل & $\phi$ بی‌بعد؛ جایگذاری $\eta=y/\delta(t)$؛ ثابت گرفتن $\delta\delta'/\nu$؛ حل \lr{ODE} با شرط $\eta=0$ و $\eta\to\infty$ & حل حالت پایا $\phi_\infty$؛ $\phi=\phi_\infty-\phi_t$؛ جداسازی $\phi_t=fg$ با ثابت $-c^2$؛ مقادیر و توابع ویژه از شرایط مرزی؛ برهم‌نهی؛ ضرایب از شرط اولیه با تعامد\\
+شکل جواب & بسته: $\operatorname{erfc}$ & سری نامتناهی از $e^{-\lambda_n\tau}\times$ تابع ویژه\\
+مزیت & ساده؛ دقیق برای زمان‌های کوتاه & برای همه‌ی زمان‌ها؛ در $\tau$ بزرگ با یکی‌دو جمله دقیق\\
+نمونه‌ها & صفحه‌ی ناگهان متحرک، لایه‌ی مرزی بلازیوس، دیواره‌ی ناگهان گرم‌شده & راه‌اندازی کوئت ($\sin n\pi\eta$)، راه‌اندازی لوله ($J_0(\alpha_n\xi)$)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+توابع ویژه همیشه نسبت به یک \emph{وزن} متعامدند (نظریه‌ی اشتورم–لیوویل): در مختصات کارتزین وزن $1$، در استوانه‌ای $\xi$ و در کروی $\xi^2$؛ یعنی همان ضریب المان حجم.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{مسئله‌ی جریان ناپایا در داخل لوله}
+\label{sec:tube}
+فرض می‌کنیم در لوله‌ای پمپی~روشن~شود و اختلاف فشار ایجاد کند؛ سیال در داخل لوله به حرکت درمی‌آید. پروفایل سرعت در داخل لوله در طول زمان چگونه است (شکل~\ref{fig:tube})؟\footnote{\lr{BSL, Problem 4D.2.}} این جریان از نوع \lr{pressure driven} است.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-tube}
+  \caption{راه‌اندازی جریان فشار-ران در لوله‌ای به طول $L$؛ فشار اصلاح‌شده در دو سر $\Pm_1$ و $\Pm_2$ است. (پروفایل خاکستری فقط برای راهنمایی است.)}
+  \label{fig:tube}
+\end{figure}
+
+اگر معادله‌ی ناویر–استوکس را بر حسب \key{فشار~اصلاح‌شده} ($\Pm$) بنویسیم، جواب نهایی بر حسب $\Pm$ است و برای هر خط لوله با هر شیبی برقرار است.
+
+\textbf{فرضیات:} $v_r=v_\theta=0$ و $v_z=v_z(r,z,t)$ (سیال نیوتنی تراکم‌ناپذیر، جریان آرام).
+
+معادله‌ی پیوستگی:
+\[
+\rho\pd{v_z}{z}=0\quad\Longrightarrow\quad v_z=v_z(r,t).
+\]
+معادله‌ی حرکت:
+\begin{align}
+r:&\quad 0=-\pd{\Pm}{r}\notag\\
+\theta:&\quad 0=-\frac1r\pd{\Pm}{\theta}\qquad\Longrightarrow\qquad \Pm=\Pm(z,t)\notag\\
+z:&\quad \rho\pd{v_z}{t}=-\pd{\Pm}{z}+\mu\left[\frac1r\pd{}{r}\Big(r\pd{v_z}{r}\Big)\right]\label{eq:tube-z}
+\end{align}
+پس
+\[
+\underbrace{\rho\pd{v_z}{t}-\mu\left[\frac1r\pd{}{r}\Big(r\pd{v_z}{r}\Big)\right]}_{\text{تابع } r,\,t}
+=\underbrace{-\pd{\Pm}{z}}_{\text{تابع } z,\,t}=G(t)
+\quad\Longrightarrow\quad -\pd{\Pm}{z}=G(t)\quad\Longrightarrow\quad \Pm=-zG(t)+\Pm_0 .
+\]
+با شرایط $z=0:\ \Pm=\Pm_1$ و $z=L:\ \Pm=\Pm_2$:
+\[
+\Pm_0=\Pm_1,\qquad G(t)=\frac{\Pm_1-\Pm_2}{L}=\frac{\Delta\Pm}{L}.
+\]
+بنابراین معادله‌ی حرکت چنین می‌شود:
+\begin{equation}
+\rho\pd{v_z}{t}=\underbrace{\frac{\Delta\Pm}{L}}_{\text{ترم ناهمگن}}+\mu\left[\frac1r\pd{}{r}\Big(r\pd{v_z}{r}\Big)\right]
+\label{eq:tube-pde}
+\end{equation}
+\[
+t=0:\ v_z=0;\qquad r=R:\ v_z=0;\qquad r=0:\ v_z\ \text{محدود (\lr{finite})}.
+\]
+اگر $\Pm_1=\Pm_1(t)$ باشد، $\Delta\Pm=\Delta\Pm(t)$ هم تابع زمان می‌شود؛ ولی اینجا $\Delta\Pm$ را ثابت (مستقل از $t$) گرفته‌ایم.
+
+مسئله‌ی فوق یک مسئله‌ی \key{نفوذ~ناهمگن} (\lr{diffusion}) است. برای رفع ناهمگنی، مسئله را به دو بخش تبدیل می‌کنیم: یک جواب پایا (\lr{steady}) و یک بخش گذرا که با جداسازی متغیرها حل می‌شود. (حل کامل در ادامه آمده است.)
+
+\begin{supp}[یادآوری مختصر توابع بسل]
+معادله‌ی
+\[
+x^2y''+xy'+(x^2-m^2)\,y=0
+\]
+\term{معادله‌ی بسل}{Bessel's equation} مرتبه‌ی $m$ است. دو جواب مستقل آن $J_m(x)$ (در $x=0$ محدود) و $Y_m(x)$ (در $x\to0$ به $-\infty$ می‌رود) هستند. هر جا لاپلاسین در مختصات استوانه‌ای با یک مسئله‌ی مقدار ویژه همراه شود این معادله ظاهر می‌شود: معادله‌ی
+\[
+\frac1\xi\od{}{\xi}\Big(\xi\od{f}{\xi}\Big)+\alpha^2f=0
+\]
+با تغییر متغیر $x=\alpha\xi$ همان معادله‌ی بسل مرتبه‌ی صفر است، پس $f=B\,J_0(\alpha\xi)+C\,Y_0(\alpha\xi)$. این همتای استوانه‌ایِ $f''+c^2f=0$ با جواب‌های $\sin$ و $\cos$ است.
+\begin{itemize}
+  \item سری: $J_0(x)=\sum_{k\ge0}\frac{(-1)^k}{(k!)^2}\big(\frac x2\big)^{2k}=1-\frac{x^2}{4}+\frac{x^4}{64}-\cdots$ و $J_1(x)=\frac x2-\frac{x^3}{16}+\cdots$.
+  \item رفتار: مثل کسینوسِ میرا. برای $x$ بزرگ $J_0(x)\approx\sqrt{2/\pi x}\,\cos(x-\pi/4)$، پس ریشه‌ها تقریباً $(n-\tfrac14)\pi$ هستند.
+  \item اتحادها:
+  \begin{gather*}
+  J_0'=-J_1,\qquad J_2(x)=\frac2xJ_1(x)-J_0(x),\\
+  \od{}{x}\big[xJ_1(x)\big]=xJ_0(x),\qquad \od{}{x}\big[x^2J_2(x)\big]=x^2J_1(x).
+  \end{gather*}
+  \item تعامد با وزن $\xi$: اگر $J_0(\alpha_n)=J_0(\alpha_m)=0$،
+  \[\int_0^1 J_0(\alpha_n\xi)\,J_0(\alpha_m\xi)\,\xi\,d\xi=\begin{cases}0&n\ne m\\[1pt] \tfrac12J_1^2(\alpha_n)&n=m\end{cases}\]
+  وزن $\xi$ همان $r\,dr$ در المان سطح مختصات استوانه‌ای است.
+\end{itemize}
+\begin{center}\input{figures/momentum/ch07-bessel}\end{center}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $\alpha_n$ (ریشه‌ی $J_0$) & $J_1(\alpha_n)$ & $8/\big(\alpha_n^3J_1(\alpha_n)\big)$ & $\alpha_n^2$\\
+\midrule
+$1$ & $2.4048$ & $+0.5191$ & $+1.1080$ & $5.783$\\
+$2$ & $5.5201$ & $-0.3403$ & $-0.1398$ & $30.47$\\
+$3$ & $8.6537$ & $+0.2715$ & $+0.0455$ & $74.89$\\
+$4$ & $11.7915$ & $-0.2325$ & $-0.0210$ & $139.0$\\
+$5$ & $14.9309$ & $+0.2065$ & $+0.0116$ & $222.9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{supp}
+
+\subsection*{حل مسئله‌ی راه‌اندازی جریان در لوله}
+\textbf{۱. بی‌بعدسازی.} سرعت را با سرعت مرکز لوله در حالت پایا (هاگن–پوازی، فصل~\ref{ch:solving}) بی‌بعد می‌کنیم:
+\[
+\xi=\frac rR,\qquad \tau=\frac{\nu t}{R^2},\qquad \phi=\frac{v_z}{v_c},\qquad v_c=\frac{\Delta\Pm R^2}{4\mu L}.
+\]
+در \eqref{eq:tube-pde}: $\rho\,\partial v_z/\partial t=(\mu v_c/R^2)\,\partial\phi/\partial\tau$، جمله‌ی ویسکوز $(\mu v_c/R^2)\,\xi^{-1}\partial_\xi(\xi\partial_\xi\phi)$ و جمله‌ی منبع $\Delta\Pm/L=4\mu v_c/R^2$ است. با تقسیم بر $\mu v_c/R^2$:
+\[
+\pd{\phi}{\tau}=4+\frac1\xi\pd{}{\xi}\Big(\xi\pd{\phi}{\xi}\Big),\qquad
+\phi(\xi,0)=0,\quad \phi(1,\tau)=0,\quad \phi(0,\tau)\ \text{محدود}.
+\]
+عدد $4$ همان ترم ناهمگن است و مانع جداسازی مستقیم می‌شود.
+
+\textbf{۲. حالت پایا.} $0=4+\xi^{-1}(\xi\phi_\infty')'$ می‌دهد $\xi\phi_\infty'=-2\xi^2+C_1$. محدود بودن در $\xi=0$: $C_1=0$؛ پس $\phi_\infty=-\xi^2+C_2$ و با $\phi_\infty(1)=0$:
+\[
+\phi_\infty=1-\xi^2\qquad\text{(پروفایل هاگن–پوازی)}.
+\]
+
+\textbf{۳. بخش گذرا.} با $\phi=\phi_\infty-\phi_t$، ترم $4$ با حالت پایا خنثی می‌شود و مسئله‌ی $\phi_t$ \emph{همگن} است:
+\[
+\pd{\phi_t}{\tau}=\frac1\xi\pd{}{\xi}\Big(\xi\pd{\phi_t}{\xi}\Big),\qquad
+\phi_t(1,\tau)=0,\quad \phi_t(0,\tau)\ \text{محدود},\quad \phi_t(\xi,0)=1-\xi^2 .
+\]
+
+\textbf{۴. جداسازی.} با $\phi_t=f(\xi)g(\tau)$:
+\[
+\frac1g\od{g}{\tau}=\frac{1}{\xi f}\od{}{\xi}\Big(\xi\od{f}{\xi}\Big)=-\alpha^2
+\quad\Longrightarrow\quad g=e^{-\alpha^2\tau},\qquad \xi^2f''+\xi f'+\alpha^2\xi^2f=0 .
+\]
+معادله‌ی دوم، معادله‌ی بسل مرتبه‌ی صفر بر حسب $\alpha\xi$ است: $f=B\,J_0(\alpha\xi)+C\,Y_0(\alpha\xi)$. چون $Y_0$ در $\xi=0$ بی‌کران است، $C=0$. شرط دیواره $f(1)=0$ می‌دهد
+\[
+J_0(\alpha_n)=0\quad\Longrightarrow\quad \alpha_n=2.405,\ 5.520,\ 8.654,\ \ldots
+\]
+
+\textbf{۵. برهم‌نهی و تعامد.} $\phi_t=\sum_n D_nJ_0(\alpha_n\xi)\,e^{-\alpha_n^2\tau}$ و در $\tau=0$: $1-\xi^2=\sum_nD_nJ_0(\alpha_n\xi)$. با ضرب در $\xi J_0(\alpha_m\xi)$، انتگرال از $0$ تا $1$ و تعامد با وزن $\xi$:
+\[
+D_n=\frac{\displaystyle\int_0^1(1-\xi^2)\,J_0(\alpha_n\xi)\,\xi\,d\xi}{\tfrac12J_1^2(\alpha_n)} .
+\]
+
+\textbf{۶. انتگرال صورت.} با جزءبه‌جزء ($u=1-\xi^2$ و $dv=\xi J_0(\alpha\xi)d\xi$، پس $v=\xi J_1(\alpha\xi)/\alpha$) و اتحاد $\frac{d}{dx}[x^2J_2]=x^2J_1$:
+\[
+\int_0^1(1-\xi^2)\,\xi J_0(\alpha\xi)\,d\xi
+=\underbrace{\Big[(1-\xi^2)\frac{\xi J_1(\alpha\xi)}{\alpha}\Big]_0^1}_{0}+\frac2\alpha\int_0^1\xi^2J_1(\alpha\xi)\,d\xi
+=\frac{2}{\alpha}\cdot\frac{J_2(\alpha)}{\alpha}.
+\]
+در $\alpha=\alpha_n$ (که $J_0(\alpha_n)=0$) اتحاد بازگشتی می‌دهد $J_2(\alpha_n)=2J_1(\alpha_n)/\alpha_n$؛ پس انتگرال برابر $4J_1(\alpha_n)/\alpha_n^3$ است و
+\[
+D_n=\frac{8}{\alpha_n^3J_1(\alpha_n)} .
+\]
+
+\textbf{۷. نتیجه.}
+\begin{equation}
+\keyresult{\frac{v_z}{\Delta\Pm R^2/4\mu L}=(1-\xi^2)-8\sum_{n=1}^\infty\frac{J_0(\alpha_n\xi)}{\alpha_n^3J_1(\alpha_n)}\exp\!\Big(-\alpha_n^2\frac{\nu t}{R^2}\Big)}
+\label{eq:tube-sol}
+\end{equation}
+که با نتیجه‌ی کتاب \lr{BSL} یکسان است.\footnote{\lr{BSL, Eq.~4D.2-2.}}
+
+\textbf{کنترل‌ها:} (۱) در $\tau\to\infty$ پروفایل هاگن–پوازی به دست می‌آید. (۲) در زمان‌های خیلی کوتاه، در هسته‌ی لوله هنوز گرادیان سرعتی نیست و $\rho\,\partial v_z/\partial t=\Delta\Pm/L$، یعنی $\phi\simeq4\tau$: هسته مثل یک توپی (\lr{plug}) شتاب می‌گیرد و فقط کنار دیواره لایه‌ای به ضخامت حدود $4\sqrt{\nu t}$ (مثل مسئله‌ی استوکس) شکل می‌گیرد؛ داده‌های شکل~\ref{fig:tubeprofiles} در $\tau=0.02$ دقیقاً $\phi(0)=0.080$ می‌دهند.\footnote{برای مقایسه: \lr{BSL, Fig.~4D.2.}} (۳) با جمله‌ی اول، سرعت مرکز لوله در $\tau=\ln(100\times1.108)/5.783\approx0.81$ به ۹۹\% مقدار نهایی می‌رسد؛ برای آب در لوله‌ای به شعاع $1\ \text{cm}$ ($R^2/\nu=100\ \text{s}$) یعنی حدود $80\ \text{s}$.
+
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch07-tube-profiles}
+  \caption{راه‌اندازی جریان فشار-ران در لوله: پروفایل‌های \eqref{eq:tube-sol} (۸۰ جمله) در چند زمان بی‌بعد $\tau=\nu t/R^2$. در زمان‌های کوتاه هسته‌ی جریان تخت است و فقط نزدیک دیواره گرادیان سرعت وجود دارد.}
+  \label{fig:tubeprofiles}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref*{ch:unsteady}]
+\begin{align*}
+&\text{صفحه‌ی ناگهان متحرک:} && \frac{v_x}{V_0}=\operatorname{erfc}\eta,\qquad \eta=\frac{y}{\sqrt{4\nu t}}\\
+&\text{عمق نفوذ، تنش دیواره:} && \delta=4\sqrt{\nu t},\qquad \tau_{yx}\big|_{y=0}=\frac{\mu V_0}{\sqrt{\pi\nu t}}\\
+&\text{تابع خطا:} && \operatorname{erf}x=\frac{2}{\sqrt\pi}\int_0^xe^{-s^2}ds,\quad \operatorname{erfc}=1-\operatorname{erf},\quad \operatorname{erfc}2=0.0047\\
+&\text{شرط جواب مشابه:} && \text{بدون مقیاس طولی هندسی؛ شرط اولیه = شرط در بی‌نهایت}\\
+&\text{راه‌اندازی کوئت:} && \phi=(1-\eta)-\sum_{n\ge1}\frac{2}{n\pi}e^{-n^2\pi^2\tau}\sin n\pi\eta,\qquad \eta=y/b,\ \ \tau=\nu t/b^2\\
+&\text{حدها:} && \tau\to\infty:\ \phi=1-\eta;\qquad \tau\lesssim0.06:\ \phi\simeq\operatorname{erfc}\big(\eta/2\sqrt\tau\big)\\
+&\text{رسیدن به ۱\% حالت پایا:} && \tau\approx0.42\qquad(t\approx0.42\,b^2/\nu)\\
+&\text{راه‌اندازی لوله:} && \frac{v_z}{\Delta\Pm R^2/4\mu L}=(1-\xi^2)-8\sum_{n\ge1}\frac{J_0(\alpha_n\xi)}{\alpha_n^3J_1(\alpha_n)}e^{-\alpha_n^2\tau}\\
+& && \xi=r/R,\ \ \tau=\nu t/R^2\\
+&\text{ریشه‌های $J_0$:} && \alpha_n=2.405,\ 5.520,\ 8.654,\ 11.79,\ldots\\
+&\text{۹۹\% سرعت مرکز لوله:} && \tau\approx0.81\qquad(t\approx0.81\,R^2/\nu)\\
+&\text{جداسازی متغیرها:} && \phi=\phi_\infty-\phi_t,\qquad \phi_t=\sum_nD_nf_n\,e^{-\lambda_n\tau}\\
+&\text{ضرایب (تعامد):} && D_n=\frac{\int w\,\phi_t(\cdot,0)\,f_n}{\int w\,f_n^2},\qquad w=1\ \text{(کارتزین)},\ \ w=\xi\ \text{(استوانه‌ای)}
+\end{align*}
+\end{summary}

@@ -1,0 +1,31 @@
+% (a) a plane with normal n;  (b) fluid element cut by a plane normal to x: forces p δ_x and τ_x  (BSL Fig. 1.2-2)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    x={(1cm,0cm)},y={(-0.5cm,-0.35cm)},z={(0cm,1cm)}]
+  % ---------- (a) plane with its normal ----------
+  \begin{scope}[shift={(-5.0,0.6,0)}]
+    \draw[thick,exmp,fill=exmp!8] (0,0,0) -- (1.6,0,0) -- (1.6,1.6,0) -- (0,1.6,0) -- cycle;
+    \draw[->,thick,inkred] (0.8,0.8,0) -- (0.8,0.8,1.5) node[above]{$\vect n$};
+    \node[font=\footnotesize] at (0.8,3.6,0) {\rl{(الف)}};
+  \end{scope}
+  % ---------- (b) cube cut by a plane x = const ----------
+  \begin{scope}[shift={(0.5,0,0)}]
+    % axes
+    \draw[->] (0,0,0) -- (3.4,0,0) node[right]{$x$};
+    \draw[->] (0,0,0) -- (0,2.6,0) node[below left]{$y$};
+    \draw[->] (0,0,0) -- (0,0,2.6) node[above]{$z$};
+    % cube from (0.6,0.4,0.4) size 2 x 1.4 x 1.4
+    \coordinate (A) at (0.6,0.4,0.4);
+    \draw[thick] (0.6,0.4,0.4) -- (2.6,0.4,0.4) -- (2.6,0.4,1.8) -- (0.6,0.4,1.8) -- cycle;
+    \draw[thick] (0.6,1.8,0.4) -- (2.6,1.8,0.4) -- (2.6,1.8,1.8) -- (0.6,1.8,1.8) -- cycle;
+    \foreach \p in {(0.6,0.4,0.4),(2.6,0.4,0.4),(2.6,0.4,1.8),(0.6,0.4,1.8)}
+      \draw[thick] \p -- ++(0,1.4,0);
+    % red cutting plane x = 1.7
+    \fill[inkred!35,opacity=0.75] (1.7,0.4,0.4) -- (1.7,1.8,0.4) -- (1.7,1.8,1.8) -- (1.7,0.4,1.8) -- cycle;
+    \draw[inkred,thick] (1.7,0.4,0.4) -- (1.7,1.8,0.4) -- (1.7,1.8,1.8) -- (1.7,0.4,1.8) -- cycle;
+    % forces on the cut face
+    \draw[->,very thick,exmp] (0.75,1.1,1.1) -- (1.7,1.1,1.1);
+    \node[exmp,left] at (0.7,1.1,1.1) {$p\,\uvec{x}$};
+    \draw[->,very thick,blue!60!black] (1.7,1.1,1.1) -- (2.45,0.7,1.75) node[above right]{$\vect{\tau}_x$};
+    \node[font=\footnotesize] at (1.4,4.4,0) {\rl{(ب)}};
+  \end{scope}
+\end{tikzpicture}

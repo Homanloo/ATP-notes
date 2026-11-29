@@ -1,0 +1,29 @@
+% computed velocity profiles between coaxial cylinders (inner rotating), Eq. v_theta/(Omega_i kappa R) = (R/r - r/R)/(1/kappa - kappa)
+% plotted against xi = (r - kappa R)/(R - kappa R); dashed: plane Couette limit kappa -> 1
+\begin{tikzpicture}
+  \begin{axis}[width=10cm,height=6.2cm,
+      xmin=0,xmax=1,ymin=0,ymax=1.02,
+      xlabel={$\xi=\dfrac{r-\kappa R}{R-\kappa R}$},
+      ylabel={$\dfrac{v_\theta}{\Omega_i\kappa R}$},
+      ylabel style={rotate=-90},
+      grid=major,grid style={gray!18},
+      axis line style={gray!60},
+      tick label style={font=\footnotesize},label style={font=\small},
+      legend style={font=\footnotesize,draw=gray!40,at={(0.97,0.97)},anchor=north east,cells={anchor=west}},
+      legend cell align=left]
+    \addplot[domain=0:1,samples=120,thick,color=exmp!55,smooth]
+      {(1/(0.1+0.9*x)-(0.1+0.9*x))/(1/0.1-0.1)};
+    \addlegendentry{$\kappa=0.1$}
+    \addplot[domain=0:1,samples=100,thick,color=exmp!75,smooth]
+      {(1/(0.3+0.7*x)-(0.3+0.7*x))/(1/0.3-0.3)};
+    \addlegendentry{$\kappa=0.3$}
+    \addplot[domain=0:1,samples=80,thick,color=exmp,smooth]
+      {(1/(0.6+0.4*x)-(0.6+0.4*x))/(1/0.6-0.6)};
+    \addlegendentry{$\kappa=0.6$}
+    \addplot[domain=0:1,samples=60,very thick,color=exmp!55!black,smooth]
+      {(1/(0.9+0.1*x)-(0.9+0.1*x))/(1/0.9-0.9)};
+    \addlegendentry{$\kappa=0.9$}
+    \addplot[domain=0:1,samples=2,thick,dashed,gray!70!black] {1-x};
+    \addlegendentry{\rl{کوئت صفحه‌ای ($\kappa\to1$)}}
+  \end{axis}
+\end{tikzpicture}

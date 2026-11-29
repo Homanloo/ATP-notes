@@ -1,0 +1,46 @@
+% potential flow past a circular cylinder (BSL Fig. 4.3-1, redrawn from the formula).
+% Dimensionless stream function  Psi = psi/(v_inf R) = (r - 1/r) sin(theta) = k   (R = 1).
+% Solved explicitly for r:  r(theta) = [s + sqrt(s^2+4)]/2,  s = k/sin(theta).
+% Parametrised by u = 180 - theta (u from small to ~180) so that every curve runs left -> right.
+% Upper half: k > 0; lower half: mirror image (psi -> -psi).
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.15,
+    sl/.style={blue!70!black,thin},
+    arr2/.style={postaction={decorate},decoration={markings,
+        mark=at position 0.2 with {\arrow{Stealth}},mark=at position 0.8 with {\arrow{Stealth}}}},
+    declare function={rcyl(\k,\u)=(\k/sin(\u)+sqrt((\k/sin(\u))^2+4))/2;}]
+  \begin{scope}
+    \clip (-3.6,-2.5) rectangle (3.6,2.5);
+    \foreach \k in {0.1,0.3,0.6,1.0,1.45,2.0} {
+      \pgfmathsetmacro{\umin}{atan(\k/3.9)}
+      \pgfmathsetmacro{\umax}{180-\umin}
+      \draw[sl,arr2] plot[domain=\umin:\umax,samples=200,variable=\u]
+        ({-rcyl(\k,\u)*cos(\u)},{rcyl(\k,\u)*sin(\u)});
+      \draw[sl,arr2] plot[domain=\umin:\umax,samples=200,variable=\u]
+        ({-rcyl(\k,\u)*cos(\u)},{-rcyl(\k,\u)*sin(\u)});
+    }
+    % dividing streamline psi = 0
+    \draw[sl,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}] (-3.6,0) -- (-1,0);
+    \draw[sl,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}] (1,0) -- (3.6,0);
+  \end{scope}
+  \draw[gray!60] (-3.6,-2.5) rectangle (3.6,2.5);
+  % cylinder
+  \fill[gray!30,draw=black,thick] (0,0) circle (1);
+  % angles: theta from +x axis, beta = pi - theta from the front stagnation point
+  \draw[thin] (0,0) -- (1,0);
+  \draw[thin] (0,0) -- (-1,0);
+  \draw[thick] (0,0) -- (130:1);
+  \draw[->,inkred] (0.3,0) arc[start angle=0,end angle=130,radius=0.3];
+  \node[inkred] at (60:0.47) {$\theta$};
+  \draw[->,exmp] (-0.62,0) arc[start angle=180,end angle=130,radius=0.62];
+  \node[exmp] at (160:0.8) {$\beta$};
+  \draw[thin] (0,0) -- (-45:1) node[pos=0.55,below left=-1pt]{$R$};
+  % stagnation points
+  \fill[inkred] (-1,0) circle (1.8pt) node[above left=-1pt,fill=white,inner sep=1pt]{$A$};
+  \fill[inkred] (1,0) circle (1.8pt) node[above right=-1pt,fill=white,inner sep=1pt]{$B$};
+  % max speed
+  \fill[exmp] (0,1) circle (1.5pt);
+  \draw[exmp,thin] (0,1) -- (0.25,2.75) node[above]{$|\vect v|=2v_\infty$};
+  % approach velocity
+  \draw[->,very thick] (-4.55,1.4) -- (-3.75,1.4) node[pos=0.45,above]{$v_\infty$};
+  \draw[->,very thick] (-4.55,-1.4) -- (-3.75,-1.4);
+\end{tikzpicture}

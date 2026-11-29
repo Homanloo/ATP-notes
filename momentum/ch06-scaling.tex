@@ -1,0 +1,580 @@
+% =====================================================================
+%  Chapter 6 — Dimensional analysis, scale-up and scaling of the
+%              Navier–Stokes equation; time scales; pseudo-steady flows
+%  (BSL §3.7;  Deen §3.2, §3.4, §5.10)
+% =====================================================================
+% local shorthands for scaled quantities (this chapter only)
+\providecommand{\scV}{\vect{\scaled{v}}}
+\providecommand{\scGrad}{\scaled{\nabla}}
+\providecommand{\scLap}{\scaled{\nabla}^2}
+\providecommand{\scP}{\scaled{\Pm}}
+
+\chapter{تحلیل ابعادی و مقیاس‌بندی معادلات}
+\label{ch:scaling}
+
+% ---------------------------------------------------------------------
+\section{افزایش مقیاس}
+\label{sec:scaleup}
+\leavevmode%
+فرض می‌کنیم سیستمی را در مقیاس کوچک (مثلاً در آزمایشگاه) ساخته و آزمایش کرده‌ایم و حالا می‌خواهیم آن را بزرگ کنیم (\term{افزایش مقیاس}{scale-up}).\footnote{\lr{BSL, §3.7; Deen, §3.2, 3.4 and 5.10.}} شرایطی که لازم است تا با افزایش مقیاس، پروفایل سرعت (میدان جریان) در سیستم بزرگ‌تر همانند سیستم کوچک‌تر باشد، عبارت‌اند از:
+\begin{enumerate}
+  \item \leavevmode\key{شرایط مرزی یکسان باشد}؛ به بیان دقیق‌تر، شرایط مرزی و اولیه وقتی به شکل بی‌بعد نوشته شوند، در دو سیستم یکسان باشند.
+  \item \leavevmode\key{نسبت‌های هندسی یکسان باشد} (\term{تشابه هندسی}{geometric similarity}).
+  \item \leavevmode\key{تشابه دینامیکی} (\eng{dynamic similarity}): گروه‌های بی‌بعد، مثل عدد رینولدز و…، در دو سیستم یکسان باشند.
+\end{enumerate}
+از این موضوع وقتی استفاده می‌شود که بخواهیم ابتدا معادله‌ی ناویر–استوکس را بی‌بعد کنیم و سپس نتیجه‌ی یک سیستم را به سیستم دیگر تعمیم دهیم. در کتاب \lr{BSL} مثال‌هایی از این بحث آمده است: جریان عرضی حول استوانه، مخزن همزن‌دار و افت فشار در بستر پرشده.\bsl{3.7}
+
+آنچه در ادامه به آن می‌پردازیم \key{مقیاس‌بندی} (\eng{scaling}) معادله‌ی ناویر–استوکس است. مقیاس‌بندی کمک می‌کند بفهمیم تحت چه شرایطی می‌توان معادله‌ی ناویر–استوکس را ساده کرد؛ به‌خصوص وقتی سیستم دینامیکی (وابسته به زمان) است
+یا بخواهیم یک سیستم دینامیکی را تحت شرایط شبه‌پایا حل کنیم.
+
+% ---------------------------------------------------------------------
+\section{بی‌بعدسازی (مقیاس‌بندی) معادله‌ی ناویر–استوکس}
+\label{sec:nondim}
+نقطه‌ی شروع، معادلات پیوستگی و ناویر–استوکس برای سیال با $\rho$ و $\mu$ ثابت، بر حسب فشار اصلاح‌شده‌ی $\Pm$ (فصل~\ref{ch:eqchange}) است\deen{5.10}؛ در سمت راست، مشتق مادی باز شده است:
+\begin{equation}
+\divg\vect v=0,\qquad
+\rho\DDt\vect v=-\grad\Pm+\mu\nabla^2\vect v
+\ \ \Longrightarrow\ \
+\rho\left(\pd{\vect v}{t}+[\vect v\cdot\grad\vect v]\right)=-\grad\Pm+\mu\nabla^2\vect v .
+\label{eq:sc-ns}
+\end{equation}
+
+در بی‌بعدسازی، برای هر متغیر باید یک \key{مقیاس} مشخص وجود داشته باشد تا متغیر را بر آن تقسیم کنیم:
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{r@{\qquad\qquad}r}
+$\ell_0$: طول مشخصه‌ی جریان & $v_0$: سرعت مشخصه‌ی جریان\\
+$\theta$: زمان مشخصه‌ی جریان & $\Pi$: فشار مشخصه‌ی جریان
+\end{tabular}
+\end{center}
+(در بخش~\ref{sec:timescales} خواهیم دید که سه نوع مقیاس زمانی وجود دارد.)\footnote{$\Pi$ (پی بزرگ) در این فصل \emph{مقیاس فشار} است و هیچ ربطی به تانسور تنش مولکولی $\tens\pi$ (فصل~\ref{ch:stress}) ندارد. در این متن نماد زمان مشخصه $\theta$ است؛ در \lr{Deen} برای آن از $\tau$ استفاده شده است.}
+بنابراین متغیرهای بی‌بعد (مقیاس‌شده) عبارت‌اند از:
+\[
+\scaled x=\frac{x}{\ell_0},\quad \scaled y=\frac{y}{\ell_0},\quad \scaled z=\frac{z}{\ell_0}\quad\Big(\vect{\scaled r}=\frac{\vect r}{\ell_0}\Big),
+\qquad
+\scV=\frac{\vect v}{v_0},\qquad \scP=\frac{\Pm}{\Pi},\qquad \scaled t=\frac{t}{\theta}.
+\]
+همچنین شکل عملگرها را هم بی‌بعد می‌کنیم:
+\begin{equation}
+\scGrad=\uvec x\pd{}{\scaled x}+\uvec y\pd{}{\scaled y}+\uvec z\pd{}{\scaled z}=\ell_0\grad,
+\qquad
+\scLap=\pdd{}{\scaled x}+\pdd{}{\scaled y}+\pdd{}{\scaled z}=\ell_0^2\nabla^2 .
+\label{eq:sc-ops}
+\end{equation}
+یعنی $\scGrad$ همان عملگر گرادیان است که با مقیاس طول $\ell_0$ بی‌بعد شده است.
+
+با توجه به این تعریف‌ها، معادله‌ی پیوستگی و معادله‌ی حرکت بی‌بعد می‌شوند:
+\begin{gather}
+\scGrad\cdot\scV=0,\\
+\underbrace{\left(\frac{\rho v_0\ell_0}{\mu}\right)}_{\Rey}
+\Bigg(\underbrace{\frac{\ell_0}{\theta v_0}}_{1/\Sr}\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]\Bigg)
+=-\left(\frac{\Pi\ell_0}{\mu v_0}\right)\scGrad\scP+\scLap\scV .
+\end{gather}
+دو گروه بی‌بعد ظاهر شد: \term{عدد رینولدز}{Reynolds number} و \term{عدد استروهال}{Strouhal number}\footnote{تعریف $\Sr=\theta v_0/\ell_0$ همان تعریف \lr{Deen} است (\lr{Deen, §5.10, Eq.~5.10-6}). در بیشتر کتاب‌های مکانیک سیالات عدد استروهال \emph{معکوس} این تعریف می‌شود: $\mathrm{St}=\ell_0/(\theta v_0)=f\ell_0/v_0$ که $f\sim1/\theta$ فرکانس است (مثلاً برای جدا شدن گردابه‌ها پشت استوانه $\mathrm{St}\approx0.2$). پس $\Sr=1/\mathrm{St}$. در این متن همه‌جا تعریف $\Sr$ به کار رفته است.}:
+\begin{equation}
+\Rey=\frac{\rho v_0\ell_0}{\mu},\qquad \Sr=\frac{\theta v_0}{\ell_0}.
+\label{eq:sc-ReSr}
+\end{equation}
+\leavevmode%
+پس معادله‌ی ناویر–استوکس بی‌بعد چنین است:
+\begin{equation}
+\keyresult{\Rey\left(\frac1\Sr\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]\right)=-\left(\frac{\Pi\ell_0}{\mu v_0}\right)\scGrad\scP+\scLap\scV}
+\label{eq:sc-ns-scaled}
+\end{equation}
+معادله‌ی فوق را در حالت‌های پایا و دینامیکی بررسی می‌کنیم.
+
+\begin{supp}[جایگذاری متغیرهای بی‌بعد در معادله‌ی حرکت]
+با قاعده‌ی زنجیره‌ای، $\partial/\partial t=(1/\theta)\,\partial/\partial\scaled t$ و $\grad=(1/\ell_0)\scGrad$. با جایگذاری $\vect v=v_0\scV$ و $\Pm=\Pi\scP$ در \eqref{eq:sc-ns}، هر جمله به صورت «مقیاس $\times$ کمیت بی‌بعد» درمی‌آید:
+\[
+\underbrace{\frac{\rho v_0}{\theta}\pd{\scV}{\scaled t}}_{\text{شتاب محلی}}
++\underbrace{\frac{\rho v_0^2}{\ell_0}[\scV\cdot\scGrad\scV]}_{\text{اینرسی (جابه‌جایی)}}
+=-\underbrace{\frac{\Pi}{\ell_0}\scGrad\scP}_{\text{فشار}}
++\underbrace{\frac{\mu v_0}{\ell_0^2}\scLap\scV}_{\text{ویسکوز}} .
+\]
+همه‌ی ضرایب بُعد «نیرو بر واحد حجم» دارند. با تقسیم همه بر مقیاس جمله‌ی ویسکوز، $\mu v_0/\ell_0^2$، معادله‌ی \eqref{eq:sc-ns-scaled} به دست می‌آید، چون
+\[
+\frac{\rho v_0^2/\ell_0}{\mu v_0/\ell_0^2}=\frac{\rho v_0\ell_0}{\mu}=\Rey,\qquad
+\frac{\rho v_0/\theta}{\mu v_0/\ell_0^2}=\frac{\rho\ell_0^2}{\mu\theta}=\Rey\cdot\frac{\ell_0}{\theta v_0}=\frac{\Rey}{\Sr},\qquad
+\frac{\Pi/\ell_0}{\mu v_0/\ell_0^2}=\frac{\Pi\ell_0}{\mu v_0}.
+\]
+پس $\Rey$ نسبت «اینرسی به ویسکوز» و $\Rey/\Sr$ نسبت «شتاب محلی به ویسکوز» است. اگر مقیاس‌ها درست انتخاب شده باشند، همه‌ی کمیت‌های بی‌بعد ($\pd{\scV}{\scaled t}$، $\scGrad\scP$، …) از مرتبه‌ی یک‌اند و اندازه‌ی هر جمله را فقط ضریبش تعیین می‌کند.
+\end{supp}
+
+\begin{supp}[دو راه برای یافتن گروه‌های بی‌بعد]
+\textbf{راه اول: تحلیل ابعادی (قضیه‌ی $\pi$ باکینگهام).} فهرست کمیت‌های مؤثر را می‌نویسیم و از آن‌ها ترکیب‌های بی‌بعد می‌سازیم. اگر $n$ کمیت و $k$ بُعد مستقل (جرم، طول، زمان) داشته باشیم، $n-k$ گروه بی‌بعد مستقل وجود دارد. مثال: نیروی پسا روی کره، $F=F(\rho,\mu,U,R)$؛ پنج کمیت و سه بُعد، پس دو گروه:
+\[ \frac{F}{\rho U^2R^2}=\phi\!\left(\frac{\rho UR}{\mu}\right). \]
+مزیت: به هیچ معادله‌ای نیاز ندارد. عیب: (۱) اگر کمیتی را از قلم بیندازیم یا کمیت بی‌ربطی اضافه کنیم، جواب غلط می‌شود و روش خودش این را نمی‌فهمد؛ (۲) نمی‌گوید کدام گروه کوچک یا بزرگ است، کدام اثر را می‌توان حذف کرد و تابع $\phi$ در حدها چه شکلی دارد.
+
+\textbf{راه دوم: بی‌بعد کردن معادلات حاکم} (همین بخش). گروه‌ها به صورت \emph{ضریب جمله‌های مشخص} ظاهر می‌شوند؛ پس معنای فیزیکی هر گروه روشن است ($\Rey$ = اینرسی به ویسکوز). اگر مقیاس‌ها درست باشند، کوچک بودن یک ضریب یعنی کوچک بودن جمله‌ی مربوط؛ پس معلوم می‌شود \emph{کدام جمله را می‌توان حذف کرد}. مثلاً در حد $\Rey\to0$ چگالی کلاً از معادله حذف می‌شود؛ پس $F$ نمی‌تواند به $\rho$ وابسته باشد و باید $\phi\propto1/\Rey$، یعنی $F\propto\mu UR$ (مثال حل‌شده‌ی پسای کره در ادامه). قضیه‌ی $\pi$ به‌تنهایی چنین نتیجه‌ای نمی‌دهد.
+
+\textbf{هشدار:} نتیجه‌گیری از اندازه‌ی ضرایب فقط وقتی معتبر است که مقیاس‌ها درست باشند. اگر در ناحیه‌ای (مثل لایه‌ی مرزی) فاصله‌ای که سرعت در آن به طور محسوس تغییر می‌کند با $\ell_0$ فرق کند، جمله‌ای که «کوچک» به نظر می‌رسید ممکن است کوچک نباشد (کادر «حد تکین» در بخش بعد).
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{ساده‌سازی معادله‌ی ناویر–استوکس در شرایط پایا}
+\label{sec:sc-steady}
+در این قسمت هدف این است که ببینیم تحت چه شرایطی می‌توان از جمله‌های انتقال مولکولی یا از جمله‌های جابه‌جایی صرف‌نظر کرد تا به معادلات استوکس و اویلر برسیم. در حالت پایا ($\partial/\partial t=0$)، معادله‌ی \eqref{eq:sc-ns-scaled} چنین می‌شود:
+\begin{equation}
+\underbrace{\Rey\,[\scV\cdot\scGrad\scV]}_{\text{\small انتقال مومنتوم با مکانیزم جابه‌جایی}}
+=-\left(\frac{\Pi\ell_0}{\mu v_0}\right)\scGrad\scP
++\underbrace{\scLap\scV}_{\text{\small انتقال مومنتوم با مکانیزم مولکولی}}
+\label{eq:sc-steady}
+\end{equation}
+
+\leavevmode\key{حالت ۱: $\Rey\to0$.}
+\begin{equation}
+0=-\left(\frac{\Pi\ell_0}{\mu v_0}\right)\scGrad\scP+\scLap\scV
+\label{eq:sc-re0}
+\end{equation}
+برای این‌که از این معادله مقیاس فشار را بیابیم، باید بدانیم مرتبه‌ی بزرگی مشتق‌های کمیت‌های مقیاس‌شده چقدر است.
+
+\subsection{تخمین مرتبه‌ی بزرگی مشتق‌ها}
+\label{sec:oom}
+برای به دست آوردن یک کمیت بی‌بعدِ \emph{مقیاس‌شده}، فرض می‌کنیم آن کمیت را با $\scaled X$ نشان دهیم:
+\begin{equation}
+\scaled X=\frac{x-x_{\text{ref}}}{x_s}\qquad(\text{مرتبه‌ی بزرگی}=1)\qquad\Longrightarrow\qquad\scaled X\sim1
+\label{eq:sc-scaledvar}
+\end{equation}
+که $x_{\text{ref}}$ مقدار مرجع و $x_s$ \key{مقیاس متغیر} است و نماد $\sim$ یعنی «هم‌مرتبه‌ی بزرگی با». حال اگر $\scaled x\sim1$ و $\scaled f\sim1$ باشد:
+\begin{equation}
+\left.\begin{aligned}\scaled x&\sim1\\ \scaled f&\sim1\end{aligned}\right\}
+\quad\Longrightarrow\quad
+\od{\scaled f}{\scaled x}\sim\frac{\Delta\scaled f}{\Delta\scaled x}\qquad(*)
+\label{eq:sc-first-deriv}
+\end{equation}
+یعنی مشتق را با شیب وتر روی بازه‌ای که تابع در آن تغییر می‌کند تخمین می‌زنیم (شکل~\ref{fig:sc-chord}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-chord}
+  \caption{تابع هموار و یکنوای $f(x)$ روی بازه‌ی $\Delta x$؛ شیب وتر، $\Delta f/\Delta x$، تخمینی از مرتبه‌ی بزرگی $df/dx$ است.}
+  \label{fig:sc-chord}
+\end{figure}
+
+تخمین $(*)$ زمانی درست است که تابع $f$ \key{تغییرات تدریجی} داشته باشد، یعنی \key{هموار} (\eng{smooth}) و \key{یکنوا} (\eng{monotonic}) باشد. اگر $\scaled x\sim1$ و $\scaled f\sim1$ باشد، آن‌گاه $\Delta\scaled x\sim1$ و $\Delta\scaled f\sim1$ است؛ بنابراین
+\[
+\od{\scaled f}{\scaled x}\sim\frac{\Delta\scaled f}{\Delta\scaled x}\sim1 .
+\]
+
+\leavevmode%
+به این ترتیب مرتبه‌ی بزرگی مشتق مرتبه‌ی اول به دست آمد. برای مشتق مرتبه‌ی دوم (شکل~\ref{fig:sc-chord-scaled}) فرض می‌کنیم مشتق اول در طول بازه‌ی $\Delta x$ از حدود صفر تا حدود $\Delta f/\Delta x$ تغییر کند:
+\[
+\od fx:\ \ 0\ \xrightarrow{\ \text{محدوده‌ی تغییرات}\ }\ \frac{\Delta f}{\Delta x}
+\]
+و با فرم تفاضل محدود:
+\[
+\odd fx\approx\frac{\text{تغییرات مشتق مرتبه‌ی اول}}{\Delta x}=\frac{\dfrac{\Delta f}{\Delta x}-0}{\Delta x}.
+\]
+البته این فرض که مشتق اول در محدوده‌ی $0$ تا $\Delta f/\Delta x$ تغییر می‌کند، در بسیاری از موارد به \key{بیش‌برآورد} (\eng{overestimation}) مشتق دوم منجر می‌شود و در واقع حد بالای آن را می‌دهد؛ ولی این مشکلی ایجاد نمی‌کند، چون معمولاً دنبال جمله‌هایی هستیم که بتوان حذفشان کرد، و جمله‌ای که حتی با تخمین بالا کوچک باشد، واقعاً کوچک است. با این حال فرض می‌شود:
+\begin{equation}
+\odd fx\sim\frac{\Delta f/\Delta x-0}{\Delta x}=\frac{\Delta f}{(\Delta x)^2},
+\qquad
+\text{فرض: }\begin{cases}\Delta\scaled x=1\\ \Delta\scaled f=1\end{cases}
+\Longrightarrow\quad\odd{\scaled f}{\scaled x}\sim1 .
+\label{eq:sc-second-deriv}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-chord-scaled}
+  \caption{همان تابع با متغیرهای مقیاس‌شده: $\Delta\scaled x=1$ و $\Delta\scaled f=1$؛ پس مشتق‌های اول و دوم از مرتبه‌ی یک‌اند.}
+  \label{fig:sc-chord-scaled}
+\end{figure}
+
+\begin{supp}[این تخمین‌ها چقدر دقیق‌اند؟ دو آزمون سریع]
+قرارداد \lr{Deen} این است که «$x\sim1$» یعنی بزرگی $x$ تقریباً بین $0.3$ و $3$ است.\deen{3.2}
+\begin{itemize}
+  \item $f=\sin x$ روی $0\le x\le\pi/2$: $\Delta f=1$ و $\Delta x=\pi/2$. تخمین‌ها $f'\sim0.64$ و $f''\sim0.41$ است، در حالی که بیشینه‌ی واقعی هر دو $1$ است؛ هر دو در محدوده‌ی «سه برابر»اند.
+  \item $f=e^{-x/\delta}$: تابع در فاصله‌ای از مرتبه‌ی $\delta$ (و نه کل دامنه) از $1$ به حدود صفر می‌رسد؛ پس $\Delta x=\delta$ و $f'\sim1/\delta$ و $f''\sim1/\delta^2$، که دقیقاً بیشینه‌ی واقعی‌اند. اگر به اشتباه $\Delta x$ را طول کل دامنه، $L\gg\delta$، بگیریم، مشتق دوم را $(L/\delta)^2$ برابر کمتر تخمین زده‌ایم.
+\end{itemize}
+پس مهم‌ترین کار در مقیاس‌بندی، پیدا کردن \emph{فاصله‌ای است که تابع در آن به طور محسوس تغییر می‌کند}. این نکته در لایه‌ی مرزی کلیدی است.
+\end{supp}
+
+\subsection{مقیاس فشار: ویسکوز یا اینرسیایی}
+\label{sec:pressure-scales}
+حال برمی‌گردیم به بحث اصلی. در \eqref{eq:sc-re0}، اگر همه‌چیز درست مقیاس شده باشد، $\scGrad\scP\sim1$ و $\scLap\scV\sim1$ است. فشار تنها جمله‌ای است که می‌تواند جمله‌ی ویسکوز را متعادل کند؛ پس ضریب آن باید از مرتبه‌ی یک باشد:
+\begin{equation}
+\left.\begin{aligned}\scGrad\scP&\sim1\\ \scLap\scV&\sim1\end{aligned}\right\}
+\ \Longrightarrow\ \frac{\Pi\ell_0}{\mu v_0}=1
+\ \xrightarrow{\ \text{مقیاس فشار}\ }\
+\keyresult{\Pi=\frac{\mu v_0}{\ell_0}}\quad(\Rey\to0)
+\label{eq:sc-viscous-scale}
+\end{equation}
+که به آن \key{مقیاس فشار ویسکوز} می‌گویند.
+
+\leavevmode\key{حالت ۲: $\Rey\to\infty$.} در این حالت جمله‌ی ویسکوز در برابر جمله‌ی اینرسی ناچیز است و فشار باید جمله‌ی اینرسی را متعادل کند:
+\begin{equation}
+\Rey\,[\scV\cdot\scGrad\scV]=-\left(\frac{\Pi\ell_0}{\mu v_0}\right)\scGrad\scP
+\quad\Longrightarrow\quad
+\keyresult{\Pi=\Rey\left(\frac{\mu v_0}{\ell_0}\right)=\rho v_0^2}\quad(\Rey\to\infty)
+\label{eq:sc-inertial-scale}
+\end{equation}
+که به آن \key{مقیاس فشار اینرسیایی} می‌گویند. با جایگذاری این دو مقیاس:
+\begin{equation}
+\begin{cases}
+\Rey\to0: & \vect0=-\scGrad\scP+\scLap\scV \qquad\text{(معادله‌ی استوکس)}\\[4pt]
+\Rey\to\infty: & [\scV\cdot\scGrad\scV]=-\scGrad\scP \qquad\text{(معادله‌ی اویلر؛ اصطکاک صفر فرض شده)}
+\end{cases}
+\label{eq:sc-stokes-euler}
+\end{equation}
+سیستم‌هایی که $\Rey$ کمی دارند، معمولاً یا ویسکوزیته‌ی بالا ($\mu$ بزرگ)، یا طول مشخصه‌ی کوچک ($\ell_0$ کوچک)، یا سرعت پایین ($v_0$ کوچک) دارند.
+
+\leavevmode%
+\leavevmode\key{نظریه‌ی لایه‌ی مرزی} می‌گوید: هرچند (در $\Rey$ بالا) در بیشتر سیال می‌توان از جمله‌ی مولکولی در برابر جمله‌ی جابه‌جایی صرف‌نظر کرد، ولی یک لایه‌ی بسیار نازک روی سطح جامد وجود دارد که در آن این دو اثر قابل مقایسه‌اند، یعنی جمله‌ی مولکولی وجود دارد؛ به همین دلیل شرط عدم لغزش برقرار می‌شود.
+
+\begin{supp}[چرا حد $\Rey\to\infty$ «تکین» است؟]
+معادله‌ی پایا با مقیاس اینرسیایی چنین است: $[\scV\cdot\scGrad\scV]=-\scGrad\scP+\Rey^{-1}\scLap\scV$. پارامتر کوچک $1/\Rey$ در \emph{بالاترین مشتق} ضرب شده است. اگر آن را صفر بگذاریم، مرتبه‌ی معادله از دو به یک کم می‌شود و دیگر نمی‌تواند همه‌ی شرایط مرزی را ارضا کند: روی دیواره فقط شرط عدم نفوذ ($v_n=0$) قابل اعمال است و شرط عدم لغزش ($v_t=0$) از دست می‌رود. چنین حدی را \term{تکین}{singular} می‌نامند. (در حد $\Rey\to0$ جمله‌ی حذف‌شده، $\scV\cdot\scGrad\scV$، مشتق مرتبه‌ی اول است و مرتبه‌ی معادله کم نمی‌شود؛ پس کنار جسم مشکلی پیش نمی‌آید.)
+
+\textbf{یک مسئله‌ی ساده‌ی مشابه.} $\varepsilon y''+y'=0$ با $y(0)=0$ و $y(1)=1$. حل دقیق $y=(1-e^{-x/\varepsilon})/(1-e^{-1/\varepsilon})$ است. با $\varepsilon=0$ معادله $y'=0$ می‌شود و جوابش، $y=1$، فقط شرط $x=1$ را ارضا می‌کند. شکل~\ref{fig:sc-singular} نشان می‌دهد که حل دقیق در بیشتر بازه همان $y=1$ است، ولی در یک لایه‌ی نازک به ضخامت $\sim\varepsilon$ کنار $x=0$ به سرعت به صفر می‌رسد. در این لایه $y''\sim1/\varepsilon^2$ است؛ پس $\varepsilon y''\sim1/\varepsilon$ دیگر کوچک نیست.
+\begin{center}
+  \input{figures/momentum/ch06-singular}
+  \captionof{figure}{حل دقیق $\varepsilon y''+y'=0$ برای دو مقدار $\varepsilon$ و حل «بیرونی» $y=1$ (خط‌چین). لایه‌ای به ضخامت $\sim\varepsilon$ کنار $x=0$ تشکیل می‌شود.}
+  \label{fig:sc-singular}
+\end{center}
+\textbf{در جریان واقعی.} همین اتفاق کنار دیواره می‌افتد. اگر ضخامت لایه $\delta$ باشد، با تخمین‌های بخش~\ref{sec:oom}، $v_x\,\partial v_x/\partial x\sim v_0^2/\ell_0$ و $\nu\,\partial^2v_x/\partial y^2\sim\nu v_0/\delta^2$. برابری این دو:
+\[
+\delta^2\sim\frac{\nu\ell_0}{v_0}\quad\Longrightarrow\quad\frac{\delta}{\ell_0}\sim\Rey^{-1/2}.
+\]
+مثلاً برای هوا روی صفحه‌ای به طول $1\ \text{m}$ با $v_0=10\ \text{m/s}$: $\Rey\approx7\times10^5$ و $\delta\sim1\ \text{mm}$ (با ضریب عددی حل بلازیوس، چند میلی‌متر). بیرون این لایه معادله‌ی اویلر خوب کار می‌کند و درون آن معادلات لایه‌ی مرزی (فصل~\ref{ch:boundarylayer}).
+\end{supp}
+
+اگر هیچ‌کدام از دو حد برقرار نباشد، می‌توان معادله را با هر کدام از دو مقیاس فشار نوشت (این دو معادله دقیق‌اند و هیچ جمله‌ای حذف نشده):
+\begin{align}
+\text{اگر }\Pi=\frac{\mu v_0}{\ell_0}:&\qquad \Rey\,[\scV\cdot\scGrad\scV]=-\scGrad\scP+\scLap\scV, \label{eq:sc-exact-visc}\\
+\text{اگر }\Pi=\rho v_0^2:&\qquad \Rey\left([\scV\cdot\scGrad\scV]+\scGrad\scP\right)=\scLap\scV . \label{eq:sc-exact-inert}
+\end{align}
+
+\begin{workedex}[نیروی پسا روی کره: مقیاس فشار چه می‌گوید؟]
+کره‌ای به شعاع $R$ با سرعت $U$ در سیالی ساکن حرکت می‌کند ($\ell_0=R$ و $v_0=U$). نیروی سیال بر کره انتگرال تنش روی سطح است، پس
+\[ F\sim(\text{مقیاس تنش روی سطح})\times(\text{مساحت})\sim(\text{مقیاس تنش})\times R^2 . \]
+\textbf{۱. $\Rey\ll1$.} مقیاس فشار، ویسکوز است، $\Pi=\mu U/R$، و تنش ویسکوز هم $\mu\,\partial v/\partial r\sim\mu U/R$ است؛ پس
+\[ F\sim\frac{\mu U}{R}\,R^2=\mu UR . \]
+حل دقیق استوکس\bsl{2.6} $F=6\pi\mu UR$ است ($2\pi\mu UR$ از فشار و $4\pi\mu UR$ از تنش برشی). مقیاس‌بندی وابستگی به $\mu$، $U$ و $R$ را دقیقاً درست می‌دهد ولی ضریب عددی را نه؛ ضرایب هندسی مثل $4\pi$ (مساحت کره) معمولاً از همین نوع‌اند. نکته‌ی مهم این است که معادله‌ی بی‌بعد استوکس، $\vect0=-\scGrad\scP+\scLap\scV$، \emph{هیچ پارامتری ندارد}؛ پس نیروی بی‌بعد $F/(\mu UR)$ برای یک هندسه‌ی معین فقط یک عدد ثابت است. همچنین $\rho$ در آن نیست؛ پس $F$ نمی‌تواند به چگالی وابسته باشد.
+
+\textbf{۲. $\Rey\gg1$.} مقیاس فشار، اینرسیایی است، $\Pi=\rho U^2$، و نیروی غالب نیروی فشاری است:
+\[ F\sim\rho U^2R^2 . \]
+در آزمایش، برای $5\times10^2\lesssim\Rey_D\lesssim10^5$ ضریب پسا تقریباً ثابت است، $C_D\approx0.44$ (قانون پسای نیوتن)\bsl{6.3}، یعنی $F=0.44\cdot\tfrac12\rho U^2\cdot\pi R^2\approx0.69\,\rho U^2R^2$؛ این بار ضریب عددی واقعاً از مرتبه‌ی یک است. ویسکوزیته در این رابطه ظاهر نمی‌شود؛ نقش آن فقط از راه لایه‌ی مرزی و جدایش جریان است.
+
+\textbf{۳. ارتباط دو تخمین.} نسبت دو مقیاس نیرو $\rho U^2R^2/(\mu UR)=\Rey$ است. به زبان ضریب پسا، $C_D=F/(\tfrac12\rho U^2\pi R^2)$:
+\[
+\Rey_D\ll1:\ \ C_D=\frac{24}{\Rey_D}\quad(\text{از }F=6\pi\mu UR),\qquad
+\Rey_D\gg1:\ \ C_D\approx\text{ثابت},
+\]
+که $\Rey_D=2RU\rho/\mu$ عدد رینولدز بر پایه‌ی قطر است.
+انتخاب مقیاس فشار در واقع حدس ما درباره‌ی این است که فشار با کدام اثر متعادل می‌شود: با ویسکوزیته (پس $F\propto\mu$) یا با اینرسی (پس $F\propto\rho$).
+\end{workedex}
+
+\subsection{سطح آزاد: اعداد فرود و وبر}
+\label{sec:freesurface}
+اگر سطح مشترک سیال–سیال (مثلاً سطح آزاد مایع) داشته باشیم، بهتر است برای حل مسئله از فشار اصلاح‌شده استفاده \key{نشود}. بنابراین معادله‌ی کلی بر اساس فشار ترمودینامیکی $p$ و با $\Pi=\rho v_0^2$ به صورت زیر درمی‌آید:
+\begin{equation}
+\frac1\Sr\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]=-\scGrad\scaled p+\frac1\Rey\scLap\scV+\frac{1}{\Fr}\,\frac{\vect g}{g},
+\qquad
+\Fr=\frac{v_0^2}{\ell_0 g}\quad\text{(عدد فرود)}
+\label{eq:sc-froude}
+\end{equation}
+\noindent که $\vect g/g$ بردار یکه در جهت گرانش است.\footnote{این تعریف \lr{BSL} است (\lr{BSL, Eq.~3.7-11}). در بسیاری از کتاب‌ها عدد فرود را جذر این کمیت تعریف می‌کنند: $\mathrm{Fr}=v_0/\sqrt{g\ell_0}$ (\lr{BSL, §3.7}، پانویس). برای مقایسه‌ی دو سیستم فرقی نمی‌کند، چون برابری یکی، برابری دیگری را نتیجه می‌دهد؛ فقط هنگام استفاده از عدد گزارش‌شده در یک مرجع، باید به تعریف آن توجه کرد.}
+اگر در سطح مشترک \key{کشش سطحی} هم داشته باشیم و آن را در نظر بگیریم (در شرط مرزی تنش؛ فصل~\ref{ch:bc})، عدد بی‌بعد دیگری ظاهر می‌شود:
+\begin{equation}
+\We=\frac{\ell_0v_0^2\rho}{\sigma}\qquad\text{(عدد وبر)}
+\label{eq:sc-weber}
+\end{equation}
+بنابراین بسته به این‌که کدام نیروها در نظر گرفته شوند، می‌توان گروه‌های بی‌بعد دیگری نیز تعریف کرد.
+
+\begin{supp}[چرا با سطح آزاد سراغ $\Pm$ نمی‌رویم؟ و معنای $\Fr$ و $\We$]
+با $\Pm=p+\rho gh$ گرانش از معادله‌ی حرکت «ناپدید» می‌شود، ولی در واقع فقط \emph{جابه‌جا} می‌شود. شرط مرزی روی سطح آزاد (موازنه‌ی تنش نرمال، فصل~\ref{ch:bc}) بر حسب فشار ترمودینامیکی $p$ نوشته می‌شود، مثلاً $p\approx p_{\text{atm}}$. اگر از $\Pm$ استفاده کنیم، این شرط به $\Pm=p_{\text{atm}}+\rho g h_s$ تبدیل می‌شود که $h_s$ ارتفاع سطح آزاد، یعنی خودش مجهول و متغیر است. پس با سطح آزاد، گرانش به هر حال در مسئله می‌ماند و ساده‌تر است آن را صریحاً و با ضریب $1/\Fr$ در معادله نگه داریم. بدون سطح آزاد (مثلاً جریان در لوله‌ی پر) گرانش با $\Pm$ کاملاً حذف می‌شود و $\Fr$ اصلاً ظاهر نمی‌شود.
+\begin{itemize}
+  \item $\Fr=v_0^2/(g\ell_0)$: نسبت اینرسی به گرانش. در امواج سطحی، سرریزها، کشتی‌ها و گرداب سطح آزاد در مخزن همزن‌دار\footnote{\lr{BSL, Example 3.7-2.}} مهم است.
+  \item $\We=\rho v_0^2\ell_0/\sigma$: نسبت اینرسی به کشش سطحی. در شکستن جت‌ها و قطره‌ها، حباب‌ها و اسپری‌ها مهم است. در مقیاس‌های کوچک (قطره‌ها و لوله‌های مویین) کشش سطحی غالب و $\We$ کوچک است.
+\end{itemize}
+\end{supp}
+
+\begin{workedex}[مدل و نمونه‌ی واقعی: تطبیق $\Rey$، و تعارض آن با $\Fr$]
+\textbf{الف) فقط $\Rey$ (جسم کاملاً غوطه‌ور، بدون سطح آزاد).} می‌خواهیم پسای یک خودرو به طول $L_p=4\ \text{m}$ را که با $v_p=25\ \text{m/s}$ در هوا ($\nu_a=1.5\times10^{-5}\ \text{m}^2/\text{s}$، $\rho_a=1.2\ \text{kg/m}^3$) حرکت می‌کند، با یک مدل $1{:}5$ ($L_m=0.8\ \text{m}$) پیدا کنیم.
+\[ \Rey_p=\frac{v_pL_p}{\nu_a}=\frac{25\times4}{1.5\times10^{-5}}\approx6.7\times10^6 . \]
+تشابه دینامیکی یعنی $\Rey_m=\Rey_p$:
+\begin{itemize}
+  \item در تونل باد (هوا): $v_m=\Rey_p\nu_a/L_m=125\ \text{m/s}$. این سرعت آن‌قدر بالاست (عدد ماخ $\approx0.37$) که تراکم‌پذیری، گروه بی‌بعد تازه‌ای وارد مسئله می‌کند و تشابه از بین می‌رود.
+  \item در تونل آب ($\nu_w=10^{-6}\ \text{m}^2/\text{s}$): $v_m=\Rey_p\nu_w/L_m\approx8.3\ \text{m/s}$؛ کاملاً عملی.
+\end{itemize}
+با $\Rey$ یکسان، نیروی بی‌بعد $F/(\rho v^2L^2)$ هم یکسان است. اگر روی مدل در آب $F_m=900\ \text{N}$ اندازه گرفته شود:
+\[
+F_p=F_m\,\frac{\rho_av_p^2L_p^2}{\rho_wv_m^2L_m^2}=900\times\frac{1.2\times25^2\times4^2}{1000\times8.33^2\times0.8^2}\approx900\times0.27\approx240\ \text{N}.
+\]
+
+\textbf{ب) $\Rey$ و $\Fr$ با هم (کشتی، سطح آزاد).} کشتی‌ای به طول $L_p=100\ \text{m}$ با $v_p=10\ \text{m/s}$ و مدلی $1{:}25$ ($L_m=4\ \text{m}$) داریم. امواجی که کشتی می‌سازد با گرانش کنترل می‌شوند، پس باید $\Fr$ یکسان باشد:
+\[ \frac{v_m^2}{gL_m}=\frac{v_p^2}{gL_p}\quad\Longrightarrow\quad v_m=v_p\sqrt{\frac{L_m}{L_p}}=10\times\frac15=2\ \text{m/s}. \]
+اما آن‌گاه با آب، $\Rey_m=2\times4/10^{-6}=8\times10^6$ در برابر $\Rey_p=10\times100/10^{-6}=10^9$ است؛ یعنی ۱۲۵ برابر کوچک‌تر. برای برقراری هر دو شرط (با $g$ یکسان) باید
+\[
+\frac{v_mL_m}{\nu_m}=\frac{v_pL_p}{\nu_p}\quad\text{و}\quad v_m=v_p\Big(\frac{L_m}{L_p}\Big)^{1/2}
+\quad\Longrightarrow\quad
+\nu_m=\nu_p\Big(\frac{L_m}{L_p}\Big)^{3/2}=\frac{10^{-6}}{125},
+\]
+یعنی $\nu_m=8\times10^{-9}\ \text{m}^2/\text{s}$،
+که هیچ مایع عملی چنین ویسکوزیته‌ی سینماتیکی ندارد (حتی برای جیوه $\nu\approx1.1\times10^{-7}\ \text{m}^2/\text{s}$ است). راه عملی (روش فرود) این است که $\Fr$ را تطبیق دهند تا مقاومت موج درست مدل شود و مقاومت اصطکاکی را جداگانه با روابط تجربی بر حسب $\Rey$ تصحیح کنند. همین تعارض در مخزن همزن‌دار هم دیده می‌شود.\footnote{\lr{BSL, Example 3.7-2.}}
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{ساده‌سازی معادله‌ی ناویر–استوکس در شرایط دینامیکی}
+\label{sec:sc-dynamic}
+این ساده‌سازی عموماً با این هدف انجام می‌شود که شرایطی را پیدا کنیم که بتوانیم مسئله را به صورت \key{شبه‌پایا} (\eng{pseudo-steady})\deen{3.4} حل کنیم
+و ببینیم تحت چه شرایطی می‌توان از جمله‌ی مشتق زمانی چشم‌پوشی کرد. در بحث ساده‌سازی معمولاً سه مقیاس زمانی در نظر می‌گیریم (هر مقیاس زمانی، معیاری از نرخ تغییرات است).
+
+\subsection{سه مقیاس زمانی}
+\label{sec:timescales}
+\begin{enumerate}
+  \item \leavevmode\key{مقیاس زمانی جابه‌جایی} ($\theta_c$): زمان لازم برای این‌که سیال مسافت $\ell_0$ را با سرعت $v_0$ طی کند،
+  \begin{equation}
+  \theta_c=\frac{\ell_0}{v_0}.
+  \label{eq:sc-thetac}
+  \end{equation}
+  \item \leavevmode\key{مقیاس زمانی نفوذ مولکولی (ویسکوز)} ($\theta_v$):
+  \begin{equation}
+  \theta_v=\frac{\ell_0^2}{\nu},\qquad \nu=\frac{\mu}{\rho}\ \ \text{(ویسکوزیته‌ی سینماتیکی، \eng{kinematic viscosity})}
+  \label{eq:sc-thetav}
+  \end{equation}
+  این مقیاس به صورت زیر به دست می‌آید. سیالی بین دو صفحه را در نظر می‌گیریم که صفحه‌ی پایینی ناگهان با سرعت $v_0$ به حرکت درمی‌آید (شکل~\ref{fig:sc-plates}). داریم $\order[v_x]=v_0$، پس $\order[\Delta v_x]=v_0$. معادله‌ی حرکت این مسئله و تخمین مشتق‌ها:
+  \[
+  \rho\pd{v_x}{t}=\mu\pdd{v_x}{y},\qquad\text{که}\quad
+  \begin{cases}
+  \dfrac{\partial v_x}{\partial t}\sim\dfrac{\Delta v_x}{\Delta t}\sim\dfrac{v_0}{\theta_v}\\[10pt]
+  \dfrac{\partial^2 v_x}{\partial y^2}\sim\dfrac{\Delta v_x}{(\Delta y)^2}\sim\dfrac{v_0}{\ell_0^2}
+  \end{cases}
+  \]
+  \[
+  \Longrightarrow\quad
+  \rho\frac{v_0}{\theta_v}=\mu\frac{v_0}{\ell_0^2}
+  \quad\Longrightarrow\quad
+  \theta_v=\frac{\ell_0^2}{\mu/\rho}=\frac{\ell_0^2}{\nu}.
+  \]
+  یعنی $\theta_v$ زمانی است که طول می‌کشد تا اثر حرکت صفحه با نفوذ ویسکوز به فاصله‌ی $\ell_0$ برسد.
+  \item \leavevmode\key{مقیاس زمانی اعمالی (تحمیلی)} ($\theta_I$): وقتی سیستم \key{تحریک‌شده} (\eng{forced}) است، یعنی عاملی از بیرون با زمان تغییر می‌کند و به جریان تحمیل می‌شود، رفتار سیستم در این مقیاس زمانی مهم است؛ $\theta_I$ مقیاس زمانی تغییرات همان عامل است (مثلاً ۱۰۰ سال، ۱ سال یا چند دقیقه).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-plates}
+  \caption{دو صفحه‌ی موازی به فاصله‌ی $\ell_0$؛ صفحه‌ی پایینی با سرعت $v_0$ حرکت می‌کند. زمان لازم برای نفوذ مومنتوم در این فاصله، $\theta_v=\ell_0^2/\nu$ است.}
+  \label{fig:sc-plates}
+\end{figure}
+
+برای گروه‌های بی‌بعدی که تعریف کردیم داریم ($\theta$ مقیاس زمانی خود سیستم است و در مسائل تحریک‌شده معمولاً $\theta=\theta_I$):
+\begin{equation}
+\keyresult{\Rey=\frac{\rho v_0\ell_0}{\mu}=\frac{\theta_v}{\theta_c},\qquad
+\Sr=\frac{\theta v_0}{\ell_0}=\frac{\theta}{\theta_c},\qquad
+\frac{\Rey}{\Sr}=\frac{\theta_v}{\theta}}
+\label{eq:sc-time-ratios}
+\end{equation}
+
+\begin{supp}[مقیاس‌های زمانی در عمل]
+جدول زیر $\theta_c$، $\theta_v$ و $\Rey=\theta_v/\theta_c$ را برای چند حالت نمونه نشان می‌دهد ($\nu$ آب $10^{-6}$، هوا $1.5\times10^{-5}$ و گلیسرین حدود $1.2\times10^{-3}\ \text{m}^2/\text{s}$).
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{rcccccc}
+\toprule
+سیال & $\ell_0$ & $v_0$ & $\theta_c=\ell_0/v_0$ & $\theta_v=\ell_0^2/\nu$ & $\Rey$ \\
+\midrule
+آب & $1\ \text{mm}$ & $0.1\ \text{m/s}$ & $0.01\ \text{s}$ & $1\ \text{s}$ & $100$\\
+آب & $1\ \text{cm}$ & $0.1\ \text{m/s}$ & $0.1\ \text{s}$ & $100\ \text{s}$ & $10^3$\\
+آب & $1\ \text{m}$ & $0.1\ \text{m/s}$ & $10\ \text{s}$ & $10^6\ \text{s}$ (حدود ۱۲ روز) & $10^5$\\
+هوا & $1\ \text{mm}$ & $1\ \text{m/s}$ & $10^{-3}\ \text{s}$ & $0.067\ \text{s}$ & $67$\\
+هوا & $1\ \text{cm}$ & $1\ \text{m/s}$ & $0.01\ \text{s}$ & $6.7\ \text{s}$ & $670$\\
+هوا & $1\ \text{m}$ & $1\ \text{m/s}$ & $1\ \text{s}$ & $6.7\times10^4\ \text{s}$ (حدود ۱۹ ساعت) & $6.7\times10^4$\\
+گلیسرین & $1\ \text{mm}$ & $1\ \text{mm/s}$ & $1\ \text{s}$ & $8\times10^{-4}\ \text{s}$ & $8\times10^{-4}$\\
+باکتری در آب & $1\ \mu\text{m}$ & $30\ \mu\text{m/s}$ & $0.03\ \text{s}$ & $10^{-6}\ \text{s}$ & $3\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item $\theta_v\propto\ell_0^2$: نفوذ ویسکوز در مقیاس کوچک بسیار سریع و در مقیاس بزرگ بسیار کند است. در یک لیوان آب (چند سانتی‌متر) چند دقیقه طول می‌کشد تا اثر دیواره به وسط برسد؛ در یک استخر عملاً هرگز. به همین دلیل در جریان‌های بزرگ اثر ویسکوزیته در لایه‌های نازک کنار دیواره محبوس می‌ماند.
+  \item در جریان‌های خزشی (دو سطر آخر) $\theta_v\ll\theta_c$: سیال تقریباً «فوراً» با هر تغییری کنار می‌آید. پس جریان شبه‌پایاست، مگر آن‌که تحریک بسیار سریع باشد ($\theta_I\lesssim\theta_v$؛ برای گلیسرین در این مقیاس، کسری از میلی‌ثانیه).
+\end{itemize}
+\end{supp}
+
+\subsection{مسئله‌ی تحریک‌شده}
+\label{sec:forced}
+مسئله‌ی زیر را در نظر می‌گیریم که در آن یک صفحه با سرعت $V_0(t)$ تحریک می‌شود (شکل~\ref{fig:sc-forced}). تحت چه شرایطی می‌توان مسئله را به صورت شبه‌پایا حل کرد؟ پاسخ این سؤال را در حالت‌های حدی بررسی می‌کنیم.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-forced-plate}
+  \caption{مسئله‌ی تحریک‌شده: صفحه‌ی پایینی با سرعت تحمیلی $V_0(t)$ حرکت می‌کند. نمودار سمت راست یک تابع تحریک نمونه را نشان می‌دهد که مقیاس زمانی تغییراتش $\theta_I$ است.}
+  \label{fig:sc-forced}
+\end{figure}
+
+\leavevmode\key{۱) عدد $\Rey$ کوچک باشد، $\Rey\to0$ (حرکت خزشی).} تحت چه شرایطی می‌توان یک مسئله‌ی خزشی دینامیکی را به فرم شبه‌پایا در نظر گرفت؟ معادله‌ی کلی مقیاس‌شده، \eqref{eq:sc-ns-scaled}، را با مقیاس فشار ویسکوز $\Pi=\mu v_0/\ell_0$ (مناسب جریان‌های خزشی، $\Rey\to0$) در نظر می‌گیریم.
+
+علامت $\scaled a$ یعنی مقیاس‌شده‌ی $a$.
+
+\leavevmode%
+با $\Rey\to0$ جمله‌ی $\Rey\,[\scV\cdot\scGrad\scV]$ حذف می‌شود، ولی جمله‌ی زمانی با ضریب $\Rey/\Sr$ می‌ماند، چون $\Sr$ ممکن است کوچک باشد:
+\begin{equation}
+\frac{\Rey}{\Sr}\pd{\scV}{\scaled t}=-\scGrad\scP+\scLap\scV
+\qquad\text{(معادله‌ی ناویر–استوکس در حالت $\Rey\to0$، دینامیکی)}
+\label{eq:sc-stokes-unsteady}
+\end{equation}
+برای سیستم خزشی $\theta_v$ خیلی کوچک است (چون $\Rey=\theta_v/\theta_c\ll1$).
+\[
+\text{اگر}\quad\frac{\Rey}{\Sr}\ll1
+\quad\Longrightarrow\quad
+\frac{\Rey}{\Sr}=\frac{\theta_v}{\theta_I}\ll1
+\quad\Longrightarrow\quad
+\keyresult{\theta_I\gg\theta_v}
+\]
+بنابراین برای یک سیستم با $\theta_v$ مشخص، اگر $\theta_I$ خیلی بزرگ باشد ($\theta_I\gg\theta_v$)، برای معادله‌ی ناویر–استوکس داریم (یک سیستم تحریک‌شده حتماً $\theta_I$ دارد):
+\[
+\vect0=-\scGrad\scP+\scLap\scV .
+\]
+
+\leavevmode\key{مثال: یک سیستم تحریک‌شده.}
+حل این مسئله در شرایط شبه‌پایا: در مثال خاص مخزنی با یک لوله‌ی خروجی (شکل~\ref{fig:sc-tank})، ارتفاع مایع نقش تحریک را دارد؛ نیروی محرکه‌ی ورودی لوله با زمان تغییر می‌کند و به جریان تحمیل می‌شود. برای به دست آوردن پروفایل سرعت در لوله از معادلات پایا (\emph{هاگن–پوازی}) استفاده می‌کنیم و دینامیک را در شرط مرزی وارد می‌کنیم:
+\[
+\od{}{t}(\rho Ah)=-\rho Q,\qquad Q=f(\Delta P)\quad\text{(رابطه‌ی هاگن–پوازی)} .
+\]
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-tank}
+  \caption{تخلیه‌ی مخزن از طریق یک لوله: دبی در هر لحظه از رابطه‌ی پایای هاگن–پوازی بر حسب اختلاف فشار لحظه‌ای $\Delta P=P_1-P_2$ به دست می‌آید. ($L$ طول لوله است.)}
+  \label{fig:sc-tank}
+\end{figure}
+زمانی می‌توانیم این کار را بکنیم که مخزن \emph{بزرگ} باشد و نرخ تغییرات ارتفاع مایع کم باشد. یعنی این مسئله زمانی به فرم شبه‌پایا حل‌شدنی است که \key{تابع تحریک فرکانس پایینی داشته باشد}؛ در این مسئله‌ی خاص، نرخ تغییرات $P_1$ با زمان کند باشد، یعنی مقدار $\theta_I$ بزرگ و $\Rey/\Sr\ll1$ باشد.
+
+بنابراین در مسائل دینامیکی استوکس، اگر مسئله به فرم \emph{تحمیلی} (\eng{imposed / forced}) باشد و تابع تحریک مقیاس زمانی کوچکی نداشته باشد (یعنی سیستم با یک تابع تحریک با فرکانس پایین تحریک شود)، مسئله را می‌توان به فرم شبه‌پایا حل کرد؛ ولی در همین سیستم، دینامیک خودش را \key{در شرط مرزی} نشان می‌دهد، نه در معادله‌ی ناویر–استوکس.
+
+\leavevmode%
+بنابراین وقتی $\Rey\to0$ باشد، معادله‌ی استوکس هم در مسئله‌ی پایا و هم در مسئله‌ی دینامیکی‌ای که $\theta_I$ بزرگی داشته باشد، دیده می‌شود.
+
+\begin{workedex}[تخلیه‌ی مخزن به روش شبه‌پایا و کنترل معیار]
+مخزن استوانه‌ای به قطر $D_t=5\ \text{cm}$ ($A=1.96\times10^{-3}\ \text{m}^2$) تا ارتفاع $h_0=30\ \text{cm}$ از آب ($\mu=10^{-3}\ \text{Pa·s}$، $\rho=1000\ \text{kg/m}^3$) پر است و از طریق لوله‌ای افقی به شعاع $R=0.5\ \text{mm}$ و طول $L=50\ \text{cm}$ تخلیه می‌شود (شکل~\ref{fig:sc-tank}؛ طول قطعه‌ی عمودی را ناچیز می‌گیریم).
+
+\textbf{۱. حل شبه‌پایا.} فرض می‌کنیم جریان در لوله در هر لحظه همان جریان پایای هاگن–پوازی با اختلاف فشار لحظه‌ای $\Delta P(t)=P_1-P_2\approx\rho gh(t)$ است (فشار در مخزن تقریباً هیدروستاتیک است):
+\[
+Q(t)=\frac{\pi R^4\,\Delta P}{8\mu L}=\frac{\pi R^4\rho g}{8\mu L}\,h(t).
+\]
+با موازنه‌ی جرم مخزن (همان رابطه‌ی پیشین):
+\[
+\od{}{t}(\rho Ah)=-\rho Q
+\quad\Longrightarrow\quad
+\od ht=-\frac{h}{\tau},\qquad \tau=\frac{8\mu LA}{\pi R^4\rho g}
+\quad\Longrightarrow\quad
+h(t)=h_0\,e^{-t/\tau}.
+\]
+با اعداد:
+\[
+\tau=\frac{8\,(10^{-3})(0.5)(1.96\times10^{-3})}{\pi\,(5\times10^{-4})^4\,(1000)(9.81)}\approx4.1\times10^3\ \text{s}\approx68\ \text{min};
+\]
+نیمی از مخزن در $\tau\ln2\approx47\ \text{min}$ خالی می‌شود. «دینامیک» فقط از راه شرط مرزی $\Delta P(t)$ وارد شد؛ پروفایل سرعت در هر لحظه همان سهمی پایاست.
+
+\textbf{۲. کنترل معیار شبه‌پایا.} مقیاس زمانی تحمیلی، زمان تغییر محسوس $h$ است: $\theta_I\sim\tau\approx4\times10^3\ \text{s}$. طول مشخصه‌ی پروفایل سرعت در لوله $\ell_0=R$ است، پس
+\[
+\theta_v=\frac{R^2}{\nu}=\frac{(5\times10^{-4})^2}{10^{-6}}=0.25\ \text{s}
+\quad\Longrightarrow\quad
+\frac{\Rey}{\Sr}=\frac{\theta_v}{\theta_I}\approx6\times10^{-5}\ll1 .
+\]
+پس فرض شبه‌پایا عالی است: پروفایل سرعت در کسری از ثانیه با هر مقدار جدید $\Delta P$ تطبیق پیدا می‌کند، در حالی که $\Delta P$ در طول ده‌ها دقیقه عوض می‌شود.
+
+\textbf{۳. کنترل‌های جانبی.} در $t=0$: $\langle v\rangle=R^2\Delta P/(8\mu L)\approx0.18\ \text{m/s}$ و $\Rey_D=2R\langle v\rangle\rho/\mu\approx180$؛ جریان آرام است و طول ورودی $\approx0.035\,D\,\Rey_D\approx6\ \text{mm}\ll L$، پس رابطه‌ی هاگن–پوازی معتبر است. افت فشار ورودی، $\sim\tfrac12\rho\langle v\rangle^2\approx17\ \text{Pa}$، در برابر $\Delta P\approx2.9\times10^3\ \text{Pa}$ ناچیز است. یک نکته: در جریان توسعه‌یافته‌ی لوله $\vect v\cdot\grad\vect v\equiv0$ است؛ پس این‌جا معیار $\theta_I\gg\theta_v$ حتی بدون کوچک بودن $\Rey$ هم کافی است (به شرط آرام بودن جریان).
+\end{workedex}
+
+\leavevmode\key{۲) عدد رینولدز بزرگ باشد، $\Rey\to\infty$ (جریان غیرویسکوز).} با ساده‌سازی فرم کلی (با مقیاس اینرسیایی $\Pi=\rho v_0^2$):
+\begin{equation}
+\frac1\Sr\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]=-\scGrad\scP
+\label{eq:sc-euler-unsteady}
+\end{equation}
+\[
+\text{اگر}\quad\frac1\Sr=\frac{\theta_c}{\theta_I}\ll1
+\quad\Longrightarrow\quad
+\keyresult{\theta_I\gg\theta_c}
+\]
+در صورتی که شرط فوق برقرار باشد، مسئله‌ی $\Rey\to\infty$ را می‌توان به فرم شبه‌پایا حل کرد؛ یعنی زمانی که مقیاس زمانی تابع تحریک خیلی بزرگ باشد (نرخ تغییرات آن کم باشد)، $\theta_c/\theta_I\ll1$ می‌شود و بنابراین:
+\[
+[\scV\cdot\scGrad\scV]=-\scGrad\scP .
+\]
+\key{نظریه‌ی لایه‌ی مرزی:} معادله‌ی اویلر را نمی‌توان همراه با شرط عدم لغزش به کار برد، چون در آن اصطکاک را صفر در نظر گرفته‌ایم؛ به همین دلیل شرط عدم لغزش را نمی‌توان ارضا کرد، و این‌جاست که نظریه‌ی لایه‌ی مرزی راه‌گشا می‌شود (کادر «حد تکین» و فصل~\ref{ch:boundarylayer}).
+
+\subsection{مسئله‌ی بدون تحریک: سقوط یک کره}
+\label{sec:unforced}
+\leavevmode\key{مثال: یک مسئله‌ی بدون تحریک (\eng{unforced}).}
+فرض می‌کنیم کره‌ای را درون سیال رها کرده‌ایم و می‌خواهیم رفتار سیال اطراف کره را در حالت دینامیکی، در لحظات مختلف، بررسی کنیم (شکل~\ref{fig:sc-sphere}). طول مشخصه $\ell_0=R$ و سرعت مشخصه $v_0=v_{\text{terminal}}$ (سرعت حدی) است.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/momentum/ch06-sphere}
+  \caption{کره‌ای که در سیال ساکن رها شده است: طول مشخصه شعاع کره و سرعت مشخصه سرعت حدی سقوط است.}
+  \label{fig:sc-sphere}
+\end{figure}
+
+در مسائلی که تحمیلی نیستند، معمولاً مقیاس زمانی سیستم را مقیاس جابه‌جایی در نظر می‌گیریم (این‌جا: زمان لازم برای این‌که کره با سرعت حدی به اندازه‌ی یک شعاع سقوط کند). بنابراین در این مسئله‌ی بدون تحریک، $\theta=\theta_c$ و
+\[
+\Sr=\frac{\theta}{\theta_c}=1 ,
+\]
+\begin{align}
+\text{اگر }\Pi=\frac{\mu v_0}{\ell_0}:&\qquad \Rey\left(\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]\right)=-\scGrad\scP+\scLap\scV, \label{eq:sc-unforced-I}\\
+\text{اگر }\Pi=\rho v_0^2:&\qquad \Rey\left(\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]+\scGrad\scP\right)=\scLap\scV . \label{eq:sc-unforced-II}
+\end{align}
+
+\leavevmode%
+از \eqref{eq:sc-unforced-I} در حد $\Rey\to0$:
+\[
+\vect0=-\scGrad\scP+\scLap\scV\qquad\text{(معادله‌ی استوکس؛ مسئله شبه‌پایاست)}
+\]
+بنابراین زمانی که $\Rey$ کوچک است (جریان خزشی)، چه مسئله تحریک‌شده باشد و چه بدون تحریک، می‌توان سیستم را شبه‌پایا تحلیل کرد؛ مگر آن‌که در مسئله‌ی تحریک‌شده فرکانس تغییر تابع تحریک بالا باشد. پس در مسئله‌ی تحریک‌شده با فرکانس تحریک پایین، و در مسئله‌ی بدون تحریک ($\Sr=1$)، اگر جریان خزشی باشد می‌توان مسئله را شبه‌پایا حل کرد.
+
+از \eqref{eq:sc-unforced-II} در حد $\Rey\to\infty$:
+\[
+\pd{\scV}{\scaled t}+[\scV\cdot\scGrad\scV]+\scGrad\scP=\vect0 .
+\]
+معادله‌ی فوق معادله‌ی اویلرِ \emph{پایا} نیست. در حالی که مثلاً برای مسئله‌ی تحریک‌شده در $\Rey$‌های بالا، اگر مقیاس زمانی تابع تحریک بزرگ بود ($\theta_c\ll\theta_I$)، می‌توانستیم مسئله را در قالب معادله‌ی اویلر (پایا) حل کنیم، یعنی مسئله شبه‌پایا می‌شد. اما وقتی مسئله بدون تحریک است، هرچند $\Rey$ بالاست، معادله‌ای که دینامیک سیستم را نشان می‌دهد معادله‌ی اویلر پایا نیست؛ پس این مسئله را نمی‌توان شبه‌پایا حل کرد، در حالی که در جریان خزشی می‌توانستیم.
+
+بنابراین در مسائل خزشی ($\Rey\to0$) همواره (مگر با تحریک بسیار سریع) می‌توان مسئله را شبه‌پایا حل کرد، اما در مسائل $\Rey\to\infty$ \emph{همیشه} نمی‌توان: مسئله‌ی تحریک‌شده فقط اگر $\theta_I\gg\theta_c$ باشد شبه‌پایاست و مسئله‌ی بدون تحریک هرگز.
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:scaling}]
+\textbf{افزایش مقیاس:} تشابه هندسی + شرایط مرزی و اولیه‌ی بی‌بعد یکسان + گروه‌های بی‌بعد یکسان (تشابه دینامیکی).
+
+\textbf{متغیرهای مقیاس‌شده و معادله‌ی بی‌بعد:}
+\[
+\vect{\scaled r}=\frac{\vect r}{\ell_0},\quad \scV=\frac{\vect v}{v_0},\quad \scaled t=\frac t\theta,\quad \scP=\frac{\Pm}{\Pi},\quad \scGrad=\ell_0\grad,\quad \scLap=\ell_0^2\nabla^2
+\]
+\[
+\Rey\left(\frac1\Sr\pd{\scV}{\scaled t}+\scV\cdot\scGrad\scV\right)=-\frac{\Pi\ell_0}{\mu v_0}\,\scGrad\scP+\scLap\scV
+\]
+\textbf{اعداد بی‌بعد:}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{0.97\linewidth}{>{\raggedleft\arraybackslash}p{1.0cm}>{\centering\arraybackslash}p{3.9cm}X}
+\toprule
+عدد & تعریف & معنا \\
+\midrule
+$\Rey$ & $\rho v_0\ell_0/\mu=\theta_v/\theta_c$ & اینرسی به ویسکوز؛ جابه‌جایی به نفوذ مومنتوم\\
+$\Sr$ & $\theta v_0/\ell_0=\theta/\theta_c$ & زمان فرایند به زمان جابه‌جایی (تعریف \lr{Deen}؛ معکوس $\mathrm{St}$ متداول)\\
+$\Fr$ & $v_0^2/(g\ell_0)$ & اینرسی به گرانش؛ با سطح آزاد (معادله با $p$، نه $\Pm$)\\
+$\We$ & $\rho v_0^2\ell_0/\sigma$ & اینرسی به کشش سطحی\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{تخمین مشتق‌ها} (تابع هموار و یکنوا):
+\[
+\od fx\sim\frac{\Delta f}{\Delta x},\qquad \odd fx\sim\frac{\Delta f}{(\Delta x)^2}
+\]
+
+\textbf{مقیاس فشار و حدهای پایا:}
+\begin{align*}
+&\Rey\ll1: && \Pi=\mu v_0/\ell_0\ \text{(ویسکوز)} && \vect0=-\scGrad\scP+\scLap\scV\ \ \text{(استوکس)}\\
+&\Rey\gg1: && \Pi=\rho v_0^2\ \text{(اینرسیایی)} && \scV\cdot\scGrad\scV=-\scGrad\scP\ \ \text{(اویلر؛ عدم لغزش ارضا نمی‌شود)}\\
+&\text{دقیق:} && \Pi=\mu v_0/\ell_0 && \Rey\,\scV\cdot\scGrad\scV=-\scGrad\scP+\scLap\scV\\
+&\text{دقیق:} && \Pi=\rho v_0^2 && \Rey\,(\scV\cdot\scGrad\scV+\scGrad\scP)=\scLap\scV
+\end{align*}
+\textbf{مقیاس‌های زمانی} ($\theta_I$: تحمیلی):
+\[
+\theta_c=\frac{\ell_0}{v_0},\qquad \theta_v=\frac{\ell_0^2}{\nu},\qquad
+\Rey=\frac{\theta_v}{\theta_c},\qquad \Sr=\frac{\theta}{\theta_c},\qquad \frac{\Rey}{\Sr}=\frac{\theta_v}{\theta}
+\]
+
+\textbf{معیارهای شبه‌پایا:}
+\begin{itemize}
+  \item تحریک‌شده، خزشی ($\Rey\to0$): $\ \Rey/\Sr=\theta_v/\theta_I\ll1$، یعنی $\theta_I\gg\theta_v$؛ دینامیک فقط در شرط مرزی.
+  \item تحریک‌شده، غیرویسکوز ($\Rey\to\infty$): $\ 1/\Sr=\theta_c/\theta_I\ll1$، یعنی $\theta_I\gg\theta_c$.
+  \item بدون تحریک: $\theta=\theta_c$ و $\Sr=1$؛ خزشی همیشه شبه‌پایاست؛ $\Rey$ بالا هرگز (اویلر ناپایا).
+\end{itemize}
+\end{summary}

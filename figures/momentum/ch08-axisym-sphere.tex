@@ -1,0 +1,31 @@
+% Axisymmetric flow around a sphere, spherical coordinates (r, theta, phi)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thick},
+    arr/.style={postaction={decorate},decoration={markings,mark=at position 0.12 with {\arrow{Stealth}},
+                mark=at position 0.9 with {\arrow{Stealth}}}},
+    declare function={sx(\dd,\bb,\zz)=\dd+\bb*exp(-(\zz)^2/1.2);}]
+  % streamlines (meridian section), flow in +z
+  \foreach \dd/\bb in {0.35/0.80,0.85/0.55,1.40/0.32} {
+    \draw[sl,arr] plot[domain=-2.3:2.3,samples=90,variable=\zz] ({sx(\dd,\bb,\zz)},\zz);
+    \draw[sl,arr] plot[domain=-2.3:2.3,samples=90,variable=\zz] ({-sx(\dd,\bb,\zz)},\zz);
+  }
+  % sphere
+  \shade[ball color=gray!25,opacity=0.9] (0,0) circle (1);
+  \draw[thick] (0,0) circle (1);
+  \draw[thick] (-1,0) arc (180:360:1 and 0.26);
+  \draw[thick,densely dashed,gray] (1,0) arc (0:180:1 and 0.26);
+  % z axis
+  \draw[inkred,thick,densely dashed] (0,-2.35) -- (0,0);
+  \draw[->,inkred,thick] (0,0) -- (0,2.45) node[above]{$z$};
+  % r and theta
+  \draw[->,inkred,thick] (0,0) -- (35:1.0) node[above right=-1pt]{$r$};
+  \draw[inkred] (0,0.55) arc (90:35:0.55);
+  \node[inkred,font=\footnotesize] at (62:0.75) {$\theta$};
+  % phi in the equatorial plane
+  \draw[inkred,thin,dashed] (0,0) -- (-0.55,-0.215);
+  \draw[inkred,thin,dashed] (0,0) -- (0.62,-0.21);
+  \draw[->,inkred] (-0.3,-0.12) arc (200:330:0.32 and 0.1);
+  \node[inkred,font=\footnotesize] at (0.05,-0.38) {$\phi$};
+  % incoming flow
+  \node[blue!70!black,font=\footnotesize,anchor=north] at (0,-2.4) {$v_\infty$};
+\end{tikzpicture}

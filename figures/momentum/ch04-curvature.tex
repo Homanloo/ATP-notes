@@ -1,0 +1,35 @@
+% Mean curvature H = -(1/2) div_s n for outward-pointing n: sphere, cylinder, plane
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------------- sphere ----------------
+  \begin{scope}
+    \shade[ball color=supp!35] (0,0) circle (1.1);
+    \draw[thick] (0,0) circle (1.1);
+    \draw[dashed,thin] (-1.1,0) arc (180:360:1.1 and 0.32);
+    \fill (0,0) circle (1.2pt);
+    \draw[thin] (0,0) -- (-0.78,0.78) node[midway,below left,inner sep=1pt]{$R$};
+    \draw[->,thick,blue!70!black] (0.778,0.778) -- (1.45,1.45) node[above right,inner sep=1pt]{$\vect n=\uvec r$};
+    \node at (0.35,-0.45) {$p_1$};
+    \node at (1.5,-0.9) {$p_2$};
+    \node[align=center] at (0,-1.75) {\rl{کره:}\ $\mathcal H=-\dfrac1R$};
+  \end{scope}
+  % ---------------- cylinder ----------------
+  \begin{scope}[shift={(4.6,0)}]
+    \fill[supp!18] (-0.8,-1.0) rectangle (0.8,1.0);
+    \fill[supp!30] (0,1.0) ellipse (0.8 and 0.22);
+    \draw[thick] (0,1.0) ellipse (0.8 and 0.22);
+    \draw[thick] (-0.8,1.0) -- (-0.8,-1.0);
+    \draw[thick] (0.8,1.0) -- (0.8,-1.0);
+    \draw[thick] (-0.8,-1.0) arc (180:360:0.8 and 0.22);
+    \draw[dashed,thin] (-0.8,-1.0) arc (180:0:0.8 and 0.22);
+    \fill (0,1.0) circle (1.2pt);
+    \draw[thin] (0,1.0) -- (0.8,1.0) node[midway,above,inner sep=1pt]{$R$};
+    \draw[->,thick,blue!70!black] (0.8,0.1) -- (1.6,0.1) node[right,inner sep=1pt]{$\vect n=\uvec r$};
+    \node[align=center] at (0,-1.75) {\rl{استوانه:}\ $\mathcal H=-\dfrac1{2R}$};
+  \end{scope}
+  % ---------------- plane ----------------
+  \begin{scope}[shift={(9.0,0)}]
+    \filldraw[thick,fill=supp!18] (-1.3,-0.45) -- (0.8,-0.45) -- (1.3,0.35) -- (-0.8,0.35) -- cycle;
+    \draw[->,thick,blue!70!black] (0,-0.05) -- (0,1.1) node[above]{$\vect n$};
+    \node[align=center] at (0,-1.75) {\rl{صفحه:}\ $\mathcal H=0$};
+  \end{scope}
+\end{tikzpicture}

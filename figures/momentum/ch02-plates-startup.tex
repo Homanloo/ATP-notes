@@ -1,0 +1,39 @@
+% Build-up of the velocity profile between two plates; lower plate set in motion at t=0  (BSL Fig. 1.1-1)
+\begin{tikzpicture}[>=Stealth,font=\small,
+    plate/.style={very thick},
+    prof/.style={->,blue!70!black,thin}]
+  \def\H{1.7}\def\W{3.2}
+  % ---------- panel 1 : t < 0 ----------
+  \begin{scope}[shift={(0,0)}]
+    \draw[plate] (0,0) -- (\W,0); \draw[plate] (0,\H) -- (\W,\H);
+    \node at (\W/2,\H/2) {$t<0$};
+    \node[above] at (\W/2,\H) {\phantom{$t$}};
+    \node[below,align=center] at (\W/2,-0.45) {\rl{سیال ساکن}};
+  \end{scope}
+  % ---------- panel 2 : small t (erfc profile) ----------
+  \begin{scope}[shift={(4.3,0)}]
+    \draw[plate] (0,0) -- (\W,0); \draw[plate] (0,\H) -- (\W,\H);
+    \foreach \y in {0.08,0.22,...,1.0} {
+      \pgfmathsetmacro{\u}{1.9*erfc(\y/0.45)}
+      \draw[prof] (0.5,\y) -- ++(\u,0);}
+    \draw[blue!70!black,thick,domain=0:1.25,samples=40,smooth] plot ({0.5+1.9*erfc(\x/0.45)},\x);
+    \draw[->,thick] (0.5,-0.25) -- ++(1.2,0) node[right]{$V$};
+    \node[above] at (\W/2,\H) {\rl{$t$ کوچک}};
+    \node[below,align=center] at (\W/2,-0.45) {\rl{تشکیل پروفایل ناپایا}};
+  \end{scope}
+  % ---------- panel 3 : large t (linear) ----------
+  \begin{scope}[shift={(8.6,0)}]
+    \draw[plate] (0,0) -- (\W,0); \draw[plate] (0,\H) -- (\W,\H);
+    \fill[blue!8] (0.5,0) -- (2.4,0) -- (0.5,\H) -- cycle;
+    \foreach \y in {0.08,0.27,...,1.6} {
+      \pgfmathsetmacro{\u}{1.9*(1-\y/\H)}
+      \draw[prof] (0.5,\y) -- ++(\u,0);}
+    \draw[blue!70!black,thick] (2.4,0) -- (0.5,\H);
+    \node[blue!70!black,right] at (1.75,0.85) {$v_x(y)$};
+    \draw[->,thick] (0.5,-0.25) -- ++(1.2,0) node[right]{$V$};
+    \node[above] at (\W/2,\H) {\rl{$t$ بزرگ}};
+    \node[below,align=center] at (\W/2,-0.45) {\rl{پروفایل خطی (پایا)}};
+    \draw[->,inkred] (-0.35,0) -- (-0.35,0.8) node[left]{$y$};
+    \draw[->,inkred] (-0.35,0) -- (0.3,0) node[below]{$x$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+% Two coaxial cylinders: outer radius R (fixed), inner radius kappa R rotating at Omega_i, length L
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\Ro{1.7}\def\Ri{0.8}\def\e{0.32}\def\ei{0.15}
+  % outer cylinder (fluid region shaded)
+  \fill[blue!5] (-\Ro,0) -- (-\Ro,4.0) arc[start angle=180,end angle=360,x radius=\Ro,y radius=\e]
+                -- (\Ro,0) arc[start angle=0,end angle=-180,x radius=\Ro,y radius=\e] -- cycle;
+  \draw[thick] (-\Ro,0) -- (-\Ro,4.0);
+  \draw[thick] (\Ro,0) -- (\Ro,4.0);
+  \draw[thick] (-\Ro,0) arc[start angle=180,end angle=360,x radius=\Ro,y radius=\e];
+  \draw[thick,densely dashed,gray] (\Ro,0) arc[start angle=0,end angle=180,x radius=\Ro,y radius=\e];
+  \draw[thick] (0,4.0) ellipse ({\Ro} and {\e});
+  % inner cylinder
+  \fill[white] (-\Ri,0.6) rectangle (\Ri,3.4);
+  \fill[gray!15] (-\Ri,0.6) rectangle (\Ri,3.4);
+  \draw[thick] (-\Ri,0.6) -- (-\Ri,3.4);
+  \draw[thick] (\Ri,0.6) -- (\Ri,3.4);
+  \draw[thick] (-\Ri,0.6) arc[start angle=180,end angle=360,x radius=\Ri,y radius=\ei];
+  \draw[densely dashed,gray] (\Ri,0.6) arc[start angle=0,end angle=180,x radius=\Ri,y radius=\ei];
+  \draw[thick,fill=gray!25] (0,3.4) ellipse ({\Ri} and {\ei});
+  % shaft and rotation
+  \fill[gray!40] (-0.08,3.4) rectangle (0.08,5.25);
+  \draw[thick] (-0.08,3.4) -- (-0.08,5.25);
+  \draw[thick] (0.08,3.4) -- (0.08,5.25);
+  \draw[->,thick,inkred] (0.42,4.95) arc[start angle=-10,end angle=290,x radius=0.42,y radius=0.13];
+  \node[inkred,right] at (0.5,5.15) {$\Omega_i$};
+  % dimensions
+  \draw[<->,inkred] (0.08,4.55) -- node[above,inkred]{$R$} (\Ro,4.55);
+  \draw[<->,inkred] (0.08,3.68) -- node[above=-1pt,inkred,font=\footnotesize]{$\kappa R$} (\Ri,3.68);
+  \draw[<->,inkred] (\Ri+0.3,0.6) -- node[right,inkred]{$L$} (\Ri+0.3,3.4);
+  % labels
+  \node[font=\footnotesize,align=center] at (-2.9,2.0) {\rl{سیال}};
+  \draw[thin] (-2.6,2.0) -- (-1.25,2.0);
+  \node[font=\footnotesize,align=center] at (3.3,1.0) {\rl{استوانه‌ی بیرونی}\\ \rl{(ثابت)}};
+  \draw[thin] (2.4,1.0) -- (\Ro,1.0);
+\end{tikzpicture}

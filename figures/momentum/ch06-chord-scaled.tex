@@ -1,0 +1,14 @@
+% The same function in scaled variables: Δx̃ = 1, Δf̃ = 1
+\begin{tikzpicture}[>=Stealth,font=\small,x=4.0cm,y=2.6cm]
+  % axes
+  \draw[->] (0,0) -- (1.22,0) node[below]{$\scaled x$};
+  \draw[->] (0,0) -- (0,1.25) node[left]{$\scaled f$};
+  \draw[densely dotted,gray] (1,0) -- (1,1) -- (0,1);
+  % scaled function  f~ = x~ + 0.12 sin(2 pi x~)
+  \draw[blue!70!black,thick,domain=0:1,samples=80,smooth]
+    plot (\x,{\x+0.12*sin(360*\x)});
+  \draw[dashed,inkred,thick] (0,0) -- (1,1);
+  \draw[<->] (0,-0.13) -- (1,-0.13) node[midway,below]{$\Delta\scaled x=1$};
+  \draw[<->] (-0.08,0) -- (-0.08,1) node[midway,left]{$\Delta\scaled f=1$};
+  \node[font=\footnotesize,inkred,right] at (1.03,0.62) {$\od{\scaled f}{\scaled x}\sim\dfrac{\Delta\scaled f}{\Delta\scaled x}=1$};
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+% Taylor vortices in the annulus (meridional r–z section), inner cylinder rotating, outer fixed
+% (after BSL Fig. 3.6-3): toroidal cells, adjacent cells counter-rotating
+\begin{tikzpicture}[>=Stealth,font=\small,
+    cell/.style={thick,blue!70!black,
+      decoration={markings,mark=at position 0.25 with {\arrow{Stealth}},mark=at position 0.75 with {\arrow{Stealth}}},
+      postaction={decorate}}]
+  \def\ri{0.8}\def\gap{1.1}\def\n{4}
+  \pgfmathsetmacro{\ro}{\ri+\gap}
+  \pgfmathsetmacro{\H}{\n*\gap}
+  % inner cylinder (solid, light) and walls: inner (rotating) and outer (fixed)
+  \fill[gray!10] (-\ri,0) rectangle (\ri,\H);
+  \foreach \s in {-1,1}{
+    \fill[gray!25] (\s*\ri,0) rectangle (\s*\ri-\s*0.18,\H);
+    \draw[thick] (\s*\ri,0) -- (\s*\ri,\H);
+    \fill[pattern=north east lines,pattern color=gray] (\s*\ro,0) rectangle (\s*\ro+\s*0.2,\H);
+    \draw[thick] (\s*\ro,0) -- (\s*\ro,\H);
+  }
+  % axis
+  \draw[dash dot,gray] (0,-0.4) -- (0,\H+0.6);
+  % cells: on the right side alternate cw / ccw; mirrored on the left
+  \foreach \k in {0,...,3}{
+    \pgfmathsetmacro{\yc}{(\k+0.5)*\gap}
+    \ifodd\k
+      \draw[cell] ({\ri+\gap/2},\yc) ++(0,{0.38*\gap}) arc[start angle=90,end angle=-270,x radius={0.36*\gap},y radius={0.38*\gap}];
+      \draw[cell] ({-\ri-\gap/2},\yc) ++(0,{0.38*\gap}) arc[start angle=90,end angle=450,x radius={0.36*\gap},y radius={0.38*\gap}];
+    \else
+      \draw[cell] ({\ri+\gap/2},\yc) ++(0,{0.38*\gap}) arc[start angle=90,end angle=450,x radius={0.36*\gap},y radius={0.38*\gap}];
+      \draw[cell] ({-\ri-\gap/2},\yc) ++(0,{0.38*\gap}) arc[start angle=90,end angle=-270,x radius={0.36*\gap},y radius={0.38*\gap}];
+    \fi
+    \draw[gray!50,densely dotted] ({\ri},{(\k+1)*\gap}) -- ({\ro},{(\k+1)*\gap});
+    \draw[gray!50,densely dotted] ({-\ri},{(\k+1)*\gap}) -- ({-\ro},{(\k+1)*\gap});
+  }
+  % rotation of the inner cylinder
+  \draw[->,thick,inkred] (0.5,\H+0.35) arc[start angle=0,end angle=300,x radius=0.5,y radius=0.13];
+  \node[inkred,right] at (0.55,\H+0.5) {$\Omega_i$};
+  % labels
+  \node[font=\footnotesize,align=center] at (0,-0.85) {\rl{استوانه‌ی داخلی (چرخان)}};
+  \node[font=\footnotesize,align=center,anchor=west] at (\ro+0.4,{\H/2}) {\rl{استوانه‌ی}\\ \rl{بیرونی}\\ \rl{(ساکن)}};
+  \node[font=\footnotesize,anchor=west,align=center] at (\ro+0.4,{\H-0.4}) {\rl{مقطع یک}\\ \rl{گردابه‌ی چنبره‌ای}};
+  \draw[->,thin] (\ro+0.45,{\H-0.4}) -- ({\ri+\gap/2+0.42},{\H-0.5});
+\end{tikzpicture}

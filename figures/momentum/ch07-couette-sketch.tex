@@ -1,0 +1,24 @@
+% Start-up of plane Couette flow: steady linear profile (red) and a transient profile (black).
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \def\B{2.2}\def\U{2.6}\def\D{1.3}\def\X{0.6}
+  \fill[blue!4] (0,0.12) rectangle (4.6,\B);
+  \fill[gray!30] (0,0) rectangle (4.6,0.12); \draw[thick] (0,0) rectangle (4.6,0.12);
+  \fill[gray!30] (0,\B) rectangle (4.6,\B+0.12); \draw[thick] (0,\B) rectangle (4.6,\B+0.12);
+  \draw[->,very thick] (4.75,0.06) -- ++(0.8,0) node[right] {$V_0$};
+  % steady linear profile (red)
+  \fill[inkred!10] (\X,0.12) -- (\X+\U,0.12) -- (\X,\B) -- cycle;
+  \foreach \y in {0.25,0.5,...,1.9}
+    \draw[->,inkred!80,thin] (\X,0.12+\y) -- ++({\U*(1-\y/(\B-0.12))},0);
+  \draw[inkred,thick] (\X+\U,0.12) -- (\X,\B);
+  % transient profile (black)
+  \draw[black,very thick,domain=0:\D,samples=40,smooth] plot ({\X+\U*erfc(2*\x/\D)},{0.12+\x});
+  \draw[thick] (\X,0.12) -- (\X,\B);
+  % dimensions
+  \draw[<->] (\X-0.3,0.12) -- node[left] {$\delta$} (\X-0.3,0.12+\D);
+  \draw[<->] (4.0,0.12) -- node[right] {$b$} (4.0,\B);
+  \draw[->,inkred] (-1.0,0.12) -- (-1.0,0.8) node[above] {$y$};
+  \draw[->,inkred] (-1.0,0.12) -- (-0.4,0.12) node[right] {$x$};
+  % legend
+  \draw[inkred,thick] (5.7,1.85) -- ++(0.45,0) node[right,black,font=\footnotesize] {\rl{پایا ($t\to\infty$)}};
+  \draw[black,very thick] (5.7,1.35) -- ++(0.45,0) node[right,font=\footnotesize] {\rl{گذرا (ناپایا)}};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Rigid rotation about the z axis: angular velocity omega, position r, tangential velocity v = omega x r
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % disk
+  \fill[blue!6] (0,0) ellipse (1.7 and 0.5);
+  \draw[thick,blue!70!black] (0,0) ellipse (1.7 and 0.5);
+  % rotation sense on the rim (counter-clockwise seen from above)
+  \draw[->,thick,blue!70!black] (120:1.7 and 0.5) arc (120:165:1.7 and 0.5);
+  \draw[->,thick,blue!70!black] (200:1.7 and 0.5) arc (200:240:1.7 and 0.5);
+  % axes (red)
+  \draw[->,inkred,thick] (0,0) -- (0,2.3) node[above]{$z$};
+  \draw[->,inkred,thick] (0,0) -- (2.5,0) node[right]{$y$};
+  \draw[->,inkred,thick] (0,0) -- (-1.35,-1.1) node[below left=-2pt]{$x$};
+  % angular velocity vector
+  \draw[->,very thick] (0,0) -- (0,1.45);
+  \draw[->,thick] (-0.28,1.08) arc (200:500:0.3 and 0.09);
+  \node[anchor=west] at (0.32,1.3) {$\vect\omega=\omega\,\uvec z$};
+  % position vector and velocity at a rim point
+  \coordinate (P) at (-62:1.7 and 0.5);
+  \draw[->,very thick,exmp] (0,0) -- (P) node[pos=0.45,below left=-1pt]{$\vect r$};
+  \fill (P) circle (1.4pt);
+  \draw[->,very thick,inkred] (P) -- ++(0.86,0.16) node[right]{$\vect v$};
+  \node[font=\footnotesize,inkred,anchor=north west] at ($(P)+(0.3,-0.06)$) {\rl{مماس}};
+\end{tikzpicture}

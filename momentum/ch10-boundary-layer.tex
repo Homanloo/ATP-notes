@@ -1,0 +1,595 @@
+% =====================================================================
+%  Chapter 10 — Boundary-layer theory (flow near solid surfaces)
+%  Sources: BSL §4.4 and Examples 4.4-1, 4.4-2, 4.4-3;  Deen §8.2, 8.4.
+% =====================================================================
+\chapter{نظریه‌ی لایه‌ی مرزی}
+\label{ch:boundarylayer}
+
+این فصل به جریان با عدد رینولدز بالا در نزدیکی سطوح جامد می‌پردازد.\footnote{\lr{BSL, §4.4 and Examples 4.4-1 to 4.4-3; Deen, §8.2 and 8.4.}} نمادگذاری همان نمادگذاری فصل~\ref{ch:scaling} است: مقیاس‌های $\ell_0$، $v_0$ و $\Pi$، متغیرهای بی‌بعد ($\scaled x,\scaled{\vect v},\ldots$) و قواعد تخمین مرتبه‌ی بزرگی. قرارداد علامت تنش، قرارداد \lr{BSL} است.
+
+% ---------------------------------------------------------------------
+\section{تصویر فیزیکی: لایه‌ی لزج نازک و جریان بیرونی}
+\label{sec:bl-picture}
+در فصل~\ref{ch:scaling} دیدیم که اگر عدد رینولدز بزرگ باشد و فشار با مقیاس اینرسی $\Pi=\rho v_0^2$ بی‌بعد شود، جمله‌ی ویسکوز از معادله‌ی ناویر–استوکس بی‌بعد حذف می‌شود و برای جریان پایا به \key{معادله‌ی اویلر} می‌رسیم:
+\[
+\left[\scaled{\vect v}\cdot\scaled\nabla\scaled{\vect v}\right]=-\scaled\nabla\scaled{\Pm}
+\qquad(\Rey\to\infty).
+\]
+ولی همان‌جا گفته شد که این معادله را \key{نمی‌توان با شرط عدم لغزش حل کرد}. با حذف $\nabla^2\vect v$ مرتبه‌ی معادله یکی پایین می‌آید و روی دیواره فقط یک شرط را می‌توان اعمال کرد: شرط عدم نفوذ ($v_n=0$). پس حل اویلر روی دیواره «سُر» می‌خورد. از طرف دیگر، آزمایش نشان می‌دهد که شرط عدم لغزش در هر عدد رینولدزی برقرار است.
+
+پاسخ این تناقض را \lr{Prandtl} در سال ۱۹۰۴ داد. ایده‌ی او چنین است: در بیشتر میدان جریان می‌توان از ترم مولکولی (ویسکوز) در مقابل ترم جابجایی صرف نظر کرد، ولی \key{روی سطح جامد یک لایه‌ی بسیار نازک وجود دارد که در آن این دو ترم هم‌مرتبه‌اند}. در این لایه ترم مولکولی حضور دارد و شرط عدم لغزش برقرار می‌شود. این لایه را \term{لایه‌ی مرزی}{\mbox{boundary layer}} می‌نامند. بنابراین میدان جریان در رینولدز بالا از دو ناحیه تشکیل شده است (شکل~\ref{fig:bl-flatplate}):\footnote{\lr{BSL, Fig.~4.4-2.}}
+\begin{enumerate}
+  \item \key{ناحیه‌ی بیرونی.} ویسکوزیته در این ناحیه بی‌اثر است. جریان غیرلزج است و اگر از بالادست یکنواخت آمده باشد، غیرچرخشی هم هست؛ پس با نظریه‌ی \emph{جریان پتانسیل} (فصل~\ref{ch:potential}) توصیف می‌شود. این حل روی دیواره یک سرعت مماسی غیرصفر می‌دهد که آن را \key{سرعت لبه} $v_e(x)$ می‌نامیم.
+  \item \key{لایه‌ی مرزی.} ناحیه‌ی نازکی به ضخامت $\delta(x)$ کنار دیواره، که سرعت مماسی در آن از صفر (روی دیواره) به $v_e(x)$ (در لبه‌ی لایه) می‌رسد. گرادیان سرعت در این لایه بسیار بزرگ است ($\sim v_e/\delta$)؛ پس با وجود کوچک بودن $\mu$، تنش ویسکوز در آن مهم است.
+\end{enumerate}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch10-flat-plate-bl}
+  \caption{رشد لایه‌ی مرزی روی صفحه‌ی تخت. بیرون از لایه، جریان یکنواخت (\lr{plug})، غیرلزج و پتانسیل است؛ درون لایه، پروفایل سرعت $v_x(x,y)$ تشکیل می‌شود. پروفایل‌ها با تقریب درجه‌ی سه‌ی بخش~\ref{sec:bl-karman} و $\delta\propto\sqrt x$ رسم شده‌اند. مقیاس عمودی به شدت بزرگ‌نمایی شده است.}
+  \label{fig:bl-flatplate}
+\end{figure}
+
+ساده‌ترین نمونه صفحه‌ی تختی است که سیال با سرعت یکنواخت $v_\infty$ به موازات آن جریان دارد. لایه‌ی مرزی از لبه‌ی جلویی صفحه شروع می‌شود و به سمت پایین‌دست ضخیم‌تر می‌شود. $\delta(x)$ از روی دیواره (جایی که سرعت صفر است) تا جایی اندازه گرفته می‌شود که سرعت عملاً به سرعت جریان بیرونی رسیده باشد (معمولاً $v_x=0.99\,v_e$). نکته‌ی مهم این است که \key{$\delta$ تابع $x$ است و هندسه‌ی سیستم آن را تعیین نمی‌کند}. پس، مثل مسئله‌ی اول استوکس (فصل~\ref{ch:unsteady})، می‌توان با ترکیب متغیرها معادله‌ی با مشتقات جزئی را به یک \lr{ODE} تبدیل کرد (بخش~\ref{sec:bl-blasius}).
+
+چرا لایه ضخیم می‌شود؟ کُند شدن سیال (کمبود مومنتوم) در دیواره ایجاد می‌شود و با مکانیزم مولکولی به سمت بیرون نفوذ می‌کند؛ هم‌زمان، جریان آن را به پایین‌دست می‌برد. سیالی که به فاصله‌ی $x$ رسیده، به مدت $\sim x/v_\infty$ فرصت نفوذ داشته است و هرچه $x$ بیشتر باشد این فرصت بیشتر است. به زبان فصل~\ref{ch:streamfn}: \emph{تاوایی} (\eng{vorticity}) فقط در دیواره تولید می‌شود و پیش از آنکه بتواند دور شود، جاروب می‌شود؛ پس بیرون از لایه‌ی نازک، جریان غیرچرخشی باقی می‌ماند.
+
+نظریه‌ی لایه‌ی مرزی دقیقاً همان چیزی را می‌دهد که جریان پتانسیل نمی‌دهد: تنش برشی روی دیواره و در نتیجه \emph{نیروی پسای اصطکاکی}. در ادامه‌ی درس، ضرایب انتقال حرارت و جرم روی سطوح هم از همین نظریه به دست می‌آیند.
+
+\begin{supp}[لایه‌ی مرزی چقدر نازک است؟ یک مثال عددی]
+هوای $20^\circ\text{C}$ ($\nu\approx1.5\times10^{-5}\ \text{m}^2/\text{s}$) با سرعت $v_\infty=10\ \text{m/s}$ به موازات صفحه‌ای به طول $L=1\ \text{m}$ جریان دارد.
+\begin{itemize}
+  \item \textbf{رینولدز محلی} در لبه‌ی انتهایی:
+  \[
+  \Rey_L=\frac{v_\infty L}{\nu}=\frac{10\times1}{1.5\times10^{-5}}=6.7\times10^{5},\qquad\sqrt{\Rey_L}\approx816 .
+  \]
+  \item \textbf{ضخامت لایه} با رابطه‌ی بلازیوس \eqref{eq:bl-delta99}:
+  \[
+  \delta_{99}(L)\approx\frac{5.0\,L}{\sqrt{\Rey_L}}=\frac{5.0\times1\ \text{m}}{816}\approx6.1\times10^{-3}\ \text{m}=6.1\ \text{mm}.
+  \]
+  در $x=10\ \text{cm}$: $\Rey_x=6.7\times10^4$ و $\delta_{99}\approx5.0\times0.1/258\ \text{m}\approx1.9\ \text{mm}$.
+  \item \textbf{نسبت ضخامت به طول:} $\delta/L\approx0.6\%$. اگر صفحه را با مقیاس واقعی روی این صفحه‌ی کاغذ بکشیم ($L\approx14\ \text{cm}$)، ضخامت لایه کمتر از یک میلی‌متر می‌شود. به همین دلیل در شکل~\ref{fig:bl-flatplate} مقیاس عمودی بزرگ‌نمایی شده است.
+  \item \textbf{سرعت عمودی} در لبه‌ی لایه (بخش~\ref{sec:bl-blasius}): $v_y\approx0.86\,v_\infty/\sqrt{\Rey_L}\approx0.011\ \text{m/s}$، یعنی حدود ۱۰۰۰ بار کوچک‌تر از $v_\infty$.
+  \item \textbf{تغییر فشار در عرض لایه} (بخش~\ref{sec:bl-prandtl}): از مرتبه‌ی $\rho v_\infty^2/\Rey_L$، یعنی نسبت به تغییر فشار در طول جسم حدود $10^{-6}$ برابر.
+\end{itemize}
+\textbf{یک هشدار:} $\Rey_L=6.7\times10^5$ از محدوده‌ی معمول گذار به آشفتگی ($3$ تا $5\times10^5$) بیشتر است. پس روابط آرام فقط تا حدود $x_c=\Rey_c\,\nu/v_\infty\approx0.45$ تا $0.75\ \text{m}$ معتبرند و انتهای صفحه احتمالاً در ناحیه‌ی گذار است (کادر «محدوده‌ی اعتبار» در بخش~\ref{sec:bl-blasius}).
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{معادلات لایه‌ی مرزی پرانتل}
+\label{sec:bl-prandtl}
+
+\subsection{معادلات کامل}
+جریان پایا و دوبعدی یک سیال نیوتنی با $\rho$ و $\mu$ ثابت را حول یک جسم در نظر می‌گیریم. لایه‌ی مرزی آن‌قدر نازک است که اثر انحنای سطح در آن ناچیز است (به شرط آنکه $\delta$ در برابر شعاع انحنای سطح کوچک باشد). پس می‌توان به طور محلی از دستگاه کارتزین استفاده کرد: محور $x$ در امتداد سطح و به سمت پایین‌دست، و محور $y$ عمود بر سطح. معادلات پیوستگی و ناویر–استوکس چنین‌اند:\footnote{\lr{BSL, Eqs.~4.4-1 to 4.4-3.}}
+\begin{align}
+&\pd{v_x}{x}+\pd{v_y}{y}=0, \label{eq:bl-cont-full}\\
+&v_x\pd{v_x}{x}+v_y\pd{v_x}{y}=-\frac1\rho\pd{\Pm}{x}+\nu\left(\pdd{v_x}{x}+\pdd{v_x}{y}\right), \label{eq:bl-x-full}\\
+&v_x\pd{v_y}{x}+v_y\pd{v_y}{y}=-\frac1\rho\pd{\Pm}{y}+\nu\left(\pdd{v_y}{x}+\pdd{v_y}{y}\right), \label{eq:bl-y-full}
+\end{align}
+که $\nu=\mu/\rho$ ویسکوزیته‌ی سینماتیکی و $\Pm$ فشار اصلاح‌شده است.
+
+\subsection{تخمین مرتبه‌ی بزرگی با دو مقیاس طول}
+روش کار همان روش فصل~\ref{ch:scaling} است: هر مشتق را با «تغییر کل تابع، تقسیم بر طولی که این تغییر در آن رخ می‌دهد» تخمین می‌زنیم: $df/dx\sim\Delta f/\Delta x$ و $d^2f/dx^2\sim\Delta f/(\Delta x)^2$. \key{تفاوت اساسی} با فصل~\ref{ch:scaling} این است که این‌جا \emph{دو} مقیاس طول داریم:
+\begin{itemize}
+  \item \textbf{در امتداد سطح ($x$):} طول $\ell_0$، یعنی طول جسم یا فاصله از لبه‌ی جلویی. در این فاصله $v_x$ به اندازه‌ی $\order(v_0)$ تغییر می‌کند.
+  \item \textbf{عمود بر سطح ($y$):} ضخامت لایه‌ی مرزی $\delta_0$. $v_x$ در همین فاصله‌ی کوتاه از صفر به $v_e\sim v_0$ می‌رسد. فرض اصلی این است که $\delta_0\ll\ell_0$.
+\end{itemize}
+مقیاس $v_x$ همان $v_0$ است ($v_0=v_\infty$)، ولی مقیاس $v_y$ را از قبل نمی‌دانیم و باید آن را از معادله‌ی پیوستگی به دست آوریم.
+
+\textbf{۱. پیوستگی.}
+\[
+\pd{v_x}{x}\sim\frac{v_0}{\ell_0},\qquad \pd{v_y}{y}=-\pd{v_x}{x}
+\ \Longrightarrow\ \frac{v_y}{\delta_0}\sim\frac{v_0}{\ell_0}
+\ \Longrightarrow\ v_y\sim v_0\,\frac{\delta_0}{\ell_0}\ll v_0 .
+\]
+پس جریان در لایه‌ی مرزی تقریباً موازی دیواره است.
+
+\textbf{۲. مولفه‌ی $x$ معادله‌ی حرکت.} مرتبه‌ی بزرگی هر جمله:
+\[
+\underbrace{v_x\pd{v_x}{x}}_{v_0^2/\ell_0}+\underbrace{v_y\pd{v_x}{y}}_{\frac{v_0\delta_0}{\ell_0}\cdot\frac{v_0}{\delta_0}=\frac{v_0^2}{\ell_0}}
+=-\frac1\rho\pd{\Pm}{x}+\underbrace{\nu\pdd{v_x}{x}}_{\nu v_0/\ell_0^2}+\underbrace{\nu\pdd{v_x}{y}}_{\nu v_0/\delta_0^2}
+\]
+\begin{itemize}
+  \item دو جمله‌ی اینرسی هم‌مرتبه‌اند و هیچ‌کدام را نمی‌توان حذف کرد.
+  \item $\nu\,\partial^2v_x/\partial x^2$ به نسبت $(\delta_0/\ell_0)^2$ از $\nu\,\partial^2v_x/\partial y^2$ کوچک‌تر است و \key{حذف می‌شود}. یعنی نفوذ مومنتوم در امتداد جریان، در برابر نفوذ آن در جهت عمود بر دیواره، ناچیز است.
+  \item لایه‌ی مرزی جایی است که جمله‌ی ویسکوزِ باقی‌مانده با اینرسی \emph{هم‌مرتبه} باشد:
+\end{itemize}
+\begin{equation}
+\frac{v_0^2}{\ell_0}\sim\frac{\nu v_0}{\delta_0^2}
+\quad\Longrightarrow\quad
+\keyresult{\frac{\delta_0}{\ell_0}\sim\sqrt{\frac{\nu}{v_0\ell_0}}=\frac{1}{\sqrt{\Rey}}}
+\label{eq:bl-thickness-scale}
+\end{equation}
+این مهم‌ترین نتیجه‌ی تحلیل است:\footnote{\lr{BSL, Eq.~4.4-7.}} \key{هرچه رینولدز بزرگ‌تر باشد، لایه‌ی مرزی نازک‌تر است}. فرض $\delta_0\ll\ell_0$ هم فقط وقتی درست است که $\Rey\gg1$ باشد. گرادیان فشار هم باید هم‌مرتبه‌ی اینرسی باشد: $\Pi/\ell_0\sim\rho v_0^2/\ell_0$، یعنی $\Pi\sim\rho v_0^2$. این همان مقیاس فشار اینرسی فصل~\ref{ch:scaling} برای $\Rey\to\infty$ است.
+
+\textbf{۳. مولفه‌ی $y$ معادله‌ی حرکت.} با $v_y\sim v_0\delta_0/\ell_0$ و رابطه‌ی \eqref{eq:bl-thickness-scale}:
+\[
+v_x\pd{v_y}{x}\ ,\ \ v_y\pd{v_y}{y}\ ,\ \ \nu\pdd{v_y}{y}\ \ \sim\ \frac{v_0^2\delta_0}{\ell_0^2},
+\qquad
+\nu\pdd{v_y}{x}\sim\frac{v_0^2\delta_0}{\ell_0^2}\left(\frac{\delta_0}{\ell_0}\right)^2 .
+\]
+پس $\frac1\rho\,\partial\Pm/\partial y$ حداکثر از مرتبه‌ی $v_0^2\delta_0/\ell_0^2$ است، و تغییر فشار \emph{در عرض} لایه:
+\begin{equation}
+\Delta_y\Pm\sim\delta_0\,\rho\,\frac{v_0^2\delta_0}{\ell_0^2}=\rho v_0^2\left(\frac{\delta_0}{\ell_0}\right)^2\sim\frac{\rho v_0^2}{\Rey}
+\ \ll\
+\Delta_x\Pm\sim\rho v_0^2 .
+\label{eq:bl-dpy}
+\end{equation}
+نتیجه: \key{فشار در عرض لایه‌ی مرزی تغییر نمی‌کند} و $\Pm=\Pm(x)$. چون لایه در لبه‌اش به جریان بیرونی می‌پیوندد، \emph{فشار را جریان پتانسیل بیرونی به لایه‌ی مرزی تحمیل می‌کند}. پس دیگر به مولفه‌ی $y$ معادله‌ی حرکت نیازی نیست.
+
+\textbf{۴. همین نتایج با متغیرهای بی‌بعد.} مثل فصل~\ref{ch:scaling} متغیرها را بی‌بعد می‌کنیم، با این تفاوت که $y$ را با $\delta_0=\ell_0\Rey^{-1/2}$ مقیاس می‌کنیم («مختصات کشیده»):
+\[
+\scaled x=\frac{x}{\ell_0},\qquad \scaled y=\frac{y}{\delta_0}=\frac{y}{\ell_0}\sqrt{\Rey},\qquad
+\scaled v_x=\frac{v_x}{v_0},\qquad \scaled v_y=\frac{v_y}{v_0}\sqrt{\Rey},\qquad
+\scaled\Pm=\frac{\Pm}{\rho v_0^2}.
+\]
+با جایگذاری در \eqref{eq:bl-cont-full} تا \eqref{eq:bl-y-full}:
+\begin{align*}
+&\pd{\scaled v_x}{\scaled x}+\pd{\scaled v_y}{\scaled y}=0,\\
+&\scaled v_x\pd{\scaled v_x}{\scaled x}+\scaled v_y\pd{\scaled v_x}{\scaled y}=-\pd{\scaled\Pm}{\scaled x}+\frac1\Rey\pdd{\scaled v_x}{\scaled x}+\pdd{\scaled v_x}{\scaled y},\\
+&\frac1\Rey\left[\scaled v_x\pd{\scaled v_y}{\scaled x}+\scaled v_y\pd{\scaled v_y}{\scaled y}\right]=-\pd{\scaled\Pm}{\scaled y}+\frac1{\Rey^2}\pdd{\scaled v_y}{\scaled x}+\frac1\Rey\pdd{\scaled v_y}{\scaled y}.
+\end{align*}
+اکنون همه‌ی مشتق‌ها $\order(1)$ هستند (قاعده‌ی فصل~\ref{ch:scaling}). پس در حد $\Rey\to\infty$ فقط جمله‌های دارای $1/\Rey$ و $1/\Rey^2$ حذف می‌شوند و جمله‌ی ویسکوز $\partial^2\scaled v_x/\partial\scaled y^2$ \emph{باقی می‌ماند}.
+
+ریشه‌ی تناقض بخش~\ref{sec:bl-picture} همین‌جاست. وقتی $y$ را هم با $\ell_0$ بی‌بعد کنیم، فرض کرده‌ایم که $v_x$ در فاصله‌ی $\ell_0$ به اندازه‌ی $v_0$ تغییر می‌کند. نزدیک دیواره این فرض غلط است، چون این تغییر در فاصله‌ی $\delta_0$ رخ می‌دهد. در نتیجه $\partial^2\scaled v_x/\partial(y/\ell_0)^2$ دیگر $\order(1)$ نیست؛ از مرتبه‌ی $\Rey$ است و ضریب کوچک $1/\Rey$ را جبران می‌کند. مسئله‌ای که پارامتر کوچکش در \emph{بالاترین مشتق} ضرب شده باشد، \term{مسئله‌ی اغتشاش تکین}{\mbox{singular perturbation}} نام دارد: حل «بیرونی» (اویلر) در بیشتر دامنه درست است، ولی در یک لایه‌ی نازک کنار مرز به یک حل «درونی» (لایه‌ی مرزی) نیاز داریم. این دو حل در لبه‌ی لایه به هم \emph{تطبیق} داده می‌شوند: $v_x^{\text{درونی}}(y\to\infty)=v_e(x)=v_x^{\text{بیرونی}}(y\to0)$.
+
+\subsection{معادلات پرانتل و شرایط مرزی}
+با حذف جمله‌های کوچک، \term{معادلات لایه‌ی مرزی پرانتل}{\mbox{Prandtl boundary-layer equations}} به دست می‌آیند:\footnote{\lr{BSL, Eqs.~4.4-9 and 4.4-10.}}
+\begin{equation}
+\keyresult{\pd{v_x}{x}+\pd{v_y}{y}=0,\qquad
+v_x\pd{v_x}{x}+v_y\pd{v_x}{y}=-\frac1\rho\od{\Pm}{x}+\nu\pdd{v_x}{y}}
+\label{eq:bl-prandtl}
+\end{equation}
+
+\textbf{فشار از جریان بیرونی.} در لبه‌ی لایه $v_x\to v_e(x)$ و $\partial v_x/\partial y$ و $\partial^2v_x/\partial y^2$ صفر می‌شوند. با گذاشتن این مقادیر در \eqref{eq:bl-prandtl} به $v_e\,dv_e/dx=-(1/\rho)\,d\Pm/dx$ می‌رسیم. این همان معادله‌ی برنولی جریان پتانسیل بیرونی در امتداد دیواره است، $\Pm+\tfrac12\rho v_e^2=\text{const}$ (فصل~\ref{ch:potential}). پس معادله‌ی حرکت را می‌توان بر حسب سرعت لبه نوشت:\footnote{\lr{BSL, Eq.~4.4-11.}}
+\begin{equation}
+-\frac1\rho\od{\Pm}{x}=v_e\od{v_e}{x}
+\quad\Longrightarrow\quad
+\keyresult{v_x\pd{v_x}{x}+v_y\pd{v_x}{y}=v_e\od{v_e}{x}+\nu\pdd{v_x}{y}}
+\label{eq:bl-prandtl-ve}
+\end{equation}
+
+\textbf{شرایط مرزی.}
+\begin{itemize}
+  \item $y=0$: $v_x=0$ (عدم لغزش) و $v_y=0$ (دیواره‌ی نفوذناپذیر، بدون انتقال جرم).
+  \item $y\to\infty$ (یعنی $y\gg\delta$): $v_x\to v_e(x)$ (تطبیق با جریان بیرونی).
+  \item در یک مقطع بالادست $x=x_0$ (مثلاً لبه‌ی جلویی صفحه)، پروفایل $v_x(x_0,y)$ معلوم است.
+\end{itemize}
+
+\textbf{چند نکته.}
+\begin{itemize}
+  \item مجهول‌ها فقط $v_x$ و $v_y$ هستند. $\Pm(x)$، یا معادل آن $v_e(x)$، \emph{داده‌ی} مسئله است و از حل جریان پتانسیل (فصل~\ref{ch:potential}) یا از آزمایش می‌آید. ترتیب حل: اول جریان بیرونی، بعد لایه‌ی مرزی.
+  \item با حذف $\partial^2v_x/\partial x^2$، معادله در جهت $x$ مرتبه‌ی اول شده است. پس اطلاعات فقط به پایین‌دست منتقل می‌شود و $x$ نقش «زمان» را بازی می‌کند. ساختار ریاضی معادله شبیه معادله‌ی نفوذ ناپایای $\partial v_x/\partial t=\nu\,\partial^2v_x/\partial y^2$ در فصل~\ref{ch:unsteady} است، و به همین دلیل شرط مقطع $x=x_0$ مثل یک شرط اولیه عمل می‌کند.
+  \item $v_y$ را می‌توان با انتگرال‌گیری از پیوستگی حذف کرد: $v_y=-\int_0^y(\partial v_x/\partial x)\,dy$.\footnote{\lr{BSL, Eq.~4.4-12.}} راه دیگر، تابع جریان است (فصل~\ref{ch:streamfn}) که پیوستگی را خودبه‌خود ارضا می‌کند. با قرارداد این متن ($v_x=\partial\psi/\partial y$ و $v_y=-\partial\psi/\partial x$):
+  \begin{equation}
+  \pd{\psi}{y}\,\frac{\partial^2\psi}{\partial x\,\partial y}-\pd{\psi}{x}\,\pdd{\psi}{y}=v_e\od{v_e}{x}+\nu\frac{\partial^3\psi}{\partial y^3}.
+  \label{eq:bl-psi}
+  \end{equation}
+  در \lr{BSL} علامت $\psi$ برعکس تعریف شده است ($v_x=-\partial\psi/\partial y$)؛ پس در فرمول‌های \lr{BSL} به جای $\psi$ باید $-\psi$ گذاشت.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{معادله‌ی انتگرالی مومنتوم فون کارمن}
+\label{sec:bl-karman}
+معادلات پرانتل هنوز یک دستگاه غیرخطی با مشتقات جزئی‌اند. برای تخمین‌های مهندسی، آن‌ها را در عرض لایه انتگرال می‌گیریم. با استفاده از پیوستگی، معادله‌ی \eqref{eq:bl-prandtl-ve} را می‌توان به شکل زیر نوشت (برای بررسی، کافی است سمت چپ باز شود و از پیوستگی و \eqref{eq:bl-prandtl-ve} کمک گرفته شود):
+\[
+\pd{}{x}\Big[v_x(v_e-v_x)\Big]+\pd{}{y}\Big[v_y(v_e-v_x)\Big]+\od{v_e}{x}\,(v_e-v_x)=-\nu\pdd{v_x}{y}.
+\]
+از $y=0$ تا $y=\infty$ انتگرال می‌گیریم:
+\begin{itemize}
+  \item جمله‌ی دوم صفر می‌شود، چون در $y=0$ داریم $v_y=0$ و در بی‌نهایت $v_e-v_x=0$.
+  \item سمت راست برابر $\nu\,(\partial v_x/\partial y)_{y=0}$ می‌شود، چون در بی‌نهایت $\partial v_x/\partial y=0$.
+  \item در جمله‌ی اول، مشتق نسبت به $x$ از انتگرال بیرون می‌آید.
+\end{itemize}
+با ضرب در $\rho$ به \term{موازنه‌ی مومنتوم فون کارمن}{\mbox{von Kármán momentum balance}} می‌رسیم:\footnote{\lr{BSL, Eq.~4.4-13.}}
+\begin{equation}
+\keyresult{\mu\left.\pd{v_x}{y}\right|_{y=0}=\od{}{x}\int_0^\infty\rho\,v_x(v_e-v_x)\,dy+\od{v_e}{x}\int_0^\infty\rho\,(v_e-v_x)\,dy}
+\label{eq:bl-karman}
+\end{equation}
+سمت چپ را $\tau_w$ (تنش دیواره) می‌نامیم. در قرارداد \lr{BSL}، $\tau_{yx}|_{y=0}=-\mu\,(\partial v_x/\partial y)_0=-\tau_w$ منفی است: مومنتوم $x$ در جهت $-y$، یعنی از سیال \emph{به درون دیواره}، جریان دارد. طبق قاعده‌ی فصل~\ref{ch:stress} (دیواره در سمت منفی سطح $y=0$)، نیرویی که سیال در جهت $+x$ بر واحد سطح دیواره وارد می‌کند برابر $-\tau_{yx}|_0=+\tau_w$ است. این همان پسای اصطکاکی است. معنای فیزیکی \eqref{eq:bl-karman}: مومنتومی که دیواره از سیال می‌گیرد، برابر است با نرخ رشد «کمبود شار مومنتوم» لایه در جهت $x$، به علاوه‌ی سهم گرادیان فشار. این در واقع یک موازنه‌ی ماکروسکوپیک روی برشی از لایه به طول $dx$ است.
+
+\textbf{روش تقریبی (انتگرالی).} یک شکل معقول برای پروفایل سرعت حدس می‌زنیم و آن را در \eqref{eq:bl-karman} می‌گذاریم. فقط یک تابع مجهول، $\delta(x)$، باقی می‌ماند و برای آن یک \lr{ODE} به دست می‌آید. خطای پروفایل حدسی در انتگرال‌ها تا حد زیادی میانگین‌گیری و کم‌اثر می‌شود.
+
+\subsection{مثال: صفحه‌ی تخت، حل تقریبی}
+\label{sec:bl-flatplate-approx}
+برای صفحه‌ی تخت در جریان موازی،\footnote{\lr{BSL, Example 4.4-1.}} حل پتانسیل $v_e=v_\infty=\text{const}$ است و \eqref{eq:bl-karman} به این شکل در می‌آید:
+\begin{equation}
+\tau_w=\mu\left.\pd{v_x}{y}\right|_{y=0}=\od{}{x}\int_0^\infty\rho\,v_x(v_\infty-v_x)\,dy .
+\label{eq:bl-karman-plate}
+\end{equation}
+\textbf{۱. انتخاب پروفایل.} فرض می‌کنیم پروفایل‌ها در همه‌ی $x$ها \emph{هم‌شکل} باشند:
+\[
+\frac{v_x}{v_\infty}=\phi(\zeta),\quad\zeta=\frac{y}{\delta(x)}\quad(0\le y\le\delta);\qquad \frac{v_x}{v_\infty}=1\quad(y\ge\delta).
+\]
+یک چندجمله‌ای $\phi=a\zeta+b\zeta^2+c\zeta^3$ با چهار شرط تعیین می‌شود:
+\begin{itemize}
+  \item $\phi(0)=0$: عدم لغزش (با نبودن جمله‌ی ثابت خودبه‌خود برقرار است)؛
+  \item $\phi(1)=1$: رسیدن به سرعت بیرونی؛
+  \item $\phi'(1)=0$: پیوستن نرم به جریان بیرونی (در لبه تنش برشی صفر است)؛
+  \item $\phi''(0)=0$: معادله‌ی \eqref{eq:bl-prandtl} در خود دیواره (که $v_x=v_y=0$) می‌دهد $\mu\,(\partial^2v_x/\partial y^2)_0=d\Pm/dx$. برای صفحه‌ی تخت این مقدار صفر است (این «شرط سازگاری دیواره» در بخش~\ref{sec:bl-separation} دوباره به کار می‌آید).
+\end{itemize}
+از شرط چهارم $b=0$، و از دو شرط دیگر $a+c=1$ و $a+3c=0$. پس $a=\tfrac32$ و $c=-\tfrac12$:\footnote{\lr{BSL, Eq.~4.4-14.}}
+\begin{equation}
+\frac{v_x}{v_\infty}=\frac32\frac{y}{\delta}-\frac12\left(\frac{y}{\delta}\right)^3\qquad(0\le y\le\delta).
+\label{eq:bl-cubic}
+\end{equation}
+\textbf{۲. جایگذاری.} دو انتگرال لازم:
+\begin{gather*}
+\int_0^1\phi\,d\zeta=\frac34-\frac18=\frac58,\qquad
+\int_0^1\phi^2\,d\zeta=\frac{9}{12}-\frac{3}{10}+\frac{1}{28}=\frac{17}{35},\\
+\int_0^\infty v_x(v_\infty-v_x)\,dy=v_\infty^2\,\delta\int_0^1\phi(1-\phi)\,d\zeta=\left(\frac58-\frac{17}{35}\right)v_\infty^2\,\delta=\frac{39}{280}\,v_\infty^2\,\delta .
+\end{gather*}
+تنش دیواره هم $\tau_w=\mu v_\infty\phi'(0)/\delta=\frac32\mu v_\infty/\delta$ است. با جایگذاری در \eqref{eq:bl-karman-plate}:\footnote{\lr{BSL, Eq.~4.4-16.}}
+\[
+\frac32\,\frac{\mu v_\infty}{\delta}=\frac{39}{280}\,\rho v_\infty^2\,\od{\delta}{x}
+\quad\Longrightarrow\quad
+\delta\,\od{\delta}{x}=\frac{140}{13}\,\frac{\nu}{v_\infty}.
+\]
+\textbf{۳. انتگرال‌گیری} با شرط $\delta(0)=0$ در لبه‌ی جلویی:
+\begin{equation}
+\delta^2=\frac{280}{13}\,\frac{\nu x}{v_\infty}
+\quad\Longrightarrow\quad
+\keyresult{\delta(x)=\sqrt{\frac{280}{13}}\sqrt{\frac{\nu x}{v_\infty}}=4.64\sqrt{\frac{\nu x}{v_\infty}},\qquad \frac{\delta}{x}=\frac{4.64}{\sqrt{\Rey_x}}}
+\label{eq:bl-delta-approx}
+\end{equation}
+که $\Rey_x=xv_\infty/\nu$ \key{رینولدز محلی} است. لایه‌ی مرزی با $\sqrt x$ رشد می‌کند: همان رفتار نفوذی‌ای که انتظارش را داشتیم. نتایج دیگر، از جمله پسای صفحه‌ای به عرض $W$ و طول $L$ که هر دو طرفش خیس است:\footnote{\lr{BSL, Eq.~4.4-19.}}
+\begin{align}
+\tau_w&=\frac32\frac{\mu v_\infty}{\delta}=0.323\,\mu v_\infty\sqrt{\frac{v_\infty}{\nu x}},
+\qquad
+C_f\equiv\frac{\tau_w}{\tfrac12\rho v_\infty^2}=\frac{0.646}{\sqrt{\Rey_x}},\\
+F_x&=2\int_0^W\!\!\int_0^L\tau_w\,dx\,dz=1.293\sqrt{\rho\mu L W^2v_\infty^3}.
+\end{align}
+$C_f$ \term{ضریب اصطکاک پوسته‌ای}{\mbox{skin-friction coefficient}} محلی است. حل دقیق (بخش بعد) همین فرمول‌ها را با ضرایب $0.664$ و $1.328$ می‌دهد؛ یعنی خطای روش تقریبی در پسا فقط حدود $3\%$ است. پروفایل \eqref{eq:bl-cubic} هم در شکل~\ref{fig:bl-blasius} با حل دقیق مقایسه شده است.
+
+\begin{supp}[انتخاب پروفایل در روش انتگرالی: چقدر مهم است؟]
+برای هر پروفایل $\phi(\zeta)$ با $a=\phi'(0)$ و $\alpha=\int_0^1\phi(1-\phi)\,d\zeta$، همان مراحل مثال بالا نتیجه‌ی کلی زیر را می‌دهند:
+\[
+\delta=\sqrt{\frac{2a}{\alpha}}\sqrt{\frac{\nu x}{v_\infty}},\qquad
+C_f=\frac{\sqrt{2a\alpha}}{\sqrt{\Rey_x}},\qquad
+\delta^*=\delta\int_0^1(1-\phi)\,d\zeta,\qquad \theta=\alpha\,\delta .
+\]
+($\delta^*$ و $\theta$ ضخامت‌های جابه‌جایی و مومنتوم‌اند؛ بخش~\ref{sec:bl-thicknesses}.) ضرایب، همه بر حسب $x/\sqrt{\Rey_x}$ یا $1/\sqrt{\Rey_x}$:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcccc}
+\toprule
+پروفایل $\phi(\zeta)$ & $\delta$ & $C_f$ & $\delta^*$ & $\theta$\\
+\midrule
+خطی: $\zeta$ & $3.46$ & $0.577$ & $1.73$ & $0.577$\\
+درجه‌ی دو: $2\zeta-\zeta^2$ & $5.48$ & $0.730$ & $1.83$ & $0.730$\\
+درجه‌ی سه: $\tfrac32\zeta-\tfrac12\zeta^3$ & $4.64$ & $0.646$ & $1.74$ & $0.646$\\
+سینوسی: $\sin(\pi\zeta/2)$ & $4.80$ & $0.655$ & $1.74$ & $0.655$\\
+\midrule
+دقیق (بلازیوس) & $4.91$\ ($\delta_{99}$) & $0.664$ & $1.72$ & $0.664$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{درس این جدول:} کمیت‌های \emph{انتگرالی} ($C_f$، $\delta^*$ و $\theta$) به شکل پروفایل حساسیت کمی دارند. حتی پروفایل خطی خطای کمتر از $15\%$ دارد، و پروفایل‌های درجه‌ی سه و سینوسی خطایی در حد $1$ تا $3\%$. ولی خود $\delta$ به تعریف وابسته است و فقط یک «مقیاس» است. برای صفحه‌ی تخت همیشه ضریب $\theta$ با ضریب $C_f$ برابر است؛ دلیلش رابطه‌ی $C_f=2\,d\theta/dx$ است (بخش~\ref{sec:bl-thicknesses}). اگر در مسئله‌ای پروفایل داده شده باشد، دستورالعمل همین است: پروفایل در \eqref{eq:bl-karman} گذاشته می‌شود، انتگرال‌ها حساب می‌شوند، \lr{ODE} حاصل برای $\delta$ با $\delta(0)=0$ حل می‌شود، و سپس $\tau_w$ و پسا به دست می‌آیند.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{حل دقیق صفحه‌ی تخت: معادله‌ی بلازیوس}
+\label{sec:bl-blasius}
+\textbf{صورت مسئله.}\footnote{\lr{BSL, Example 4.4-2.}} صفحه‌ی نیمه‌بی‌نهایت در جریان موازی: $v_e=v_\infty$ و $d\Pm/dx=0$.
+\[
+v_x\pd{v_x}{x}+v_y\pd{v_x}{y}=\nu\pdd{v_x}{y},\qquad \pd{v_x}{x}+\pd{v_y}{y}=0,
+\]
+\[
+y=0:\ v_x=v_y=0;\qquad y\to\infty:\ v_x\to v_\infty;\qquad x=0\ (y>0):\ v_x=v_\infty .
+\]
+
+\subsection{تبدیل تشابهی}
+در این مسئله هیچ طول مشخصه‌ی هندسی وجود ندارد: صفحه نیمه‌بی‌نهایت است و، همان‌طور که در بخش~\ref{sec:bl-picture} گفته شد، $\delta$ را هندسه تعیین نمی‌کند. پس دقیقاً مثل مسئله‌ی اول استوکس (فصل~\ref{ch:unsteady}) از ترکیب متغیرها استفاده می‌کنیم: پروفایل‌ها در همه‌ی $x$ها هم‌شکل‌اند، اگر $y$ را با ضخامت محلی $\delta(x)$ بسنجیم. تفاوت با مسئله‌ی استوکس این است که این‌جا سرعت دو مولفه دارد و هر دو باید تابع یک متغیر باشند. برای همین سرعت را مشتق یک تابع می‌گیریم (این تابع در واقع تابع جریان بی‌بعد است):
+\[
+\frac{v_x}{v_\infty}=f'(\eta),\qquad \eta=\frac{y}{\delta(x)},\qquad f'=\od{f}{\eta}.
+\]
+\textbf{مشتق‌ها.} با $\partial\eta/\partial x=-\eta\,\delta'/\delta$ و $\partial\eta/\partial y=1/\delta$:
+\[
+\pd{v_x}{x}=-v_\infty\frac{\delta'}{\delta}\,\eta f'',\qquad
+\pd{v_x}{y}=\frac{v_\infty}{\delta}\,f'',\qquad
+\pdd{v_x}{y}=\frac{v_\infty}{\delta^2}\,f'''.
+\]
+\textbf{$v_y$ از پیوستگی} (با $v_y=0$ در دیواره و انتگرال‌گیری جزءبه‌جزء):
+\[
+v_y=-\int_0^y\pd{v_x}{x}\,dy=v_\infty\,\delta'\int_0^\eta\eta f''\,d\eta=v_\infty\,\delta'\,(\eta f'-f),\qquad f(0)=0 .
+\]
+\textbf{جایگذاری در معادله‌ی حرکت:}
+\[
+v_\infty^2\frac{\delta'}{\delta}\Big[-\eta f'f''+(\eta f'-f)f''\Big]=\nu\frac{v_\infty}{\delta^2}f'''
+\quad\Longrightarrow\quad
+f'''+\left(\frac{v_\infty\,\delta\,\delta'}{\nu}\right)ff''=0 .
+\]
+جمله‌های $\eta f'f''$ همدیگر را حذف کردند. برای اینکه معادله فقط تابع $\eta$ باشد، ضریب داخل پرانتز باید \emph{ثابت} باشد. این دقیقاً همان استدلال مسئله‌ی استوکس است ($\delta\delta'/\nu=c$؛ فصل~\ref{ch:unsteady}):
+\[
+\frac{v_\infty\,\delta\,\delta'}{\nu}=c\quad\Longrightarrow\quad\delta(x)=\sqrt{\frac{2c\,\nu x}{v_\infty}}\qquad(\delta(0)=0).
+\]
+\lr{BSL} مقدار $c=1$ را انتخاب می‌کند تا هیچ ضریب عددی در معادله نماند. نتیجه \term{معادله‌ی بلازیوس}{\mbox{Blasius equation}} است:\footnote{\lr{BSL, Eqs.~4.4-25 to 4.4-29.}}
+\begin{gather}
+\keyresult{f'''+ff''=0,\qquad f(0)=0,\quad f'(0)=0,\quad f'(\infty)=1}
+\label{eq:bl-blasius}\\
+\eta=y\sqrt{\frac{v_\infty}{2\nu x}},\qquad \frac{v_x}{v_\infty}=f'(\eta)\notag
+\end{gather}
+\begin{itemize}
+  \item $f(0)=0$ از $v_y=0$ و $f'(0)=0$ از عدم لغزش در دیواره می‌آید. شرط $y\to\infty$ \emph{و} شرط $x=0$ هر دو به $\eta\to\infty$ و $f'\to1$ تبدیل می‌شوند. این «ادغام دو شرط در یک شرط» دقیقاً همان چیزی است که در مسئله‌ی استوکس هم اتفاق افتاد (شرط اولیه‌ی $t=0$ و شرط $y\to\infty$)، و وجود حل تشابهی را ممکن می‌کند.
+  \item سرعت عمودی: $v_y=\sqrt{\nu v_\infty/2x}\,(\eta f'-f)$. تابع جریان با قرارداد این متن $\psi=\sqrt{2\nu v_\infty x}\,f(\eta)$ است؛ در \lr{BSL} علامتش منفی است.\footnote{\lr{BSL, Eq.~4.4-26.}}
+  \item \textbf{فرم دیگر رایج:} با $c=\tfrac12$ متغیر $\hat\eta=y\sqrt{v_\infty/\nu x}=\sqrt2\,\eta$ و معادله‌ی $\hat f'''+\tfrac12\hat f\hat f''=0$ به دست می‌آید (فرم اصلی خود بلازیوس، که در کتاب‌های انتقال حرارت رایج است). رابطه‌ی دو فرم $\hat f(\hat\eta)=\sqrt2\,f(\eta)$ است؛ پس $v_x/v_\infty$ در هر دو یکی است و $\hat f''(0)=f''(0)/\sqrt2$. محور افقی شکل~\ref{fig:bl-blasius}، مثل شکل متناظر در \lr{BSL}،\footnote{\lr{BSL, Fig.~4.4-3.}} همین $\xi\equiv\hat\eta=y\sqrt{v_\infty/\nu x}$ است.
+\end{itemize}
+
+\subsection{حل عددی و نتایج}
+معادله‌ی \eqref{eq:bl-blasius} غیرخطی است و حل تحلیلی بسته ندارد. ولی یک \lr{ODE} مرتبه‌ی سه است و به سادگی به روش عددی حل می‌شود (کادر زیر). نتیجه‌ی اصلی، شیب بی‌بعد سرعت در دیواره است:
+\begin{equation}
+f''(0)=0.4696,\qquad \hat f''(0)=\frac{f''(0)}{\sqrt2}=0.3321 .
+\end{equation}
+پروفایل محاسبه‌شده در شکل~\ref{fig:bl-blasius} آمده است. داده‌های تجربی\footnote{\lr{BSL, Fig.~4.4-3.}} به خوبی روی این منحنی می‌افتند.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch10-blasius-profile}
+  \caption{پروفایل سرعت بلازیوس (حل عددی معادله‌ی \eqref{eq:bl-blasius} با \lr{RK4} و روش پرتابی؛ داده‌ها با اسکریپت \lr{figures/momentum/data/ch10-blasius.py} تولید شده‌اند)، در مقایسه با پروفایل درجه‌ی سه‌ی روش فون کارمن \eqref{eq:bl-cubic} با $\delta=4.64\,x/\sqrt{\Rey_x}$ و با تقریب ساده‌ی «مسئله‌ی استوکس» (کادر تشابه در ادامه). خط نازک آبی، شیب دیواره $\hat f''(0)=0.332$ است.}
+  \label{fig:bl-blasius}
+\end{figure}
+
+\begin{supp}[حل عددی معادله‌ی بلازیوس با روش پرتابی]
+معادله‌ی مرتبه‌ی سه را به سه معادله‌ی مرتبه‌ی اول تبدیل می‌کنیم: $y_1=f$، $y_2=f'$، $y_3=f''$.
+\[
+y_1'=y_2,\qquad y_2'=y_3,\qquad y_3'=-y_1y_3;
+\]
+\[
+y_1(0)=0,\qquad y_2(0)=0,\qquad y_3(0)=s\ (\text{مجهول}).
+\]
+مشکل این است که شرط سوم در $\eta=\infty$ داده شده ($y_2\to1$)، نه در $\eta=0$. در \term{روش پرتابی}{\mbox{shooting method}} مقدار $s$ را حدس می‌زنیم، مسئله را به صورت یک مسئله‌ی مقدار اولیه با \lr{\mbox{Runge–Kutta}} مرتبه‌ی ۴ تا یک $\eta_{\max}$ بزرگ (مثلاً ۸) انتگرال می‌گیریم و $s$ را اصلاح می‌کنیم تا $f'(\eta_{\max})=1$ شود:
+\begin{itemize}
+  \item اگر $f'$ از ۱ بیشتر شود، $s$ زیادی بزرگ است؛
+  \item اگر $f'$ پیش از رسیدن به ۱ برگردد ($f''<0$)، $s$ زیادی کوچک است.
+\end{itemize}
+با تنصیف بازه‌ی $[0.1,\,1]$ پس از حدود ۳۵ تکرار $s=0.46960$ به دست می‌آید. چون $f'\to1$ بسیار سریع (تقریباً مثل $e^{-\eta^2/2}$) همگرا می‌شود، $\eta_{\max}=8$ عملاً همان بی‌نهایت است. اسکریپت کامل (فقط کتابخانه‌ی استاندارد پایتون) در \lr{figures/momentum/data/ch10-blasius.py} است؛ همان اسکریپت معادله‌ی فاکنر–اسکن بخش~\ref{sec:bl-wedge} را هم حل می‌کند.
+
+\textbf{یک میان‌بر زیبا:} اگر $F(\eta)$ حل معادله با $F''(0)=1$ باشد، $f(\eta)=a\,F(a\eta)$ هم معادله را ارضا می‌کند (امتحان کنید). با $a=F'(\infty)^{-1/2}$ شرط $f'(\infty)=1$ برقرار می‌شود. پس یک بار انتگرال‌گیری بدون تکرار کافی است و $f''(0)=F'(\infty)^{-3/2}$.\footnote{\lr{Deen, Problem 8-5.}}
+\end{supp}
+
+\textbf{نتایج کاربردی} ($\Rey_x=xv_\infty/\nu$):
+\begin{itemize}
+  \item \textbf{ضخامت لایه.} $f'=0.99$ در $\eta=3.47$، یعنی $y\sqrt{v_\infty/\nu x}=4.91$:
+  \begin{equation}
+  \keyresult{\delta_{99}\approx4.9\sqrt{\frac{\nu x}{v_\infty}}\approx\frac{5.0\,x}{\sqrt{\Rey_x}}}
+  \label{eq:bl-delta99}
+  \end{equation}
+  \item \textbf{تنش دیواره} (اندازه‌ی آن؛ در قرارداد \lr{BSL}، $\tau_{yx}|_{y=0}=-\tau_w$):
+  \begin{gather}
+  \tau_w=\mu\left.\pd{v_x}{y}\right|_{y=0}=\mu v_\infty f''(0)\sqrt{\frac{v_\infty}{2\nu x}}=0.332\,\mu v_\infty\sqrt{\frac{v_\infty}{\nu x}}=\frac{0.332\,\rho v_\infty^2}{\sqrt{\Rey_x}},\notag\\
+  \keyresult{C_f=\frac{\tau_w}{\frac12\rho v_\infty^2}=\frac{0.664}{\sqrt{\Rey_x}}}
+  \label{eq:bl-cf}
+  \end{gather}
+  \item \textbf{پسای کل} صفحه‌ای به طول $L$ و عرض $W$ که هر دو طرفش خیس است.\footnote{\lr{BSL, Eq.~4.4-30.}} چون $\int_0^Lx^{-1/2}dx=2\sqrt L$:
+  \begin{equation}
+  F_x=2W\int_0^L\tau_w\,dx=1.328\sqrt{\rho\mu LW^2v_\infty^3},
+  \qquad
+  \bar C_f\equiv\frac{F_x}{\frac12\rho v_\infty^2\,(2WL)}=\frac{1.328}{\sqrt{\Rey_L}} .
+  \label{eq:bl-drag}
+  \end{equation}
+  \item \textbf{سرعت عمودی در لبه:} $v_y\to0.860\,v_\infty/\sqrt{\Rey_x}>0$. یعنی سیال به آرامی از صفحه \emph{دور} می‌شود، چون کند شدن سیال درون لایه، جریان را به بیرون «هل» می‌دهد (بخش~\ref{sec:bl-thicknesses}).
+  \item \textbf{مقایسه با روش تقریبی:} پروفایل درجه‌ی سه در کل لایه حداکثر حدود $4\%$ با حل دقیق اختلاف دارد (شکل~\ref{fig:bl-blasius})\footnote{\lr{BSL, Problem 4A.4.}} و ضریب پسا را $1.293$ به جای $1.328$ می‌دهد.
+\end{itemize}
+
+\begin{workedex}[نیروی پسای صفحه‌ی تخت در آب]
+صفحه‌ی نازکی به طول $L=0.5\ \text{m}$ (در جهت جریان) و عرض $W=0.3\ \text{m}$ موازی جریان آب $20^\circ\text{C}$ با $v_\infty=0.2\ \text{m/s}$ قرار دارد و هر دو طرفش خیس است ($\rho=998\ \text{kg/m}^3$، $\mu=1.0\times10^{-3}\ \text{Pa·s}$، $\nu=1.0\times10^{-6}\ \text{m}^2/\text{s}$).
+
+\textbf{۱. رژیم جریان.}
+$\Rey_L=v_\infty L/\nu=0.2\times0.5/10^{-6}=1.0\times10^5<3\times10^5$؛ پس جریان روی تمام صفحه آرام است و $\sqrt{\Rey_L}=316$.
+
+\textbf{۲. ضخامت لایه در لبه‌ی انتهایی.}
+$\delta_{99}(L)\approx5.0\,L/\sqrt{\Rey_L}=5.0\times0.5/316\ \text{m}=7.9\ \text{mm}$.
+
+\textbf{۳. تنش دیواره در لبه‌ی انتهایی.}
+\begin{align*}
+\tau_w(L)&=0.332\,\mu v_\infty\sqrt{\frac{v_\infty}{\nu L}}=0.332\times(10^{-3})(0.2)\sqrt{\frac{0.2}{10^{-6}\times0.5}}\\
+&=6.64\times10^{-5}\times632=0.042\ \text{Pa}.
+\end{align*}
+
+\textbf{۴. پسای کل.} چون $\tau_w\propto x^{-1/2}$، تنش میانگین روی صفحه دو برابر مقدار آن در لبه‌ی انتهایی است: $\bar\tau_w=\frac1L\int_0^L\tau_w\,dx=2\,\tau_w(L)=0.084\ \text{Pa}$. پس
+\[
+F_x=\bar\tau_w\times(2WL)=0.084\times(2\times0.3\times0.5)=0.0252\ \text{N}.
+\]
+\textbf{کنترل} با \eqref{eq:bl-drag}:
+\[
+F_x=1.328\sqrt{(998)(10^{-3})(0.5)(0.3)^2(0.2)^3}=1.328\sqrt{3.59\times10^{-4}}=0.0252\ \text{N}.
+\]
+یا با $\bar C_f=1.328/316=4.20\times10^{-3}$: $F_x=\bar C_f\cdot\tfrac12\rho v_\infty^2\cdot2WL=4.20\times10^{-3}\times19.96\times0.30=0.0252\ \text{N}$.
+
+\textbf{۵. روش تقریبی:} با ضریب $1.293$ به جای $1.328$: $F_x\approx0.0245\ \text{N}$ (حدود $3\%$ کمتر).
+
+\textbf{۶. اثر طول.} اگر طول صفحه دو برابر شود ($L=1\ \text{m}$، $\Rey_L=2\times10^5$، هنوز آرام)، مساحت دو برابر می‌شود ولی پسا فقط $\sqrt2$ برابر: $F_x\approx0.0356\ \text{N}$. نیمه‌ی پایین‌دست زیر لایه‌ی ضخیم‌تری قرار دارد و گرادیان سرعت دیواره در آن کمتر است.
+
+\textbf{جهت نیرو:} سیال صفحه را به سمت پایین‌دست ($+x$) می‌کشد. در قرارداد \lr{BSL} روی سطح بالایی $\tau_{yx}|_{y=0}=-0.042\ \text{Pa}$ (در لبه‌ی انتهایی) است: مومنتوم $x$ از سیال به سمت دیواره ($-y$) شارش دارد. چون صفحه نازک و موازی جریان است، پسای فشاری وجود ندارد و همه‌ی پسا اصطکاکی است.
+\end{workedex}
+
+\begin{supp}[لایه‌ی مرزی به عنوان یک مسئله‌ی تشابهی: مقایسه با مسئله‌ی اول استوکس]
+در مسئله‌ی اول استوکس (فصل~\ref{ch:unsteady}) صفحه‌ای ناگهان به حرکت در می‌آید و مومنتوم با نفوذ به درون سیال ساکن نفوذ می‌کند. عمق نفوذ $\delta(t)=4\sqrt{\nu t}$ است (جایی که $v_x/v_0=\operatorname{erfc}2\approx0.005$). حال صفحه‌ی تخت را از دید یک بسته‌ی سیال در جریان آزاد نگاه می‌کنیم: این بسته وقتی به فاصله‌ی $x$ از لبه‌ی جلویی می‌رسد، به مدت تقریبی $t\approx x/v_\infty$ «صفحه را حس کرده است». با جایگذاری:
+\[
+\delta\sim\sqrt{\nu t}\quad\text{و}\quad t\sim\frac{x}{v_\infty}
+\quad\Longrightarrow\quad
+\delta\sim\sqrt{\frac{\nu x}{v_\infty}}=\frac{x}{\sqrt{\Rey_x}} .
+\]
+این همان مقیاس \eqref{eq:bl-thickness-scale} است، این بار بدون حل هیچ معادله‌ای. شباهت دو مسئله:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+ & مسئله‌ی اول استوکس & لایه‌ی مرزی صفحه‌ی تخت\\
+\midrule
+متغیر «پیشروی» & زمان $t$ & فاصله $x$ (با $t\leftrightarrow x/v_\infty$)\\
+ضخامت & $\delta(t)\propto\sqrt{\nu t}$ & $\delta(x)\propto\sqrt{\nu x/v_\infty}$\\
+شرط تشابه & $\delta\delta'/\nu=c$ & $v_\infty\delta\delta'/\nu=c$\\
+دو شرطی که ادغام می‌شوند & $t=0$ و $y\to\infty$ & $x=0$ و $y\to\infty$\\
+معادله‌ی حاصل & $\phi''+c\,\eta\,\phi'=0$ (خطی) & $f'''+ff''=0$ (غیرخطی)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{چرا ضریب‌ها فرق دارند؟} اگر پروفایل استوکس را مستقیماً به کار ببریم (در دستگاهی که با جریان آزاد حرکت می‌کند، صفحه با سرعت $v_\infty$ به عقب می‌رود)، به $v_x/v_\infty=\operatorname{erf}(\xi/2)$ می‌رسیم (منحنی نقطه‌چین در شکل~\ref{fig:bl-blasius}). این تقریب لایه را نازک‌تر و شیب دیواره را تقریباً $1.7$ برابر بزرگ‌تر از مقدار واقعی پیش‌بینی می‌کند ($C_f=1.13/\sqrt{\Rey_x}$ به جای $0.664/\sqrt{\Rey_x}$). دلیلش این است که سیال نزدیک دیواره کندتر از $v_\infty$ حرکت می‌کند و زمان بیشتری از $x/v_\infty$ برای نفوذ دارد. علاوه بر این، $v_y$ جریان را به بیرون می‌راند. جمله‌های جابجایی غیرخطی $v_x\partial v_x/\partial x+v_y\partial v_x/\partial y$ همین اثرها را وارد می‌کنند. پس تشابه با مسئله‌ی استوکس مقیاس درست را می‌دهد، ولی ضرایب را نه.
+\end{supp}
+
+\begin{supp}[محدوده‌ی اعتبار حل بلازیوس]
+\begin{enumerate}
+  \item \textbf{رینولدز محلی بزرگ.} تقریب‌های لایه‌ی مرزی به $\delta\ll x$ نیاز دارند، یعنی $\Rey_x\gg1$. نزدیک لبه‌ی جلویی ($x\to0$) این شرط برقرار نیست: در آن‌جا $\delta/x=5/\sqrt{\Rey_x}$ کوچک نیست و جمله‌ی $\partial^2v_x/\partial x^2$ را نمی‌توان حذف کرد. حل بلازیوس در $x=0$ \term{تکینگی}{\mbox{singularity}} دارد: $\tau_w\propto x^{-1/2}\to\infty$. ولی این تکینگی انتگرال‌پذیر است و پسای کل محدود می‌ماند. ناحیه‌ی نامعتبر بسیار کوچک است؛ مثلاً در مثال آب بالا، $\Rey_x<100$ یعنی $x<0.5\ \text{mm}$. طبق \lr{BSL}،\bsl{4.4} رابطه‌ی \eqref{eq:bl-drag} برای $\Rey_L\ge10^4$ تا $3\%$ و برای $\Rey_L\ge10^6$ تا $0.3\%$ دقیق است.
+  \item \textbf{جریان آرام.} با رشد لایه، جریان سرانجام ناپایدار و آشفته می‌شود. گذار معمولاً در $\Rey_x\approx3\times10^5$ تا $5\times10^5$ شروع می‌شود. اگر جریان آزاد بسیار آرام و بدون اغتشاش باشد، تا حدود $3\times10^6$ هم به تأخیر می‌افتد.\bsl{4.4} در لایه‌ی آشفته، رشد لایه بسیار سریع‌تر و تنش دیواره بسیار بیشتر است و روابط این فصل معتبر نیستند.
+  \item \textbf{بقیه‌ی فرض‌ها:} جریان پایا و دوبعدی، $\rho$ و $\mu$ ثابت، صفحه‌ی نازک با لبه‌ی تیز، بدون مکش یا دمش از دیواره، و $d\Pm/dx=0$. برای صفحه‌ی تخت جدایش رخ نمی‌دهد (بخش~\ref{sec:bl-separation}).
+\end{enumerate}
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{جریان روی گوه: معادله‌ی فاکنر–اسکن}
+\label{sec:bl-wedge}
+در فصل~\ref{ch:potential} جریان پتانسیل نزدیک یک گوشه به دست آمد.\footnote{\lr{BSL, Examples 4.3-3 and 4.4-3.}} سرعت آن روی دیواره یک تابع توانی از فاصله تا رأس است:
+\[
+v_e(x)=c\,x^m,\qquad m=\frac{\beta}{2-\beta}\quad\Longleftrightarrow\quad\beta=\frac{2m}{m+1}.
+\]
+همین جریان را می‌توان جریان روی گوه‌ای با زاویه‌ی رأس $\beta\pi$ دانست (شکل~\ref{fig:bl-falknerskan}-الف). حالت‌های خاص:
+\begin{itemize}
+  \item $\beta=0$ ($m=0$): صفحه‌ی تخت (بلازیوس)؛
+  \item $\beta=1$ ($m=1$): جریان سکون صفحه‌ای، یعنی برخورد عمودی جریان به یک دیواره؛
+  \item $\beta<0$: جریان دور یک «گوشه‌ی بیرونی»، که در آن $v_e$ با $x$ کاهش می‌یابد.
+\end{itemize}
+گرادیان فشار از \eqref{eq:bl-prandtl-ve} به دست می‌آید: $-\frac1\rho\,d\Pm/dx=v_e\,dv_e/dx=m\,c^2x^{2m-1}$. پس برای $m>0$ فشار در جهت جریان کم می‌شود، که به آن \term{گرادیان فشار مطلوب}{\mbox{favorable}} می‌گویند؛ و برای $m<0$ فشار زیاد می‌شود: \term{گرادیان فشار نامطلوب}{\mbox{adverse}}.
+
+\textbf{تبدیل تشابهی.} این‌جا هم طول مشخصه‌ای وجود ندارد و ضخامت محلی از مرتبه‌ی $\sqrt{\nu x/v_e(x)}\propto x^{(1-m)/2}$ است. پس تعریف می‌کنیم:
+\[
+\frac{v_x}{v_e(x)}=f'(\eta),\qquad \eta=y\sqrt{\frac{(m+1)\,v_e(x)}{2\nu x}} .
+\]
+این همان متغیر \lr{BSL} است.\footnote{\lr{BSL, Eq.~4.4-34.}} با جایگذاری در \eqref{eq:bl-prandtl-ve}، با همان مراحل بخش~\ref{sec:bl-blasius}، به \term{معادله‌ی فاکنر–اسکن}{\mbox{Falkner–Skan equation}} می‌رسیم\footnote{این همان شکل \lr{Deen} (\lr{Eq.~8.4-30}) است. در \lr{BSL} (\lr{Eq.~4.4-35}) این معادله به صورت $f'''-ff''-\beta(1-f'^2)=0$ چاپ شده، که با تعریف تابع جریان در \lr{BSL} علامت $f$ عوض می‌شود. با تعریف $v_x/v_e=f'$ و $f'(\infty)=+1$، شکل درست همین است. همچنین در متن \lr{BSL} عبارت «$\beta>-0.199$» برای وقوع جدایش آمده که باید $\beta<-0.199$ باشد.}:
+\begin{equation}
+\keyresult{f'''+ff''+\beta\left(1-f'^2\right)=0,\qquad f(0)=f'(0)=0,\quad f'(\infty)=1}
+\label{eq:bl-fs}
+\end{equation}
+با $\beta=0$ همان معادله‌ی بلازیوس به دست می‌آید. این معادله با همان اسکریپت پرتابی حل شده است:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ccccl}
+\toprule
+$\beta$ & $m$ & $f''(0)$ & $H=\delta^*/\theta$ & \\
+\midrule
+$1$ & $1$ & $1.233$ & $2.22$ & سکون صفحه‌ای؛ $\delta$ ثابت ($\sim\sqrt{\nu/c}$)\\
+$0.5$ & $0.333$ & $0.928$ & $2.30$ & گوه‌ی $90^\circ$، شتاب‌دار\\
+$0$ & $0$ & $0.470$ & $2.59$ & صفحه‌ی تخت\\
+$-0.14$ & $-0.065$ & $0.240$ & $2.96$ & کندشونده\\
+$-0.1988$ & $-0.090$ & $\approx0$ & $\approx4.0$ & آستانه‌ی جدایش\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch10-falkner-skan}
+  \caption{(الف) جریان روی گوه با زاویه‌ی رأس $\beta\pi$؛ $x$ در امتداد سطح و از رأس اندازه گرفته می‌شود. (ب) پروفایل‌های سرعت فاکنر–اسکن، از حل عددی \eqref{eq:bl-fs} با اسکریپت \lr{ch10-blasius.py}. با کاهش $\beta$ لایه ضخیم‌تر و شیب دیواره کمتر می‌شود. در $\beta=-0.1988$ شیب دیواره صفر و پروفایل در آستانه‌ی جدایش است.}
+  \label{fig:bl-falknerskan}
+\end{figure}
+
+\textbf{برداشت‌ها} (شکل~\ref{fig:bl-falknerskan}-ب):\footnote{\lr{BSL, Fig.~4.4-4.}}
+\begin{itemize}
+  \item \textbf{$\beta>0$ (جریان شتاب‌دار):} پروفایل‌ها «پُر»تر، لایه نازک‌تر و تنش دیواره بیشتر است. جریان پایدار است و جدا نمی‌شود. در نقطه‌ی سکون ($m=1$) ضخامت لایه اصلاً به $x$ وابسته نیست.
+  \item \textbf{$\beta<0$ (جریان کندشونده):} پروفایل یک \key{نقطه‌ی عطف} پیدا می‌کند و شیب دیواره کم می‌شود. در $\beta=-0.1988$ ($m=-0.0904$) داریم $f''(0)=0$: \key{تنش دیواره صفر است و جریان در آستانه‌ی جدایش است}. برای $\beta<-0.1988$ حل با جریان رو به جلو وجود ندارد.
+  \item این عدد نشان می‌دهد لایه‌ی مرزی آرام چقدر به گرادیان فشار نامطلوب حساس است: $v_e\propto x^{-0.09}$ یعنی سرعت بیرونی با هر دو برابر شدن $x$ فقط حدود $6\%$ کم می‌شود، و همین کاهش کوچک برای جدایش کافی است. پس جدایش در گوشه‌های داخلی و گوه‌ها رخ نمی‌دهد، ولی در گوشه‌های بیرونی ممکن است رخ دهد.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{گرادیان فشار نامطلوب و جدایش لایه‌ی مرزی}
+\label{sec:bl-separation}
+\textbf{شرط سازگاری دیواره.} معادله‌ی \eqref{eq:bl-prandtl} را در خود دیواره می‌نویسیم. در $y=0$ داریم $v_x=v_y=0$، پس سمت چپ صفر است:
+\begin{equation}
+\keyresult{\mu\left.\pdd{v_x}{y}\right|_{y=0}=\od{\Pm}{x}}
+\label{eq:bl-wallcompat}
+\end{equation}
+پس \emph{انحنای} پروفایل سرعت در دیواره را گرادیان فشار تعیین می‌کند:
+\begin{itemize}
+  \item \textbf{گرادیان مطلوب ($d\Pm/dx<0$):} انحنا در دیواره منفی است. چون انحنا در لبه‌ی لایه هم منفی است (پروفایل باید «خم شود» تا به $v_e$ برسد)، پروفایل در سراسر لایه محدب است و نقطه‌ی عطف ندارد.
+  \item \textbf{صفحه‌ی تخت ($d\Pm/dx=0$):} انحنا در دیواره صفر است و نقطه‌ی عطف روی خود دیواره قرار دارد.
+  \item \textbf{گرادیان نامطلوب ($d\Pm/dx>0$):} انحنا در دیواره مثبت و در لبه منفی است. پس \key{پروفایل حتماً یک نقطه‌ی عطف درون لایه دارد}.
+\end{itemize}
+
+\textbf{سازوکار جدایش.} سیال نزدیک دیواره کمترین مومنتوم را دارد. وقتی فشار در جهت جریان زیاد می‌شود، این سیال کند شونده با نیرویی رو به عقب روبه‌رو می‌شود. لایه‌های سریع‌تر بالایی از طریق تنش ویسکوز آن را جلو می‌کشند، ولی اگر گرادیان نامطلوب به اندازه‌ی کافی قوی و طولانی باشد، سیال کنار دیواره متوقف می‌شود. نقطه‌ای که در آن
+\[
+\tau_w=\mu\left.\pd{v_x}{y}\right|_{y=0}=0
+\]
+\term{نقطه‌ی جدایش}{\mbox{separation point}} نام دارد (نقطه‌ی $S$ در شکل~\ref{fig:bl-separation}).\footnote{\lr{Deen, Fig.~8-11.}} پایین‌دست آن، جریان کنار دیواره \emph{برگشتی} است. یک خط جریان جداکننده از سطح جدا می‌شود و لایه‌ی مرزی از سطح «کنده» می‌شود و یک ناحیه‌ی گردابی (دنباله) تشکیل می‌دهد.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch10-separation}
+  \caption{جدایش لایه‌ی مرزی تحت گرادیان فشار نامطلوب (طرح‌واره). (۱) پروفایل سالم؛ (۲) ظهور نقطه‌ی عطف ($\bullet$)؛ (۳) نقطه‌ی جدایش $S$ با تنش دیواره‌ی صفر؛ (۴) جریان برگشتی زیر خط جریان جداکننده. خط‌چین خاکستری، لبه‌ی لایه‌ی مرزی است.}
+  \label{fig:bl-separation}
+\end{figure}
+
+\textbf{پیامدها.}
+\begin{enumerate}
+  \item \textbf{مرز اعتبار نظریه.} نظریه‌ی لایه‌ی مرزی، با فشاری که از جریان پتانسیل گرفته می‌شود، فقط \emph{تا نقطه‌ی جدایش} معتبر است.\bsl{4.4} بعد از جدایش لایه دیگر نازک نیست و ناحیه‌ی جداشده، توزیع فشار بیرونی و حتی بالادست را تغییر می‌دهد.
+  \item \textbf{پسای فشاری.} جریان پتانسیل حول هر جسمی پسای صفر پیش‌بینی می‌کند؛ این را \key{پارادوکس دالامبر} (\lr{d'Alembert}) می‌نامند. در جریان واقعی، پشت جسمِ دارای جدایش، فشار بازیابی نمی‌شود و دنباله‌ای کم‌فشار شکل می‌گیرد. اختلاف فشار جلو و پشت جسم یک \key{پسای فشاری} (\eng{\mbox{form drag}}) ایجاد می‌کند که در اجسام پَخ (کره، استوانه) معمولاً از پسای اصطکاکی بسیار بزرگ‌تر است. اجسام «خوش‌جریان» (\eng{streamlined}) طوری طراحی می‌شوند که گرادیان فشار نامطلوب در قسمت عقبی ملایم باشد و جدایش به تأخیر بیفتد. صفحه‌ی تخت موازی جریان، با $d\Pm/dx=0$، اصلاً جدا نمی‌شود.
+  \item \textbf{مثال استوانه.} سرعت پتانسیل روی سطح استوانه $v_e=2v_\infty\sin\theta$ است ($\theta$ از نقطه‌ی سکون جلویی).\footnote{\lr{BSL, Example 4.3-1.}} در نیمه‌ی جلویی شتاب‌دار و در نیمه‌ی عقبی کندشونده است. اگر همین توزیع فشار پتانسیل را به کار ببریم، لایه‌ی مرزی آرام در حدود $104.5^\circ$ از نقطه‌ی سکون جلویی جدا می‌شود.\footnote{\lr{Deen, Problem 8-4.}} در واقعیت، خود جدایش توزیع فشار را تغییر می‌دهد و لایه‌ی آرام زودتر، در حدود $80^\circ$، جدا می‌شود.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{ضخامت جابه‌جایی و ضخامت مومنتوم}
+\label{sec:bl-thicknesses}
+ضخامت $\delta_{99}$ به یک انتخاب دلخواه ($99\%$) وابسته است. دو ضخامت «انتگرالی» تعریف دقیق‌تری دارند و هر دو معنای فیزیکی روشنی دارند:
+\begin{equation}
+\keyresult{\delta^*=\int_0^\infty\left(1-\frac{v_x}{v_e}\right)dy,\qquad
+\theta=\int_0^\infty\frac{v_x}{v_e}\left(1-\frac{v_x}{v_e}\right)dy}
+\label{eq:bl-thick-def}
+\end{equation}
+\begin{itemize}
+  \item \term{ضخامت جابه‌جایی}{\mbox{displacement thickness}} $\delta^*$: کمبود دبی لایه‌ی مرزی نسبت به جریان یکنواخت با سرعت $v_e$، برابر $v_e\delta^*$ است. یعنی از دید دبی، لایه‌ی مرزی مثل یک لایه‌ی سیال \emph{ساکن} به ضخامت $\delta^*$ روی دیواره رفتار می‌کند (شکل~\ref{fig:bl-displacement}). جریان بیرونی به اندازه‌ی $\delta^*$ از دیواره دور می‌شود، گویی جسم به اندازه‌ی $\delta^*$ ضخیم‌تر شده است. برای صفحه‌ی تخت همین جابه‌جایی است که $v_y$ مثبت در لبه را می‌سازد: $v_y(\infty)=v_\infty\,d\delta^*/dx=0.860\,v_\infty/\sqrt{\Rey_x}$، که دقیقاً با حل بلازیوس می‌خواند. در نظریه‌ی مرتبه‌ی بالاتر، جریان پتانسیل را دور جسمی که با $\delta^*$ «چاق‌تر» شده دوباره حل می‌کنند.
+  \item \term{ضخامت مومنتوم}{\mbox{momentum thickness}} $\theta$: $\rho v_e^2\theta$ کمبود \emph{شار مومنتوم} لایه است، در مقایسه با حالتی که همان دبی با سرعت $v_e$ حرکت کند.
+\end{itemize}
+با این تعریف‌ها، معادله‌ی فون کارمن \eqref{eq:bl-karman} شکل فشرده‌ی زیر را پیدا می‌کند:
+\begin{equation}
+\frac{\tau_w}{\rho}=\od{}{x}\left(v_e^2\,\theta\right)+v_e\,\delta^*\od{v_e}{x}
+\quad\xrightarrow{\ v_e=v_\infty\ }\quad
+C_f=\frac{2\tau_w}{\rho v_\infty^2}=2\od{\theta}{x}.
+\label{eq:bl-karman-thick}
+\end{equation}
+با انتگرال‌گیری از رابطه‌ی صفحه‌ی تخت روی طول صفحه، نتیجه‌ی زیبایی به دست می‌آید: \key{پسای یک طرف صفحه برابر کمبود شار مومنتوم در لبه‌ی انتهایی است}:
+\[
+F_x(\text{یک طرف})=W\int_0^L\tau_w\,dx=\rho v_\infty^2\,W\,\theta(L).
+\]
+با $\theta(L)=0.664\,L/\sqrt{\Rey_L}$ دوباره همان \eqref{eq:bl-drag} به دست می‌آید.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch10-displacement-thickness}
+  \caption{تعریف ضخامت جابه‌جایی: کمبود دبی پروفایل واقعی (الف) با کمبود دبی یک لایه‌ی ساکن فرضی به ضخامت $\delta^*$ زیر جریان یکنواخت (ب) برابر است. پروفایل (الف) پروفایل درجه‌ی سه با $\delta^*=\tfrac38\delta$ است.}
+  \label{fig:bl-displacement}
+\end{figure}
+
+\textbf{مقادیر برای صفحه‌ی تخت} (بر حسب $x/\sqrt{\Rey_x}$):
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccc}
+\toprule
+ & $\delta_{99}$ & $\delta^*$ & $\theta$ & $H=\delta^*/\theta$\\
+\midrule
+بلازیوس (دقیق) & $4.91$ & $1.721$ & $0.664$ & $2.59$\\
+پروفایل درجه‌ی سه & $4.64$\ ($\delta$) & $1.740$ & $0.646$ & $2.69$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\delta^*$ حدود یک‌سوم $\delta_{99}$ و $\theta$ حدود یک‌هفتم آن است. نسبت $H=\delta^*/\theta$، \term{ضریب شکل}{\mbox{shape factor}}، نشان‌دهنده‌ی «پُری» پروفایل است. هرچه $H$ بزرگ‌تر باشد، پروفایل لاغرتر و به جدایش نزدیک‌تر است: از $2.2$ در نقطه‌ی سکون، به $2.59$ برای صفحه‌ی تخت، و تا حدود $4$ در آستانه‌ی جدایش (جدول بخش~\ref{sec:bl-wedge}).
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:boundarylayer}]
+\begin{align*}
+&\text{مقیاس‌ها:} && \frac{\delta}{\ell_0}\sim\frac{1}{\sqrt{\Rey}},\qquad v_y\sim v_0\frac{\delta}{\ell_0},\qquad \Delta_y\Pm\sim\frac{\rho v_0^2}{\Rey}\ \Rightarrow\ \Pm=\Pm(x)\\
+&\text{معادلات پرانتل:} && \pd{v_x}{x}+\pd{v_y}{y}=0,\qquad v_x\pd{v_x}{x}+v_y\pd{v_x}{y}=v_e\od{v_e}{x}+\nu\pdd{v_x}{y}\\
+&\text{فشار بیرونی:} && -\frac1\rho\od{\Pm}{x}=v_e\od{v_e}{x}\qquad(\text{برنولی در امتداد دیواره})\\
+&\text{شرایط مرزی:} && y=0:\ v_x=v_y=0;\qquad y\to\infty:\ v_x\to v_e(x)\\
+&\text{فون کارمن:} && \mu\left.\pd{v_x}{y}\right|_0=\od{}{x}\!\int_0^\infty\!\!\rho v_x(v_e-v_x)\,dy+\od{v_e}{x}\!\int_0^\infty\!\!\rho(v_e-v_x)\,dy\\
+& && \frac{\tau_w}{\rho}=\od{}{x}(v_e^2\theta)+v_e\delta^*\od{v_e}{x},\qquad \tau_{yx}|_{y=0}=-\tau_w\ \ (\text{\lr{BSL}})\\
+&\text{ضخامت‌ها:} && \delta^*=\int_0^\infty\Big(1-\frac{v_x}{v_e}\Big)dy,\qquad \theta=\int_0^\infty\frac{v_x}{v_e}\Big(1-\frac{v_x}{v_e}\Big)dy\\
+&\text{پروفایل درجه‌ی سه:} && \frac{v_x}{v_\infty}=\tfrac32\frac y\delta-\tfrac12\Big(\frac y\delta\Big)^3,\qquad \frac\delta x=\frac{4.64}{\sqrt{\Rey_x}},\qquad C_f=\frac{0.646}{\sqrt{\Rey_x}}\\
+&\text{بلازیوس:} && f'''+ff''=0,\quad f(0)=f'(0)=0,\quad f'(\infty)=1,\quad f''(0)=0.4696\\
+& && \eta=y\sqrt{\frac{v_\infty}{2\nu x}},\qquad \frac{v_x}{v_\infty}=f'(\eta),\qquad \Rey_x=\frac{xv_\infty}{\nu}\\
+& && \frac{\delta_{99}}{x}=\frac{4.91}{\sqrt{\Rey_x}},\quad \frac{\delta^*}{x}=\frac{1.721}{\sqrt{\Rey_x}},\quad \frac{\theta}{x}=\frac{0.664}{\sqrt{\Rey_x}},\quad C_f=\frac{0.664}{\sqrt{\Rey_x}}\\
+&\text{پسا (دو طرف):} && F_x=1.328\sqrt{\rho\mu LW^2v_\infty^3},\qquad \bar C_f=\frac{1.328}{\sqrt{\Rey_L}}\qquad\text{(تقریبی: $1.293$)}\\
+&\text{فاکنر–اسکن:} && f'''+ff''+\beta(1-f'^2)=0,\qquad f(0)=f'(0)=0,\quad f'(\infty)=1\\
+& && v_e=cx^m,\qquad \beta=\frac{2m}{m+1},\qquad \eta=y\sqrt{\frac{(m+1)v_e}{2\nu x}},\qquad \frac{v_x}{v_e}=f'\\
+&\text{سازگاری دیواره:} && \mu\left.\pdd{v_x}{y}\right|_0=\od{\Pm}{x};\qquad \text{جدایش: } \left.\pd{v_x}{y}\right|_0=0\quad(\beta=-0.1988)\\
+&\text{اعتبار:} && \Rey_x\gg1;\qquad \Rey_x\lesssim3\text{–}5\times10^5\ \text{(آرام)};\qquad\text{فقط بالادست جدایش}
+\end{align*}
+\end{summary}

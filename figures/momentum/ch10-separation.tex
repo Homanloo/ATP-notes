@@ -1,0 +1,60 @@
+% Boundary-layer separation under an adverse pressure gradient (schematic;
+% cf. Deen Fig. 8-11, Schlichting).  Four stations: (1) attached, (2) inflection point,
+% (3) separation point S (zero wall shear), (4) reversed flow near the wall.
+\begin{tikzpicture}[>=Stealth,font=\small,
+    prof/.style={->,thin,inkred},
+    pr/.style={thick,inkred,smooth,tension=0.6}]
+  \def\U{1.35}\def\top{3.0}
+  % ---------- wall ----------
+  \fill[pattern=north east lines,pattern color=black!45] (-0.3,-0.2) rectangle (12.3,0);
+  \draw[very thick] (-0.3,0) -- (12.3,0);
+  % ---------- boundary-layer edge ----------
+  \draw[thick,densely dashed,gray!70!black] plot[smooth,tension=0.6] coordinates
+    {(-0.3,0.75) (1.0,0.95) (4.0,1.3) (7.0,1.75) (10.0,2.35) (12.3,2.85)};
+  % ---------- station 1: attached, full profile ----------
+  \begin{scope}[shift={(1.0,0)}]
+    \draw (0,0) -- (0,\top);
+    \draw[pr] plot coordinates {(0,0) (0.62,0.17) (1.05,0.42) (1.28,0.7) (\U,0.95)};
+    \draw[thick,inkred] (\U,0.95) -- (\U,\top);
+    \foreach \y/\u in {0.12/0.46,0.35/0.95,0.62/1.24,1.4/\U,2.0/\U,2.6/\U} \draw[prof] (0,\y) -- (\u,\y);
+  \end{scope}
+  % ---------- station 2: inflection point ----------
+  \begin{scope}[shift={(4.0,0)}]
+    \draw (0,0) -- (0,\top);
+    \draw[pr] plot coordinates {(0,0) (0.22,0.15) (0.55,0.42) (0.98,0.75) (1.24,1.02) (\U,1.3)};
+    \draw[thick,inkred] (\U,1.3) -- (\U,\top);
+    \foreach \y/\u in {0.2/0.3,0.5/0.66,0.85/1.1,1.6/\U,2.2/\U,2.7/\U} \draw[prof] (0,\y) -- (\u,\y);
+    \fill[black] (0.55,0.42) circle (1.3pt);
+  \end{scope}
+  % ---------- station 3: separation point S ----------
+  \begin{scope}[shift={(7.0,0)}]
+    \draw (0,0) -- (0,\top);
+    \draw[pr] plot coordinates {(0,0) (0.04,0.22) (0.22,0.55) (0.68,0.98) (1.15,1.42) (\U,1.75)};
+    \draw[thick,inkred] (\U,1.75) -- (\U,\top);
+    \foreach \y/\u in {0.45/0.15,0.8/0.47,1.2/0.93,2.0/\U,2.6/\U} \draw[prof] (0,\y) -- (\u,\y);
+    \fill (0,0) circle (1.8pt) node[below=3pt,fill=white,inner sep=1pt]{$S$};
+  \end{scope}
+  % ---------- station 4: reversed flow ----------
+  \begin{scope}[shift={(10.0,0)}]
+    \draw (0,0) -- (0,\top);
+    \draw[pr] plot coordinates {(0,0) (-0.3,0.18) (-0.22,0.38) (0,0.55) (0.48,0.98) (0.98,1.6) (1.25,2.0) (\U,2.35)};
+    \draw[thick,inkred] (\U,2.35) -- (\U,\top);
+    \foreach \y/\u in {0.2/-0.29,0.35/-0.24,0.85/0.33,1.3/0.77,1.75/1.1} \draw[prof] (0,\y) -- (\u,\y);
+  \end{scope}
+  % ---------- dividing streamline and recirculation ----------
+  \draw[thick,blue!70!black,->] plot[smooth,tension=0.7] coordinates {(5.6,0.55) (6.6,0.3) (7.0,0.03)};
+  \draw[thick,blue!70!black,->] plot[smooth,tension=0.7] coordinates {(7.0,0.03) (8.6,0.42) (10.0,0.62) (12.0,0.95)};
+  \draw[blue!70!black,->] ($(8.7,0.2)+(150:0.75 and 0.12)$) arc (150:-150:0.75 and 0.12);
+  \node[blue!70!black,font=\footnotesize,align=center] (dsl) at (9.05,1.15) {\rl{خط جریان}\\\rl{جداکننده}};
+  \draw[blue!70!black,thin] (dsl.south) -- (9.0,0.6);
+  % ---------- labels ----------
+  \foreach \x/\n in {1.0/1,4.0/2,7.0/3,10.0/4} \node[font=\footnotesize] at (\x,\top+0.25) {(\n)};
+  \node[font=\footnotesize] at (1.0,-0.5) {$\left.\pd{v_x}{y}\right|_0>0$};
+  \node[font=\footnotesize] at (4.0,-0.5) {$\left.\pd{v_x}{y}\right|_0>0$};
+  \node[font=\footnotesize] at (7.0,-0.75) {$\left.\pd{v_x}{y}\right|_0=0$};
+  \node[font=\footnotesize] at (10.0,-0.5) {$\left.\pd{v_x}{y}\right|_0<0$};
+  \node[font=\footnotesize,align=center] at (4.0,-1.2) {\rl{نقطه‌ی عطف در پروفایل}};
+  \node[font=\footnotesize,align=center] at (7.0,-1.35) {\rl{نقطه‌ی جدایش}};
+  \node[font=\footnotesize,align=center] at (10.0,-1.2) {\rl{جریان برگشتی}};
+  \draw[->,thick] (2.5,3.75) -- (8.5,3.75) node[midway,above]{$\od{\Pm}{x}>0$\ \ \rl{(گرادیان فشار نامطلوب، $v_e$ کاهشی)}};
+\end{tikzpicture}

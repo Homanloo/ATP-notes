@@ -1,0 +1,593 @@
+% =====================================================================
+%  Chapter 2 — Molecular & convective momentum transport, stress tensor,
+%              kinematics of deformation, generalized Newton's law
+%  (BSL §1.1, 1.2, 1.7, App. A;  Deen §5.2, 5.6)
+% =====================================================================
+\chapter{انتقال مومنتوم: تانسور تنش و سینماتیک سیال}
+\label{ch:stress}
+
+% ---------------------------------------------------------------------
+\section{مکانیزم‌های انتقال مومنتوم}
+مومنتوم به دو روش در سیال منتقل می‌شود:\footnote{\lr{BSL, §1.1, 1.2, 1.7 and App.~A; Deen, §5.2 and 5.6.}}
+\begin{enumerate}
+  \item \key{مولکولی}: ناشی از \emph{ویسکوزیته}. حرکت تصادفی و برهم‌کنش مولکول‌ها مومنتوم را از یک لایه‌ی سیال به لایه‌ی مجاور می‌برد.
+  \item \key{جابجایی (\lr{convective})}: ناشی از \emph{حرکت کلی} سیال. هر بسته‌ی سیال مومنتوم خودش را با خود جابه‌جا می‌کند (بخش~\ref{sec:convective}).
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{قانون ویسکوزیته‌ی نیوتن}
+\label{sec:newton}
+سیالی بین دو صفحه‌ی موازی بزرگ را در نظر می‌گیریم (شکل~\ref{fig:startup}). در $t<0$ همه چیز ساکن است. در $t=0$ صفحه‌ی پایینی با سرعت ثابت $V$ در جهت $x$ به حرکت درمی‌آید. سیال مجاور صفحه با آن حرکت می‌کند و به تدریج لایه‌های بالاتر هم کشیده می‌شوند. پس از مدتی، پروفایل سرعت پایا و \emph{خطی} می‌شود.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-plates-startup}
+  \caption{تشکیل پروفایل سرعت بین دو صفحه پس از به حرکت درآمدن صفحه‌ی پایینی. شکل وسط با تابع $\operatorname{erfc}$ رسم شده که حل دقیق این مسئله در زمان‌های کوتاه است (فصل جریان‌های ناپایا).}
+  \label{fig:startup}
+\end{figure}
+
+آزمایش نشان می‌دهد که برای بسیاری از سیالات، نیروی لازم برای حفظ حرکت متناسب با گرادیان سرعت است:
+\begin{equation}
+\tau_{yx}\propto\od{v_x}{y}
+\qquad\Longrightarrow\qquad
+\keyresult{\tau_{yx}=-\mu\od{v_x}{y}}
+\qquad\text{(سیال نیوتنی)}
+\label{eq:newton1d}
+\end{equation}
+که $\mu$ ویسکوزیته‌ی سیال است. $\tau_{yx}$ را به دو صورت می‌توان تعبیر کرد:
+\begin{itemize}
+  \item \key{تعبیر ۱ (مکانیکی):} نیروی برشی بر واحد سطح، در جهت $x$، بر سطحی عمود بر $y$. یعنی نیرویی که لایه‌های مجاور سیال به هم وارد می‌کنند (قانون دوم نیوتن).
+  \item \key{تعبیر ۲ (پدیده‌های انتقال):} \emph{شار} مولفه‌ی $x$ مومنتوم در جهت $y$، یعنی مقدار مومنتوم $x$ که در واحد زمان از واحد سطحِ عمود بر $y$ عبور می‌کند. شار یعنی «نرخ عبور بر واحد سطح عمود».
+\end{itemize}
+هر دو تعبیر یک چیز را می‌گویند. در پدیده‌های انتقال تعبیر دوم را ترجیح می‌دهیم، چون با انتقال حرارت ($q_y=-k\,dT/dy$) و جرم ($j_{Ay}=-\rho\mathscr{D}_{AB}\,d\omega_A/dy$) هم‌شکل است.
+
+\begin{supp}[چرا علامت منفی؟ و یک مثال عددی]
+در تعبیر «شار»، مومنتوم مثل گرما رفتار می‌کند: \emph{از جای پرمومنتوم به جای کم‌مومنتوم} می‌رود، یعنی در خلاف جهت گرادیان. گرما از دمای بالا به دمای پایین می‌رود و $q_y=-k\,dT/dy$. به همین ترتیب مومنتوم $x$ از ناحیه‌ی پرسرعت به ناحیه‌ی کم‌سرعت می‌رود و $\tau_{yx}=-\mu\,dv_x/dy$. علامت منفی تضمین می‌کند که شار در جهت کاهش سرعت مثبت باشد.
+
+\textbf{مثال.} در شکل~\ref{fig:startup} (حالت پایا) فاصله‌ی صفحه‌ها $b=1\ \text{mm}$، $V=0.1\ \text{m/s}$ و سیال آب است ($\mu=10^{-3}\ \text{Pa·s}$). پروفایل $v_x=V(1-y/b)$ است، پس
+\[
+\od{v_x}{y}=-\frac Vb=-100\ \text{s}^{-1},\qquad
+\tau_{yx}=-\mu\od{v_x}{y}=+0.1\ \text{Pa}.
+\]
+مثبت بودن $\tau_{yx}$ یعنی مومنتوم $x$ در جهت $+y$ (از صفحه‌ی متحرک پایینی به سمت صفحه‌ی ساکن بالایی) جریان دارد؛ کاملاً منطقی است. از دید نیرو: سیالِ زیرِ هر صفحه‌ی فرضی $y=\text{const}$، به سیال بالای آن نیروی $+0.1\ \text{N/m}^2$ در جهت $+x$ وارد می‌کند و آن را با خود می‌کشد. برای نگه داشتن صفحه‌ی بالایی باید به آن نیرویی برابر $0.1\ \text{N}$ بر هر متر مربع در جهت $-x$ وارد کرد.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{تانسور تنش}
+\label{sec:stress-tensor}
+فرض کنیم یک میدان جریان دلخواه در حالت کلی داشته باشیم (شکل~\ref{fig:generalflow}). در این حالت سرعت سه مولفه دارد و هر مولفه تابع هر سه مختصه است:
+\[
+v_x=v_x(x,y,z),\qquad v_y=v_y(x,y,z),\qquad v_z=v_z(x,y,z).
+\]
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-general-flow}
+  \caption{یک میدان جریان سه‌بعدی دلخواه.}
+  \label{fig:generalflow}
+\end{figure}
+وقتی در حالت کلی از شار انتقال مومنتوم (تنش ویسکوز) صحبت می‌کنیم، \key{به دو جهت نیاز داریم}:
+\begin{enumerate}
+  \item کدام مولفه‌ی مومنتوم منتقل می‌شود ($x$، $y$ یا $z$)؛
+  \item از درون کدام صفحه، یعنی صفحه‌ای که شار از آن عبور می‌کند چگونه تعریف می‌شود. صفحه با بردار عمود بر آن ($\vect n$) مشخص می‌شود؛ حالت‌های خاص، صفحه‌های عمود بر محورهای $x$، $y$ یا $z$ هستند.
+\end{enumerate}
+بنابراین شار مومنتوم در حالت کلی یک \key{تانسور مرتبه‌ی دو} است. در کتاب \lr{BSL} تانسورها با حروف پررنگ ($\bm\tau$) نوشته می‌شوند\footnote{\lr{BSL, App.~A.}}؛ ما آن را به صورت $\tens\tau$ نمایش می‌دهیم.
+\begin{equation}
+\tau_{ij}\equiv\text{شار انتقال مومنتوم}\qquad i,j\in\{x,y,z\}
+\end{equation}
+
+\key{آزمایش ذهنی برش.} المان سیال شکل~\ref{fig:cutplane}(ب) را در نظر می‌گیریم و آن را با یک صفحه‌ی فرضی عمود بر $x$ (صفحه‌ی قرمز) برش می‌زنیم. حال فرض کنیم سیالِ یک طرف صفحه را برداریم. تا وقتی آن سیال داخل مکعب بود، نیرویی به سیال مجاورش وارد می‌کرد. \emph{چه نیروهایی باید به سطح برش وارد شود تا میدان جریان دقیقاً همان‌طور باقی بماند؟} دو نیرو:
+\begin{itemize}
+  \item \key{نیروی فشار (ترمودینامیکی):} همواره عمود بر سطح است؛ پس نیرویی نرمال است و آن را با $p\,\uvec{x}$ نشان می‌دهیم ($\uvec x$ بردار یکه در جهت $x$).
+  \item \key{نیروی تنش ویسکوز:} در جهت دلخواه است و آن را با بردار $\vect\tau_x$ نشان می‌دهیم.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-cut-plane}
+  \caption{(الف) هر صفحه با بردار عمودش $\vect n$ مشخص می‌شود. (ب) نیروهای وارد بر واحد سطح یک برش عمود بر $x$: فشار $p\,\uvec x$ (نرمال) و تنش ویسکوز $\vect\tau_x$.}
+  \label{fig:cutplane}
+\end{figure}
+
+پس برای نمایش تنش به دو جهت نیاز داریم: جهت اعمال نیرو و جهت سطحی که نیرو به آن اعمال می‌شود. در این مثال خاص صفحه مشخص بود (عمود بر $x$)، پس توانستیم تنش را با یک \emph{بردار} نشان دهیم: $\vect\tau_x$ نیروی تنشی است که از طرف سیال به سطح عمود بر محور $x$ وارد می‌شود.
+
+به طور کلی:
+\[
+\underbrace{\text{نیروی وارد بر هر سطح در سیال}}_{}\;=\;
+\underbrace{\text{فشار ترمودینامیکی}}_{\text{مستقل از حرکت، همیشه هست}}
+\;+\;
+\underbrace{\text{تنش ناشی از نیروهای ویسکوز}}_{\text{فقط اگر سیال حرکت و گرادیان سرعت داشته باشد}}
+\]
+به زبان مولفه‌های تانسور:
+\begin{equation}
+\keyresult{\pi_{ij}=\tau_{ij}+p\,\delta_{ij}}
+\qquad
+\delta_{ij}=\begin{cases}1 & i=j\\ 0 & i\neq j\end{cases}
+\label{eq:pi-components}
+\end{equation}
+\begin{itemize}
+  \item $\pi_{ij}$: \key{تنش مولکولی} (کل)، در جهت $j$ بر صفحه‌ی عمود بر جهت $i$؛
+  \item $\tau_{ij}$: سهم نیروهای ویسکوز؛
+  \item $p\,\delta_{ij}$: سهم نیروهای فشاری (فقط روی قطر اصلی).
+\end{itemize}
+
+همان‌طور که در قانون ویسکوزیته‌ی نیوتن، تنش را به «نیرو» تعبیر کردیم، به تعبیر دیگر \key{$\tau_{ij}$ شار مولفه‌ی $j$ مومنتوم در جهت $+i$ است}؛ یعنی از $x_i$ کمتر به $x_i$ بیشتر. (این جهت یک \emph{قرارداد} است؛ بخش~\ref{sec:sign}.)
+
+رابطه‌ی \eqref{eq:pi-components} به فرم تانسوری:
+\begin{equation}
+\keyresult{\tens\pi=\tens\tau+p\,\unitT}
+\label{eq:pi-tensor}
+\end{equation}
+
+\begin{supp}[تانسور مرتبه‌ی دو در یک نگاه]
+تانسور مرتبه‌ی دو را می‌توان یک ماتریس $3\times3$ دانست:
+\[
+\tens\pi=\begin{pmatrix}
+\pi_{xx}&\pi_{xy}&\pi_{xz}\\
+\pi_{yx}&\pi_{yy}&\pi_{yz}\\
+\pi_{zx}&\pi_{zy}&\pi_{zz}
+\end{pmatrix}
+\qquad
+\begin{array}{l}
+\text{اندیس اول ($i$): جهت عمود بر سطح}\\
+\text{اندیس دوم ($j$): جهت نیرو / مولفه‌ی مومنتوم}
+\end{array}
+\]
+\begin{itemize}
+  \item سطر $i$ یعنی «همه‌ی چیزهایی که روی سطح عمود بر $i$ اتفاق می‌افتد». مثلاً سطر اول $(\pi_{xx},\pi_{xy},\pi_{xz})$ همان بردار تنش روی سطح عمود بر $x$ است: $\vect\pi_x=p\,\uvec x+\vect\tau_x$.
+  \item عناصر قطری $\pi_{xx},\pi_{yy},\pi_{zz}$ \key{تنش‌های نرمال} و بقیه \key{تنش‌های برشی} هستند.
+  \item $\unitT$ \key{تانسور یکه} است (ماتریس همانی). $p\,\unitT$ یعنی فشار فقط تنش نرمال و \emph{در همه‌ی جهات یکسان} ایجاد می‌کند.
+  \item \key{بردار تنش روی یک سطح دلخواه.} اگر بردار یکه‌ی عمود بر سطح $\vect n$ باشد، نیروی بر واحد سطح برابر است با
+  \[
+  \vect\pi_n=\vect n\cdot\tens\pi,
+  \qquad
+  (\vect\pi_n)_j=\sum_i n_i\,\pi_{ij}.
+  \]
+  این رابطه در فصل معادلات تغییر بارها استفاده می‌شود. خلاصه‌ای از جبر تانسوری در پیوست \lr{A} کتاب \lr{BSL} آمده است.\footnote{\lr{BSL, §A.3–A.4.}}
+\end{itemize}
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{فرم تعمیم‌یافته‌ی قانون ویسکوزیته‌ی نیوتن}
+\label{sec:newton-general}
+فرم تعمیم‌یافته‌ی قانون ویسکوزیته‌ی نیوتن (برای جریان سه‌بعدی دلخواه) به صورت زیر است:
+\begin{equation}
+\keyresult{\tens\tau=-\mu\left[\nabla\vect v+(\nabla\vect v)\T\right]+\left(\tfrac23\mu-\kappa\right)(\divg\vect v)\,\unitT}
+\label{eq:newton-general}
+\end{equation}
+که $\kappa$ \term{ویسکوزیته‌ی اتساعی}{dilatational / bulk viscosity} است. این رابطه در ادامه‌ی همین فصل (بخش~\ref{sec:constitutive}) از مفاهیم سینماتیکی به دست می‌آید.
+
+\begin{supp}[مولفه‌های کارتزین قانون تعمیم‌یافته]
+با تعریف $(\nabla\vect v)_{ij}=\partial v_j/\partial x_i$ (قرارداد \lr{BSL})، مولفه‌ها چنین‌اند:\footnote{\lr{BSL, §1.2, Eq.~1.2-6.}}
+\begin{align*}
+\tau_{xx}&=-2\mu\pd{v_x}{x}+\left(\tfrac23\mu-\kappa\right)(\divg\vect v), &
+\tau_{xy}=\tau_{yx}&=-\mu\left(\pd{v_x}{y}+\pd{v_y}{x}\right),\\
+\tau_{yy}&=-2\mu\pd{v_y}{y}+\left(\tfrac23\mu-\kappa\right)(\divg\vect v), &
+\tau_{yz}=\tau_{zy}&=-\mu\left(\pd{v_y}{z}+\pd{v_z}{y}\right),\\
+\tau_{zz}&=-2\mu\pd{v_z}{z}+\left(\tfrac23\mu-\kappa\right)(\divg\vect v), &
+\tau_{zx}=\tau_{xz}&=-\mu\left(\pd{v_z}{x}+\pd{v_x}{z}\right).
+\end{align*}
+برای جریان یک‌بعدی $v_x(y)$ همه‌ی این‌ها صفر می‌شوند به جز $\tau_{yx}=-\mu\,dv_x/dy$، یعنی همان رابطه‌ی \eqref{eq:newton1d}. مولفه‌ها در مختصات استوانه‌ای و کروی در پیوست \lr{B} کتاب \lr{BSL} آمده‌اند.\footnote{\lr{BSL, Table B.1.}}
+\end{supp}
+
+\begin{workedex}[تنش روی یک صفحه‌ی مایل در جریان کششی]
+جریان کششی صفحه‌ای $\vect v=(ax,\,-ay,\,0)$ را در نظر می‌گیریم ($a$ ثابت).
+\begin{enumerate}
+  \item $\divg\vect v=a-a=0$؛ پس جریان تراکم‌ناپذیر است و جمله‌ی $\kappa$ حذف می‌شود.
+  \item از جدول کادر قبل: $\tau_{xx}=-2\mu a$، $\tau_{yy}=+2\mu a$ و همه‌ی تنش‌های برشی صفرند. پس
+  \[
+  \tens\pi=\begin{pmatrix}p-2\mu a&0&0\\0&p+2\mu a&0\\0&0&p\end{pmatrix}.
+  \]
+  \item نیرو روی صفحه‌ای با $\vect n=(1,1,0)/\sqrt2$ (صفحه‌ی ۴۵ درجه):
+  \[
+  \vect\pi_n=\vect n\cdot\tens\pi=\tfrac1{\sqrt2}\left(p-2\mu a,\;p+2\mu a,\;0\right).
+  \]
+  مولفه‌ی نرمال: $\vect n\cdot\vect\pi_n=p$. مولفه‌ی مماسی در جهت $\vect t=(1,-1,0)/\sqrt2$:
+  \[
+  \vect t\cdot\vect\pi_n=\tfrac12\left[(p-2\mu a)-(p+2\mu a)\right]=-2\mu a.
+  \]
+\end{enumerate}
+\textbf{نتیجه:} در محورهای $x$ و $y$ فقط تنش نرمال ویسکوز داریم، ولی روی صفحه‌ی ۴۵ درجه همان حالت تنش به صورت \emph{تنش برشی خالص} دیده می‌شود. «برشی» یا «نرمال» بودن به جهت صفحه بستگی دارد؛ به همین دلیل تنش باید تانسور باشد و نه بردار.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{سینماتیک سیال و نقاط مادی}
+\label{sec:kinematics}
+در بحث \eng{kinematic} سیالات، یکی از تعاریف سیال این است که اگر تحت تنش برشی قرار بگیرد، دچار تغییر شکل می‌شود و این تغییر شکل \emph{دائمی} است (برخلاف جامد کشسان که به حالت اول برمی‌گردد). \key{نرخ تغییر شکل} در سیال بر مبنای مفهوم \term{نقطه‌ی مادی}{material point} تعریف می‌شود.
+
+نقطه‌ی مادی یک بسته‌ی بسیار کوچک از سیال در داخل میدان جریان است که در هر لحظه سرعتش با سرعت محلی سیال یکی است؛ یعنی «همراه سیال» حرکت می‌کند.
+
+دو نقطه‌ی مادی ۱ و ۲ را در نظر می‌گیریم (شکل~\ref{fig:materialpts}). این دو نقطه در میدان جریان حرکت می‌کنند، پس بردارهای موقعیتشان نسبت به مرجع $O$، یعنی $\vect r_1(t)$ و $\vect r_2(t)$، تغییر می‌کنند. بردار سرعت آن‌ها هم در شکل نشان داده شده است. حال یک گام زمانی کوچک $\Delta t$ را در نظر می‌گیریم. اگر در طول این گام سرعت نقاط تغییر نکند، هر نقطه به اندازه‌ی $\vect v\Delta t$ جابه‌جا می‌شود. \key{بردار موقعیت نسبی} دو نقطه در زمان $t$ برابر $\Delta\vect r(t)$ و در زمان $t+\Delta t$ برابر $\Delta\vect r(t+\Delta t)$ است. این تغییر هم در \emph{جهت} و هم در \emph{اندازه}ی بردار صورت گرفته است.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-material-points}
+  \caption{دو نقطه‌ی مادی، سرعت‌ها و بردار موقعیت نسبی در زمان $t$ (قرمز) و $t+\Delta t$ (سبز).}
+  \label{fig:materialpts}
+\end{figure}
+
+در سینماتیک سیالات \key{۴ نوع حرکت} داریم؛ برخی همراه با تغییر شکل و برخی بدون تغییر شکل (شکل~\ref{fig:motiontypes}):
+\begin{enumerate}
+  \item \key{اتساع} (\eng{dilatation}): انبساط یا انقباض متقارن؛ همراه با تغییر شکل.
+  \item \key{حرکت برشی} (ناشی از نیروهای برشی): همراه با تغییر شکل، ولی حجم ثابت می‌ماند.
+  \item \key{چرخش محض}: بدون تغییر شکل.
+  \item \key{حرکت انتقالی}: بدون تغییر شکل.
+\end{enumerate}
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-motion-types}
+  \caption{چهار نوع حرکت یک المان سیال (مربع سیاه: قبل؛ خط‌چین قرمز: بعد).}
+  \label{fig:motiontypes}
+\end{figure}
+
+بر مبنای مفهوم نقاط مادی، حرکت‌های (1) و (2) این ویژگی را دارند که \emph{اندازه}ی بردار موقعیت نسبی نقاط مادی را تغییر می‌دهند. شکل~\ref{fig:motionexamples} برای هر حالت نمونه‌ای می‌دهد. در حرکت (2) هم اندازه و هم جهت بردار نسبی تغییر می‌کند. در دو حالت اول در سیال تغییر شکل صورت می‌گیرد؛ در حالت سوم فقط جهت عوض می‌شود.
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-motion-examples}
+  \caption{تغییر بردار موقعیت نسبی $\Delta\vect r$ در حرکت‌های (1)، (2) و (3).}
+  \label{fig:motionexamples}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{نرخ کرنش و گرادیان سرعت}
+\label{sec:strainrate}
+بنابراین انتظار می‌رود بین تنش‌های ویسکوز و \key{نرخ تغییر شکل} رابطه‌ای وجود داشته باشد. نرخ تغییر شکل یعنی آهنگ تغییر طول بردار موقعیت نسبی، $d|\Delta\vect r|/dt$ (به طور دقیق‌تر، نسبت آن به خود طول؛ رابطه‌ی \eqref{eq:strainrate-def}). به نرخ تغییر شکل در سیال، \key{نرخ کرنش} (\eng{strain rate}) می‌گویند. هدف این است که بفهمیم نرخ کرنش چه رابطه‌ای با \emph{گرادیان سرعت} دارد.
+
+نیروهای ویسکوز در سیال مثل اصطکاک یا قید بین نقاط مادی عمل می‌کنند. در برابر تغییر اندازه‌ی بردار موقعیت نسبی مقاومت می‌کنند، یعنی در برابر تغییر شکل سیال. از طرف دیگر، تا وقتی بین نقاط مادی اختلاف سرعت (گرادیان سرعت) وجود دارد، $|\Delta\vect r|$ تغییر می‌کند و نیروهای ویسکوز ظاهر می‌شوند. می‌توان نشان داد که این دو با هم رابطه دارند.
+
+اگر دو نقطه‌ی مادی فاصله‌ی زیادی با هم نداشته باشند، سرعت نقطه‌ی ۲ را می‌توان با سری تیلور حول نقطه‌ی ۱ نوشت:
+\begin{equation}
+\vect v(\vect r+\vect r')=\vect v(\vect r)+\vect r'\cdot\nabla\vect v+\tfrac12\,\vect r'\vect r':\nabla\nabla\vect v+\cdots
+\end{equation}
+با نگه داشتن جمله‌ی اول بسط تیلور:
+\[
+\vect v(\vect r_1+\Delta\vect r,t)=\vect v(\vect r_1,t)+\Delta\vect r\cdot\nabla\vect v
+\quad\Longrightarrow\quad
+\Delta\vect v=\vect v(\vect r_1+\Delta\vect r,t)-\vect v(\vect r_1,t)
+\]
+\begin{equation}
+\Longrightarrow\quad\keyresult{\Delta\vect v=\Delta\vect r\cdot\nabla\vect v}
+\label{eq:I-taylor}
+\end{equation}
+
+\begin{supp}[$\nabla\vect v$ چیست و $\Delta\vect r\cdot\nabla\vect v$ یعنی چه؟]
+$\nabla\vect v$ \key{تانسور گرادیان سرعت} است: ماتریسی که همه‌ی ۹ مشتق جزئی سرعت را در خود دارد. در قرارداد \lr{BSL} و \lr{Deen}:
+\[
+(\nabla\vect v)_{ij}=\pd{v_j}{x_i},
+\qquad
+\nabla\vect v=\begin{pmatrix}
+\partial_x v_x&\partial_x v_y&\partial_x v_z\\
+\partial_y v_x&\partial_y v_y&\partial_y v_z\\
+\partial_z v_x&\partial_z v_y&\partial_z v_z
+\end{pmatrix}.
+\]
+ضرب نقطه‌ای بردار در آن از سمت چپ، روی اندیس اول جمع می‌زند:
+\[
+(\Delta\vect r\cdot\nabla\vect v)_j=\sum_i\Delta r_i\,\pd{v_j}{x_i}
+=\Delta x\pd{v_j}{x}+\Delta y\pd{v_j}{y}+\Delta z\pd{v_j}{z}.
+\]
+این همان دیفرانسیل کامل $dv_j$ است که در ریاضی عمومی تعریف می‌شود؛ پس \eqref{eq:I-taylor} فقط می‌گوید «تغییر سرعت = مشتق × جابه‌جایی»، این بار برای هر سه مولفه با هم.
+
+جمله‌ی بعدی بسط، $\tfrac12\vect r'\vect r':\nabla\nabla\vect v$، مرتبه‌ی دوم است. علامت «:» \term{ضرب دونقطه‌ای}{double-dot product} است، یعنی جمع روی دو اندیس: $\vect a\vect b:\tens T=\sum_i\sum_j a_ib_jT_{ji}$. چون $\Delta\vect r$ کوچک است، از آن صرف نظر می‌کنیم.
+\end{supp}
+
+از طرف دیگر، چون $\Delta\vect v=d(\Delta\vect r)/dt$ است:
+\begin{equation}
+\Delta\vect v\cdot\Delta\vect r=\od{(\Delta\vect r)}{t}\cdot\Delta\vect r=\frac12\od{}{t}\left(|\Delta\vect r|^2\right)=|\Delta\vect r|\od{}{t}\left(|\Delta\vect r|\right)
+\label{eq:II}
+\end{equation}
+از \eqref{eq:I-taylor} و \eqref{eq:II}:
+\[
+|\Delta\vect r|\,\od{|\Delta\vect r|}{t}=\Delta\vect r\cdot\nabla\vect v\cdot\Delta\vect r
+\quad\xrightarrow{\ \div|\Delta\vect r|^2\ }\quad
+\]
+\begin{equation}
+\underbrace{\frac{1}{|\Delta\vect r|}\od{|\Delta\vect r|}{t}}_{\text{تعریف نرخ کرنش}}=\vect p\cdot\nabla\vect v\cdot\vect p,
+\qquad
+\vect p=\frac{\Delta\vect r}{|\Delta\vect r|}
+\label{eq:strainrate-def}
+\end{equation}
+که $\vect p$ بردار یکه در امتداد خط واصل دو نقطه‌ی مادی است و $\nabla\vect v$ یک تانسور مرتبه‌ی ۲ است.
+
+\key{نرخ کرنش:} این عبارت نشان می‌دهد اندازه‌ی بردار موقعیت نسبی، \emph{نسبت به اندازه‌ی خودش}، با چه نرخی تغییر می‌کند.
+
+می‌دانیم هر تانسور را می‌توان به صورت مجموع یک تانسور متقارن و یک تانسور پادمتقارن نوشت:
+\begin{equation}
+\nabla\vect v=\tens\Gamma+\tens\Omega,
+\qquad
+\tens\Gamma=\tfrac12\left[\nabla\vect v+(\nabla\vect v)\T\right],
+\qquad
+\tens\Omega=\tfrac12\left[\nabla\vect v-(\nabla\vect v)\T\right]
+\label{eq:A-decomp}
+\end{equation}
+که $\tens\Gamma$ \key{تانسور نرخ کرنش} (متقارن) و $\tens\Omega$ \key{تانسور نرخ چرخش} یا \eng{vorticity} (پادمتقارن) است.
+از \eqref{eq:strainrate-def} و \eqref{eq:A-decomp}:
+\[
+\frac{1}{|\Delta\vect r|}\od{|\Delta\vect r|}{t}=\left(\vect p\cdot\tens\Gamma\cdot\vect p\right)+\left(\vect p\cdot\tens\Omega\cdot\vect p\right).
+\]
+برای هر بردار $\vect b$ و هر تانسور پادمتقارن $\tens\Omega$ داریم $\vect b\cdot\tens\Omega\cdot\vect b=0$. بنابراین نرخ کرنش محلی در داخل سیال برابر است با:
+\begin{equation}
+\keyresult{\frac{1}{|\Delta\vect r|}\od{|\Delta\vect r|}{t}=\vect p\cdot\tens\Gamma\cdot\vect p},
+\qquad
+\Gamma_{ij}=\tfrac12\left(\pd{v_i}{x_j}+\pd{v_j}{x_i}\right)
+\label{eq:one}
+\end{equation}
+پس رابطه‌ی نرخ کرنش داخل سیال با گرادیان سرعت به دست آمد: \emph{فقط بخش متقارن} گرادیان سرعت در تغییر طول نقش دارد. بخش پادمتقارن فقط جهت را عوض می‌کند (چرخش).
+
+\begin{supp}[چرا $\vect b\cdot\tens\Omega\cdot\vect b=0$؟]
+$\vect b\cdot\tens\Omega\cdot\vect b=\sum_{i,j}b_i\Omega_{ij}b_j$ یک عدد (اسکالر) است و ترانهاده‌ی یک عدد خودش است. با جابه‌جا کردن نام اندیس‌ها:
+\[
+\sum_{i,j}b_i\Omega_{ij}b_j=\sum_{i,j}b_j\Omega_{ji}b_i=-\sum_{i,j}b_i\Omega_{ij}b_j .
+\]
+عددی که با منفی خودش برابر باشد، صفر است. از نظر فیزیکی: چرخش صلب طول هیچ پاره‌خطی را عوض نمی‌کند.
+\end{supp}
+
+\begin{workedex}[برش ساده = کشش خالص + چرخش]
+جریان برشی ساده $\vect v=(\dot\gamma\,y,\,0,\,0)$ را در نظر می‌گیریم ($\dot\gamma$ نرخ برش ثابت؛ مثل حالت پایای شکل~\ref{fig:startup}).
+
+\textbf{۱. گرادیان سرعت.} تنها مشتق غیرصفر $\partial v_x/\partial y=\dot\gamma$ است، که با قرارداد $(\nabla\vect v)_{ij}=\partial v_j/\partial x_i$ در سطر $y$ و ستون $x$ می‌نشیند:
+\[
+\nabla\vect v=\begin{pmatrix}0&0\\ \dot\gamma&0\end{pmatrix},
+\]
+\[
+\tens\Gamma=\frac{\dot\gamma}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\tens\Omega=\frac{\dot\gamma}{2}\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+(فقط مولفه‌های $x$ و $y$ نوشته شده‌اند.)
+
+\textbf{۲. نرخ کرنش در جهت دلخواه.} برای $\vect p=(\cos\theta,\sin\theta)$:
+\[
+\vect p\cdot\tens\Gamma\cdot\vect p=\dot\gamma\sin\theta\cos\theta=\frac{\dot\gamma}{2}\sin2\theta .
+\]
+\begin{itemize}
+  \item $\theta=0$ (پاره‌خط افقی): نرخ کرنش صفر است. درست است، چون همه‌ی نقاط یک خط افقی سرعت یکسان دارند.
+  \item $\theta=45^\circ$: بیشترین کشیدگی، $+\dot\gamma/2$.
+  \item $\theta=135^\circ$: بیشترین فشردگی، $-\dot\gamma/2$.
+\end{itemize}
+
+\textbf{۳. چرخش.} بخش $\tens\Omega$ یک چرخش صلب با سرعت زاویه‌ای $\dot\gamma/2$ در جهت \emph{ساعت‌گرد} است.
+
+\begin{center}
+\input{figures/momentum/ch02-shear-decomposition}
+\end{center}
+\textbf{نتیجه:} برش ساده یعنی کشش در امتداد ۴۵ درجه (بخش $\tens\Gamma$) به علاوه‌ی چرخش صلب (بخش $\tens\Omega$). تنش ویسکوز فقط به بخش اول مربوط است؛ چرخش صلب تنشی ایجاد نمی‌کند.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{نرخ کرنش اتساعی و نرخ کرنش برشی}
+\label{sec:dilatation}
+گفته شد یکی از حرکت‌هایی که همراه با تغییر شکل است، \key{حرکت اتساعی} است. اگر بخواهیم آن را از نقطه‌نظر نقاط مادی بیان کنیم، حرکتی است که فقط اندازه‌ی بردار موقعیت نسبی را تغییر می‌دهد (و در همه‌ی جهات یکسان). بنابراین برای تغییر شکل اتساعی (شکل~\ref{fig:motiontypes}، حالت 1)
+می‌توان از معادله‌ی پیوستگی استفاده کرد و نرخ تغییر \emph{حجم ویژه}ی سیال را از روی آن محاسبه کرد:
+\[
+\pd{\rho}{t}+\divg(\rho\vect v)=0,
+\qquad
+\rho=\frac{1}{\hat V}
+\quad\xrightarrow{\text{بعد از جایگذاری}}\quad
+\frac1{\hat V}\frac{D\hat V}{Dt}=\divg\vect v
+\]
+با ادامه‌ی این استدلال\deen{5.6}، رابطه‌ی نرخ کرنش ناشی از \emph{اتساع محض} بر حسب تغییرات سرعت به دست می‌آید:
+\begin{equation}
+\frac{1}{|\Delta\vect r|}\od{|\Delta\vect r|}{t}=\frac13(\divg\vect v)=\vect p\cdot\left[\tfrac13(\divg\vect v)\unitT\right]\cdot\vect p
+\qquad\text{(نرخ کرنش ناشی از اتساع محض)}
+\label{eq:two}
+\end{equation}
+که $\unitT$ تانسور یکه است: همه‌ی درایه‌های قطر اصلی ۱ و بقیه صفر.
+
+با کم کردن \eqref{eq:two} از \eqref{eq:one}:
+\begin{equation}
+\frac{1}{|\Delta\vect r|}\od{|\Delta\vect r|}{t}=\vect p\cdot\left[\tens\Gamma-\tfrac13(\divg\vect v)\unitT\right]\cdot\vect p
+\qquad\text{(نرخ کرنش به واسطه‌ی نیروهای برشی)}
+\label{eq:three}
+\end{equation}
+
+\begin{supp}[استخراج دقیق‌تر: تجزیه‌ی ایزوتروپ–انحرافی]
+\textbf{۱. از پیوستگی تا حجم ویژه.} پیوستگی را می‌توان به صورت $D\rho/Dt=-\rho\,\divg\vect v$ نوشت. با $\rho=1/\hat V$:
+\[
+-\frac{1}{\hat V^2}\frac{D\hat V}{Dt}=-\frac1{\hat V}\divg\vect v
+\;\Longrightarrow\;
+\frac1{\hat V}\frac{D\hat V}{Dt}=\divg\vect v .
+\]
+پس $\divg\vect v$ یعنی «نرخ نسبی افزایش حجم یک بسته‌ی سیال».
+
+\textbf{۲. اتساع محض و ضریب $\tfrac13$.} در اتساع محض همه‌ی طول‌ها با یک نسبت تغییر می‌کنند، پس حجم با مکعب طول متناسب است: $\hat V\propto|\Delta\vect r|^3$. با مشتق لگاریتمی:
+\[
+\frac{1}{|\Delta\vect r|}\frac{D|\Delta\vect r|}{Dt}=\frac13\,\frac1{\hat V}\frac{D\hat V}{Dt}=\frac13\divg\vect v .
+\]
+این عدد مستقل از جهت $\vect p$ است و چون $\vect p\cdot\unitT\cdot\vect p=|\vect p|^2=1$، می‌توان آن را به صورت $\vect p\cdot[\tfrac13(\divg\vect v)\unitT]\cdot\vect p$ نوشت.
+
+\textbf{۳. چرا تفریق مجاز است؟} رابطه‌ی \eqref{eq:one} برای \emph{هر} حرکتی برقرار است و \eqref{eq:two} فقط برای اتساع محض. راه دقیق‌تر این است که خود تانسور $\tens\Gamma$ را به دو بخش تقسیم کنیم:
+\[
+\tens\Gamma=\underbrace{\tfrac13(\operatorname{tr}\tens\Gamma)\,\unitT}_{\text{بخش ایزوتروپ (اتساع)}}+\underbrace{\left[\tens\Gamma-\tfrac13(\operatorname{tr}\tens\Gamma)\,\unitT\right]}_{\text{بخش انحرافی (برش، با رد صفر)}},
+\qquad
+\operatorname{tr}\tens\Gamma=\Gamma_{xx}+\Gamma_{yy}+\Gamma_{zz}=\divg\vect v .
+\]
+بخش اول تغییر حجم را توصیف می‌کند و بخش دوم (چون ردش صفر است) تغییر شکل \emph{بدون} تغییر حجم را. این تجزیه همیشه برقرار است و دقیقاً \eqref{eq:two} و \eqref{eq:three} را می‌دهد.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{رابطه‌ی ساختاری: ویسکوزیته و ویسکوزیته‌ی اتساعی}
+\label{sec:constitutive}
+منشأ تنش ویسکوز فقط مقاومت سیال در برابر تغییر شکل است. مقاومت سیال در برابر اتساع و در برابر برش الزاماً یکسان نیست. پس تأثیر هر کدام بر تنش ویسکوز متفاوت است و با فرض رابطه‌ی خطی، دو ثابت متفاوت ظاهر می‌شود (خطی بودن، با آزمایش برای سیالات نیوتنی تأیید شده است): یکی همان \key{ویسکوزیته}ی سیال و دیگری \key{ویسکوزیته‌ی اتساعی}.
+\begin{equation}
+\tens\tau=2\mu\left[\tens\Gamma-\tfrac13(\divg\vect v)\unitT\right]+3\kappa\left[\tfrac13(\divg\vect v)\unitT\right]
+\qquad\text{(قرارداد \lr{Deen})}
+\label{eq:const-deen}
+\end{equation}
+\begin{itemize}
+  \item $\mu$: ضریب تناسب تنش ویسکوز با نرخ کرنش برشی؛
+  \item $\kappa$: ضریب تناسب تنش ویسکوز با نرخ کرنش اتساعی (\lr{dilatational / expansion viscosity}).
+\end{itemize}
+
+\begin{supp}[این معادله در قرارداد \lr{Deen} است]
+رابطه‌ی \eqref{eq:const-deen} (مثل کتاب \lr{Deen}) علامت مثبت دارد. در قرارداد \lr{BSL} همین عبارت با علامت منفی ظاهر می‌شود؛ این تفاوت در بخش~\ref{sec:sign} توضیح داده شده است. چرا ضریب‌های $2$ و $3$؟
+\begin{itemize}
+  \item ضریب ۲ باعث می‌شود که در برش ساده، $\Gamma_{yx}=\frac12\,dv_x/dy$ و در نتیجه $2\mu\Gamma_{yx}=\mu\,dv_x/dy$؛ یعنی $\mu$ دقیقاً همان ویسکوزیته‌ی قانون نیوتن باشد.
+  \item ضریب ۳ باعث می‌شود که \emph{میانگین تنش نرمال ویسکوز}، $\tfrac13\operatorname{tr}\tens\tau$، دقیقاً برابر $\kappa\,\divg\vect v$ شود (بخش برشی ردش صفر است). پس $\kappa$ «مقاومت در برابر تغییر حجم» را مستقیم اندازه می‌گیرد.
+\end{itemize}
+\end{supp}
+
+با جایگذاری $\tens\Gamma$:
+\[
+\tens\tau=2\mu\left[\tfrac12\left(\nabla\vect v+(\nabla\vect v)\T\right)-\tfrac13(\divg\vect v)\unitT\right]+3\kappa\left[\tfrac13(\divg\vect v)\unitT\right]
+\]
+\begin{equation}
+\keyresult{\tens\tau=\pm\,\mu\left(\nabla\vect v+(\nabla\vect v)\T\right)\pm\left(\kappa-\tfrac23\mu\right)(\divg\vect v)\,\unitT}
+\qquad
+\begin{array}{l}
+\text{علامت بالا ($+$): قرارداد \lr{Deen}}\\
+\text{علامت پایین ($-$): قرارداد \lr{BSL}، یعنی \eqref{eq:newton-general}}
+\end{array}
+\label{eq:const-pm}
+\end{equation}
+این \key{فرم تعمیم‌یافته‌ی قانون ویسکوزیته‌ی نیوتن} است. هر دو جمله تانسور \emph{متقارن}اند؛ پس تانسور تنش ویسکوز یک تانسور متقارن است ($\tau_{ij}=\tau_{ji}$).
+
+\begin{itemize}
+  \item شرط وجود تنش ویسکوز در سیال، وجود گرادیان سرعت (به بیان دقیق‌تر، نرخ کرنش) است. در \emph{حرکت صلب} سیال نیروی ویسکوز وجود ندارد. مثلاً در چرخش صلب سیال حول یک محور $\tens\tau=0$ است، چون در چرخش محض اصلاً تغییر شکل، یعنی نرخ کرنش، نداریم.
+  \item برای سیالات \key{تراکم‌ناپذیر} جمله‌ی دوم صفر است، زیرا $\divg\vect v=0$. سیال تراکم‌ناپذیر را نمی‌توان تحت تنش نرمال به شکل متقارن منقبض یا منبسط کرد.
+  \item از نظریه‌ی جنبشی گازها می‌توان نشان داد که $\kappa$ برای گازهای تک‌اتمی رقیق صفر است. برای گازهای دیگر هم معمولاً همین فرض را می‌کنند و $\kappa=0$ می‌گیرند.
+  \item در پیوست \lr{B} کتاب \lr{BSL} فرم باز شده‌ی قانون ویسکوزیته‌ی نیوتن در دستگاه‌های مختصات مختلف آمده است.\footnote{\lr{BSL, App.~B.}}
+\end{itemize}
+
+\begin{supp}[ویسکوزیته‌ی اتساعی $\kappa$ کجا مهم است؟]
+$\kappa$ فقط وقتی اثر دارد که $\divg\vect v\neq0$ باشد، یعنی سیال واقعاً منبسط یا منقبض شود. در این درس تقریباً همیشه $\divg\vect v=0$ (تراکم‌ناپذیر) یا $\kappa\approx0$ است. موارد استثنا:
+\begin{itemize}
+  \item جذب و میرایی امواج صوتی در گازهای چنداتمی (مثل $\text{CO}_2$)؛
+  \item ساختار امواج ضربه‌ای؛
+  \item انبساط و تراکم بسیار سریع (مثلاً حباب‌های در حال فروریزش).
+\end{itemize}
+فرض $\kappa=0$ را \term{فرضیه‌ی استوکس}{Stokes' hypothesis} می‌نامند. با آن، $\tens\tau=-\mu[\nabla\vect v+(\nabla\vect v)\T]+\tfrac23\mu(\divg\vect v)\unitT$ (قرارداد \lr{BSL}).
+\end{supp}
+
+\begin{workedex}[چرخش صلب تنش ایجاد نمی‌کند]
+در چرخش صلب حول محور $z$ با سرعت زاویه‌ای $\omega$: $\vect v=\vect\omega\times\vect r=(-\omega y,\;\omega x,\;0)$.
+\[
+\nabla\vect v=\begin{pmatrix}\partial_xv_x&\partial_xv_y\\ \partial_yv_x&\partial_yv_y\end{pmatrix}
+=\begin{pmatrix}0&\omega\\-\omega&0\end{pmatrix}
+\quad\Longrightarrow\quad
+\nabla\vect v+(\nabla\vect v)\T=\tens 0,\qquad \divg\vect v=0 .
+\]
+پس $\tens\Gamma=\tens0$ و $\tens\tau=\tens0$. گرادیان سرعت صفر نیست، ولی \emph{کاملاً پادمتقارن} است: همه‌اش چرخش است و هیچ کرنشی ندارد. پس «شرط وجود تنش، گرادیان سرعت است» را باید دقیق‌تر خواند: شرط، وجود \emph{نرخ کرنش} ($\tens\Gamma\neq0$) است.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{قراردادهای علامت}
+\label{sec:sign}
+برای علامت قانون ویسکوزیته‌ی نیوتن دو قرارداد وجود دارد.\footnote{\lr{BSL, §1.2 (note at the end of the section).}} سطح $A$ با بردار عمود $\vect n$ را در نظر می‌گیریم که سمت $(+)$ و $(-)$ دارد (شکل~\ref{fig:signsurface}):
+\begin{itemize}
+  \item اگر $\tau_{yx}=-\mu\,\od{v_x}{y}$: $\vect\tau_n$ نیرویی است که \key{سیالِ سمت $(-)$ به سیالِ سمت $(+)$} از طریق سطح $A$ وارد می‌کند. (قرارداد \lr{BSL}؛ $\tens\tau$ شار مومنتوم است.)
+  \item اگر $\tau_{yx}=+\mu\,\od{v_x}{y}$: $\vect\tau_n$ نیرویی است که \key{سیالِ سمت $(+)$ به سیالِ سمت $(-)$} وارد می‌کند. (قرارداد \lr{Deen} و بیشتر کتاب‌های مکانیک سیالات؛ $\tens\tau$ تنش است.)
+\end{itemize}
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-sign-surface}
+  \caption{سطح $A$ با سمت‌های $(+)$ و $(-)$، بردار عمود $\vect n$ و بردار تنش $\vect\tau_n$.}
+  \label{fig:signsurface}
+\end{figure}
+هیچ‌کدام از دو قرارداد تفاوتی در میدان سرعت ایجاد نمی‌کند و تأثیری در استخراج معادلات حرکت و انرژی ندارد. فقط باید در هر مسئله یکی را انتخاب کرد و تا آخر به آن پایبند ماند.
+
+\begin{supp}[مقایسه‌ی دو قرارداد و یک قاعده‌ی عملی]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{0.97\linewidth}{>{\raggedleft\arraybackslash}p{2.6cm}XX}
+\toprule
+ & \lr{BSL} (این متن) & \lr{Deen} \\
+\midrule
+تنش کل & $\tens\pi=p\,\unitT+\tens\tau$\newline (شار مومنتوم) & $\tens\sigma=-p\,\unitT+\tens\tau_D$\newline (تنش)\\
+رابطه‌ی دو قرارداد & \multicolumn{2}{c}{$\tens\sigma=-\tens\pi,\qquad \tens\tau_D=-\tens\tau$}\\
+قانون نیوتن (۱بعدی) & $\tau_{yx}=-\mu\,dv_x/dy$ & $\tau_{yx}=+\mu\,dv_x/dy$\\
+معنای $\vect n\cdot(\ldots)$ & $\vect n\cdot\tens\pi$ = نیروی سمت $(-)$ بر سمت $(+)$ & $\vect n\cdot\tens\sigma$ = نیروی سمت $(+)$ بر سمت $(-)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{قاعده‌ی عملی (\lr{BSL}) برای نیروی سیال بر دیواره:}
+\begin{itemize}
+  \item اگر $\vect n$ \emph{از سیال به سمت دیواره} باشد (دیواره در سمت $+$):
+  \[\text{نیروی سیال بر واحد سطح دیواره}=+\vect n\cdot\tens\pi .\]
+  مثال: دیواره‌ی بیرونی لوله در $r=R$ با $\vect n=\uvec r$؛ نیروی محوری سیال بر دیواره $=+\tau_{rz}|_{R}$ (همان مثال فصل~\ref{ch:intro}).
+  \item اگر $\vect n$ \emph{از دیواره به سمت سیال} باشد (دیواره در سمت $-$)، $\vect n\cdot\tens\pi$ نیروی دیواره بر سیال است. طبق قانون سوم نیوتن:
+  \[\text{نیروی سیال بر واحد سطح دیواره}=-\vect n\cdot\tens\pi .\]
+  مثال: استوانه‌ی داخلی در جریان کوئت بین دو استوانه؛ نیروی سیال بر استوانه $=-\tau_{r\theta}|_{\kappa R}$ (فصل حل مسائل).
+\end{itemize}
+\textbf{کنترل سریع:} در مثال صفحه‌ها، صفحه‌ی متحرک باید سیال را \emph{جلو بکشد} و سیال باید صفحه‌ی ساکن را \emph{جلو بکشد}. اگر نتیجه خلاف این باشد، علامت اشتباه گرفته شده است.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{مکانیزم جابجایی انتقال مومنتوم}
+\label{sec:convective}
+در بخش~\ref{sec:stress-tensor} گفته شد که برای نشان دادن نیروهای مقیاس مولکولی، یک سطح مقطع فرضی در بسته‌ی سیال در نظر می‌گیریم. سپس می‌پرسیم اگر سیالِ یک طرف صفحه را برداریم، به جای آن چه نیروهایی باید وارد کنیم تا همان میدان جریان برقرار بماند. مشخص شد که یکی نیروی فشاری است و دیگری نیروی تنش ناشی از ویسکوزیته، که به فرم تعمیم‌یافته‌ی قانون ویسکوزیته‌ی نیوتن رسید.
+
+حال اگر در داخل سیال میدان جریان وجود داشته باشد، به واسطه‌ی \emph{جابجایی} خود سیال هم مومنتوم از داخل صفحه منتقل می‌شود (شکل~\ref{fig:convective}):
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch02-convective}
+  \caption{انتقال جابجایی مومنتوم: سیالی که با سرعت $\vect v$ از صفحه‌ی عمود بر $x$ می‌گذرد، مومنتوم $\rho\vect v$ خود را با خود می‌برد.}
+  \label{fig:convective}
+\end{figure}
+\begin{equation}
+\rho\vect v\vect v=\text{شار انتقال مومنتوم با مکانیزم جابجایی}=
+\begin{pmatrix}
+\rho v_xv_x&\rho v_xv_y&\rho v_xv_z\\
+\rho v_yv_x&\rho v_yv_y&\rho v_yv_z\\
+\rho v_zv_x&\rho v_zv_y&\rho v_zv_z
+\end{pmatrix}
+\label{eq:rhovv}
+\end{equation}
+$\vect v\vect v$ \term{ضرب دیادیک}{dyadic product} دو بردار است و نتیجه‌اش یک تانسور مرتبه‌ی دو است ($(\vect v\vect v)_{ij}=v_iv_j$). معنای فیزیکی: از واحد سطح عمود بر $x$ در واحد زمان حجم $v_x$ سیال می‌گذرد و هر واحد حجم، مومنتوم $\rho\vect v$ با خود دارد؛ پس شار مومنتوم از این سطح $\rho v_x\vect v$ است، یعنی سطر اول ماتریس.
+
+بنابراین \key{شار ترکیبی مومنتوم} به صورت زیر تعریف می‌شود:
+\begin{equation}
+\keyresult{\tens\phi=\tens\pi+\rho\vect v\vect v=\left(p\,\unitT+\tens\tau\right)+\rho\vect v\vect v}
+\label{eq:combined-flux}
+\end{equation}
+\[
+\underbrace{\tens\phi}_{\text{شار ترکیبی}}
+=\underbrace{\underbrace{p\,\unitT}_{\text{ترم فشاری}}+\underbrace{\tens\tau}_{\text{ترم تنش ویسکوز}}}_{\text{مولکولی}}
++\underbrace{\rho\vect v\vect v}_{\text{جابجایی}}
+\]
+برای نمونه:
+\[
+\phi_{xx}=p+\tau_{xx}+\rho v_xv_x\quad(\delta_{xx}=1),\qquad
+\phi_{xy}=0+\tau_{xy}+\rho v_xv_y\quad(\delta_{xy}=0).
+\]
+
+\begin{workedex}[شار مومنتوم جابجایی در مقطع یک لوله]
+در جریان آرام کاملاً توسعه‌یافته در لوله، $v_z=2\langle v\rangle\left(1-r^2/R^2\right)$. نرخ کل مومنتوم $z$ که با جابجایی از مقطع لوله می‌گذرد:
+\[
+\int_0^{2\pi}\!\!\int_0^R\phi^{\text{conv}}_{zz}\,r\,dr\,d\theta
+=\int_0^R\rho v_z^2\,2\pi r\,dr
+=8\pi\rho\langle v\rangle^2R^2\int_0^1(1-\xi^2)^2\xi\,d\xi
+=\frac43\,\rho\langle v\rangle^2\,\pi R^2 .
+\]
+اگر پروفایل سرعت تخت (\lr{plug}) بود، جواب $\rho\langle v\rangle^2\pi R^2$ می‌شد. ضریب $4/3$ همان \emph{ضریب تصحیح مومنتوم} است که در موازنه‌های ماکروسکوپیک مومنتوم ظاهر می‌شود.\bsl{7.2} پروفایل غیریکنواخت، مومنتوم بیشتری از دبی یکسان حمل می‌کند.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{موازنه‌ی پوسته‌ای}
+روش موازنه‌ی مومنتوم پوسته‌ای در فصل ۲ کتاب \lr{BSL} شرح داده شده است.\footnote{\lr{BSL, Ch.~2.}} ما در این درس برای مدل‌سازی از موازنه‌ی پوسته‌ای استفاده نمی‌کنیم، بلکه \emph{شکل کلی معادلات تغییر را ساده می‌کنیم} (فصل‌های بعد).
+
+\begin{supp}[موازنه‌ی پوسته‌ای در یک نگاه، و فرقش با روش این درس]
+\textbf{روش پوسته‌ای:}
+\begin{enumerate}
+  \item یک پوسته‌ی نازک (مثلاً به ضخامت $\Delta x$ یا $\Delta r$) هم‌راستا با جریان انتخاب می‌شود.
+  \item موازنه‌ی مومنتوم نوشته می‌شود: (ورودی $-$ خروجی) شار مولکولی و جابجایی، به علاوه‌ی نیروهای فشار و گرانش، برابر صفر (در حالت پایا).
+  \item معادله بر حجم پوسته تقسیم و حد $\Delta x\to0$ گرفته می‌شود: یک \lr{ODE} برای تنش، مثلاً $d\tau_{xz}/dx=\rho g\cos\beta$، به دست می‌آید.
+  \item از آن انتگرال گرفته و شرط مرزی تنش اعمال می‌شود.
+  \item قانون نیوتن جایگذاری و دوباره انتگرال گرفته می‌شود تا پروفایل سرعت به دست آید.
+\end{enumerate}
+\textbf{روش این درس:} معادلات کلی پیوستگی و حرکت (فصل بعد) را می‌نویسیم و با فرض‌های مسئله (پایا، یک‌بعدی، تراکم‌ناپذیر و…) جمله‌های صفر را خط می‌زنیم. به همان \lr{ODE} می‌رسیم، ولی بدون نیاز به ساختن پوسته‌ی مخصوص برای هر هندسه، و با این امکان که فرض‌ها را صریحاً کنترل کنیم. برای مسائل دوبعدی یا ناپایا، روش پوسته‌ای عملاً کار نمی‌کند ولی روش معادلات تغییر کار می‌کند.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:stress}]
+\begin{align*}
+&\text{قانون نیوتن (۱بعدی، \lr{BSL}):} && \tau_{yx}=-\mu\,\od{v_x}{y}\\
+&\text{تنش مولکولی کل:} && \tens\pi=p\,\unitT+\tens\tau,\qquad \vect\pi_n=\vect n\cdot\tens\pi\\
+&\text{قانون تعمیم‌یافته (\lr{BSL}):} && \tens\tau=-\mu\left[\nabla\vect v+(\nabla\vect v)\T\right]+\left(\tfrac23\mu-\kappa\right)(\divg\vect v)\unitT\\
+&\text{تراکم‌ناپذیر:} && \tens\tau=-\mu\left[\nabla\vect v+(\nabla\vect v)\T\right]\\
+&\text{تجزیه‌ی گرادیان سرعت:} && \nabla\vect v=\tens\Gamma+\tens\Omega\\
+& && \tens\Gamma=\tfrac12[\nabla\vect v+(\nabla\vect v)\T],\quad \tens\Omega=\tfrac12[\nabla\vect v-(\nabla\vect v)\T]\\
+&\text{نرخ کرنش در جهت } \vect p: && \frac{1}{|\Delta\vect r|}\frac{D|\Delta\vect r|}{Dt}=\vect p\cdot\tens\Gamma\cdot\vect p,\qquad \operatorname{tr}\tens\Gamma=\divg\vect v\\
+&\text{شار جابجایی:} && \rho\vect v\vect v,\qquad (\rho\vect v\vect v)_{ij}=\rho v_iv_j\\
+&\text{شار ترکیبی:} && \tens\phi=p\,\unitT+\tens\tau+\rho\vect v\vect v\\
+&\text{تبدیل به \lr{Deen}:} && \tens\sigma=-\tens\pi,\qquad\tens\tau_{\text{Deen}}=-\tens\tau_{\text{BSL}}
+\end{align*}
+\end{summary}

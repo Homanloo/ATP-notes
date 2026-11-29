@@ -1,0 +1,685 @@
+% =====================================================================
+%  Chapter 5 — Solving flow problems with the equations of change
+%  (BSL §3.6 Examples 3.6-1, 3.6-2, 3.6-3, 3.6-5; App. B; BSL §2.2–2.3)
+% =====================================================================
+% struck-out term with the reason written above it
+\providecommand{\solcancel}[2]{\overset{\textcolor{inkred}{\scriptscriptstyle #1}}{{\renewcommand{\CancelColor}{\color{inkred}}\cancel{#2}}}}
+
+\chapter{حل مسائل جریان با معادلات تغییر}
+\label{ch:solving}
+
+% ---------------------------------------------------------------------
+\section{رویکرد: ساده‌سازی معادلات کلی}
+\label{sec:solving-approach}
+رویکردی که از این به بعد برای به دست آوردن میدان جریان به کار می‌بریم، بر اساس \key{ساده‌سازی معادله‌ی حرکت} (و معادله‌ی پیوستگی) است و این ساده‌سازی بر مبنای \emph{فرضیات} مسئله انجام می‌شود.\footnote{\lr{BSL, §2.2, 2.3, 3.6 (Examples 3.6-1, 3.6-2, 3.6-3 and 3.6-5) and App.~B.}} این رویکرد در مقابل رویکرد \term{موازنه‌ی پوسته‌ای}{shell balance} قرار دارد. در رویکرد موازنه‌ی پوسته‌ای، بر مبنای یک سری فرضیات، معادله‌ی دیفرانسیل هر مسئله از ابتدا (روی پوسته‌ای مخصوص همان هندسه) نوشته می‌شود. منظور ما این است که \emph{معادله‌ی کلی حرکت} را بر مبنای فرضیات ساده می‌کنیم و بعد حل می‌کنیم. جوابی که به دست می‌آید فقط به شرطی معتبر است که میدان جریان واقعی با همین فرضیات سازگار باشد.
+
+\key{تعریف $h$:} فاصله از یک سطح مرجع، در \emph{خلاف} جهت $\vect g$. با آن، فشار اصلاح‌شده (فصل~\ref{ch:eqchange}) چنین است: $\Pm=p+\rho gh$.
+
+\begin{supp}[دستورالعمل گام‌به‌گام برای حل مسائل جریان]
+همه‌ی مثال‌های این فصل با یک الگو حل می‌شوند:
+\begin{enumerate}
+  \item \textbf{هندسه و مختصات.} دستگاهی انتخاب می‌شود که مرزها روی سطوح مختصاتی آن بیفتند (لوله: استوانه‌ای؛ کره: کروی). جهت محورها و $\vect g$ روی شکل مشخص و $h$ بر حسب مختصات نوشته می‌شود.
+  \item \textbf{فرضیات شماره‌دار.} پایا؟ کدام مولفه‌های سرعت صفرند؟ سرعت تابع کدام متغیرهاست (تقارن، طول یا عرض بسیار زیاد)؟ $\rho$ و $\mu$ ثابت‌اند؟ جریان خزشی است؟
+  \item \textbf{پیوستگی.} معمولاً اولین نتیجه را می‌دهد؛ مثلاً $\partial v_z/\partial z=0$ (جریان کاملاً توسعه‌یافته) یا $\partial v_\theta/\partial\theta=0$.
+  \item \textbf{فرم معادله‌ی حرکت.} اگر $\mu$ ثابت است و همه‌ی مرزها جامدند، فرم \emph{ناویر–استوکس} با $\Pm$ ساده‌ترین است.\footnote{\lr{BSL, Table B.6.}} اگر شرط مرزی \emph{تنش} لازم است (سطح آزاد، فصل مشترک سیال–سیال) یا $\mu$ ثابت نیست، فرم \emph{تنشی} به کار می‌رود و تنش‌ها از جدول \lr{B.1} خوانده می‌شوند.\footnote{\lr{BSL, Tables B.5 and B.1.}}
+  \item \textbf{خط زدن جمله‌ها، با دلیل.} هر سه مولفه به طور کامل نوشته و هر جمله‌ی حذف‌شده با دلیلش علامت زده می‌شود (مثلاً «\lr{st}» برای پایا، «$v_r=0$»، «$v_z(r)$»). مولفه‌هایی که فقط $\partial\Pm/\partial(\cdot)=0$ می‌دهند نباید کنار گذاشته شوند: نشان می‌دهند $\Pm$ تابع چه متغیری \emph{نیست}.
+  \item \textbf{جداسازی و انتگرال.} وقتی «تابعی از $z$ = تابعی از $r$» شد، هر دو طرف ثابت‌اند (کادر بخش~\ref{sec:ex-tube}). انتگرال‌گیری پوسته‌پوسته انجام می‌شود؛ قبل از انتگرال‌گیری، مشتق‌ها باز نمی‌شوند.
+  \item \textbf{شرایط مرزی.} عدم لغزش روی جامد؛ پیوستگی تنش روی سطح آزاد؛ محدود بودن جواب در $r=0$ یا $r\to\infty$؛ تناوب در $\theta$ یا $\phi$؛ و یک مقدار معلوم فشار.
+  \item \textbf{کمیت‌های مشتق‌شده.} دبی $Q=\int v\,dA$، سرعت متوسط $\langle v\rangle=Q/A$، تنش روی دیواره (با علامت درست، فصل~\ref{ch:stress})، نیرو یا گشتاور کل.
+  \item \textbf{بازبینی.} فرض آرام بودن ($\Rey$)، پایداری جریان و ابعاد جواب کنترل می‌شود.
+\end{enumerate}
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{مثال ۱: جریان در لوله‌ی قائم (هاگن–پوازی)}
+\label{sec:ex-tube}
+لوله‌ی قائم شکل~\ref{fig:vtube} را در نظر می‌گیریم که شعاع آن $R$ و طولش $L$ است. فشار در ابتدای لوله ($z=0$) برابر $P_0$ و در انتهای آن ($z=L$) برابر $P_L$ است. محور $z$ رو به پایین (هم‌جهت با $\vect g$) و $h$ رو به بالا است؛ پس $h=-z$. مولفه‌ی $z$ سرعت فقط به $r$ و $z$ وابسته است (تابعیت $\theta$ ندارد). فرضیات:
+\[
+(1)\ v_r=0,\qquad (2)\ v_\theta=0,\qquad (3)\ \vect v=\uvec z\,v_z(r,z),\qquad (4)\ \text{پایا (\lr{st})},\qquad (5)\ \rho,\mu=\cte
+\]
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-vertical-tube}
+  \caption{لوله‌ی قائم: $z$ رو به پایین، $h$ رو به بالا. پروفایل سهموی آبی حاصل همین مثال است.}
+  \label{fig:vtube}
+\end{figure}
+
+معادلات تغییر (حرکت، حرارت و جرم) در دستگاه‌های مختصات مختلف در پیوست \lr{B} کتاب \lr{BSL} آمده‌اند.\footnote{\lr{BSL, App.~B.}} برای حل مسئله از ساده‌سازی معادله‌ی پیوستگی شروع می‌کنیم:
+\begin{equation}
+\solcancel{\mathrm{st}}{\pd{\rho}{t}}+\frac1r\pd{}{r}(\rho r\solcancel{0}{v_r})+\frac1r\pd{}{\theta}(\rho\solcancel{0}{v_\theta})+\pd{}{z}(\rho v_z)=0
+\;\Longrightarrow\;\pd{v_z}{z}=0
+\;\xrightarrow{\ (3)\ }\;v_z=v_z(r)
+\label{eq:tube-cont}
+\end{equation}
+
+\textbf{معادله‌ی حرکت.} بهتر است از معادله‌ی حرکتی استفاده کنیم که بر حسب \emph{سرعت} نوشته شده، چون شرایط مرزی این مسئله از نوع سیال–جامد است و در فصل مشترک سیال–جامد فقط به شرایط مرزی بر حسب سرعت نیاز داریم. چون $\mu$ را ثابت گرفتیم، باید معادله‌ی ناویر–استوکس را در مختصات استوانه‌ای ساده کنیم. مولفه‌ی $r$:
+\begin{multline*}
+\rho\Big(\solcancel{\mathrm{st}}{\pd{v_r}{t}}+\solcancel{v_r=0}{v_r\pd{v_r}{r}}+\solcancel{v_r=0}{\frac{v_\theta}{r}\pd{v_r}{\theta}}+\solcancel{v_r=0}{v_z\pd{v_r}{z}}-\solcancel{v_\theta=0}{\frac{v_\theta^2}{r}}\Big)
+=-\pd{p}{r}\\
++\mu\Big[\solcancel{v_r=0}{\pd{}{r}\Big(\frac1r\pd{}{r}(rv_r)\Big)}+\solcancel{v_r=0}{\frac1{r^2}\pdd{v_r}{\theta}}+\solcancel{v_r=0}{\pdd{v_r}{z}}-\solcancel{v_\theta=0}{\frac2{r^2}\pd{v_\theta}{\theta}}\Big]+\rho g_r
+\;\Longrightarrow\;-\pd{\Pm}{r}=0
+\end{multline*}
+که در آن $p$ \emph{فشار ترمودینامیکی} و $\Pm=p+\rho gh$ \emph{فشار اصلاح‌شده} است ($-\nabla p+\rho\vect g=-\nabla\Pm$).
+
+وقتی همه‌ی مرزها سطوح جامدند (فصل مشترک سیال–سیال نداریم)، می‌توانیم مسئله را بر حسب فشار اصلاح‌شده بنویسیم و صرفاً بر حسب $\Pm$ حل کنیم؛ نیازی به فشار ترمودینامیکی نداریم. ولی اگر فصل مشترک سیال–سیال وجود داشته باشد، فشار ترمودینامیکی (در شرط مرزی تنش نرمال) ظاهر می‌شود. در کتاب \lr{BSL} معادلات همواره بر حسب فشار ترمودینامیکی نوشته شده‌اند.\footnote{\lr{BSL, Tables B.5 and B.6.}} اگر بخواهیم آن‌ها را بر حسب فشار اصلاح‌شده بنویسیم، باید جمله‌ی $\rho g_i$ حذف شود و به جای $\partial p/\partial x_i$، جمله‌ی $\partial\Pm/\partial x_i$ قرار گیرد.
+
+مولفه‌ی $\theta$ (بر حسب فشار اصلاح‌شده):
+\begin{multline*}
+\rho\Big(\solcancel{\mathrm{st}}{\pd{v_\theta}{t}}+\solcancel{v_\theta=0}{v_r\pd{v_\theta}{r}}+\solcancel{v_\theta=0}{\frac{v_\theta}{r}\pd{v_\theta}{\theta}}+\solcancel{v_\theta=0}{v_z\pd{v_\theta}{z}}+\solcancel{v_\theta=0}{\frac{v_rv_\theta}{r}}\Big)
+=-\frac1r\pd{p}{\theta}\\
++\mu\Big[\solcancel{v_\theta=0}{\pd{}{r}\Big(\frac1r\pd{}{r}(rv_\theta)\Big)}+\solcancel{v_\theta=0}{\frac1{r^2}\pdd{v_\theta}{\theta}}+\solcancel{v_\theta=0}{\pdd{v_\theta}{z}}+\solcancel{v_r=0}{\frac2{r^2}\pd{v_r}{\theta}}\Big]+\rho g_\theta
+\;\Longrightarrow\;-\frac1r\pd{\Pm}{\theta}=0
+\end{multline*}
+و مولفه‌ی $z$:
+\begin{multline*}
+\rho\Big(\solcancel{\mathrm{st}}{\pd{v_z}{t}}+\solcancel{v_r=0}{v_r\pd{v_z}{r}}+\solcancel{v_\theta=0}{\frac{v_\theta}{r}\pd{v_z}{\theta}}+\solcancel{v_z(r)}{v_z\pd{v_z}{z}}\Big)
+=-\pd{p}{z}\\
++\mu\Big[\frac1r\pd{}{r}\Big(r\pd{v_z}{r}\Big)+\solcancel{v_z(r)}{\frac1{r^2}\pdd{v_z}{\theta}}+\solcancel{v_z(r)}{\pdd{v_z}{z}}\Big]+\rho g_z
+\end{multline*}
+با کنار هم گذاشتن سه مولفه:
+\[
+\left.\begin{aligned}
+-\pd{\Pm}{r}&=0\\[-2pt]
+-\frac1r\pd{\Pm}{\theta}&=0
+\end{aligned}\right\}\Longrightarrow\Pm=\Pm(z),
+\qquad\qquad
+-\pd{\Pm}{z}+\mu\frac1r\pd{}{r}\Big(r\pd{v_z}{r}\Big)=0
+\]
+\begin{equation}
+\xrightarrow[\;v_z=v_z(r)\;]{\;\Pm=\Pm(z)\;}\quad
+\underbrace{\od{\Pm}{z}}_{\text{تابع $z$}}=\underbrace{\mu\frac1r\od{}{r}\Big(r\od{v_z}{r}\Big)}_{\text{تابع $r$}}=\underbrace{C_0}_{\text{عدد ثابت}}
+\label{eq:tube-sep}
+\end{equation}
+\[
+\od{\Pm}{z}=C_0\;\Longrightarrow\;\Pm=C_0z+C_1\;\Longrightarrow\;
+\Pm=\Pm_0+\underbrace{(P_L-P_0-\rho gL)}_{\Pm_L-\Pm_0}\frac zL
+\]
+یعنی این ثابت هم (با شرایط مرزی پایین) به دست می‌آید: $C_0=(\Pm_L-\Pm_0)/L$.
+
+حالا معادله‌ی سرعت را انتگرال می‌گیریم:
+\[
+\mu\frac1r\od{}{r}\Big(r\od{v_z}{r}\Big)=C_0
+\;\Rightarrow\;
+r\od{v_z}{r}=\frac{C_0}{2\mu}r^2+C_2
+\;\Rightarrow\;
+v_z=\frac{C_0}{4\mu}r^2+C_2\ln r+C_3 .
+\]
+شرایط مرزی:
+\begin{align*}
+&\mathrm{BC1}:\quad z=0: && P=P_0\ \Rightarrow\ \Pm=\Pm_0=P_0\\
+&\mathrm{BC2}:\quad z=L: && \Pm=\Pm_L=P_L-\rho gL\\
+&\mathrm{BC3}:\quad r=R: && v_z=0\quad\text{(عدم لغزش)}\\
+&\mathrm{BC4}:\quad r=0: && v_z=\text{محدود (\lr{finite})}
+\end{align*}
+با حل کردن، پروفایل سهموی (رابطه‌ی هاگن–پوازی) به دست می‌آید:
+\begin{gather*}
+\mathrm{BC1}\Rightarrow C_1=\Pm_0,\qquad
+\mathrm{BC2}\Rightarrow P_L-\rho gL=C_0L+\Pm_0\Rightarrow C_0=\frac{P_L-P_0-\rho gL}{L},\\
+\mathrm{BC4}\Rightarrow C_2=0,\qquad
+\mathrm{BC3}\Rightarrow 0=\frac{C_0R^2}{4\mu}+C_3\Rightarrow C_3=-\frac{C_0R^2}{4\mu}.
+\end{gather*}
+در نتیجه:
+\begin{equation}
+v_z=\frac{C_0}{4\mu}\left(r^2-R^2\right)
+=\frac{P_L-P_0-\rho gL}{4\mu L}\left(r^2-R^2\right)
+=\keyresult{\frac{(\Pm_0-\Pm_L)R^2}{4\mu L}\left[1-\Big(\frac rR\Big)^2\right]}
+\label{eq:hagen}
+\end{equation}
+
+حسن استفاده از فشار اصلاح‌شده این است که جواب \key{مستقل از جهت شتاب ثقل} نوشته می‌شود. رابطه‌ی \eqref{eq:hagen} برای لوله‌ی افقی، مایل یا قائم یکسان است؛ فقط تعریف $h$ (و در نتیجه $\Pm$) فرق می‌کند.
+
+\begin{supp}[سه استدلال پرکاربرد: «تابع $z$ = تابع $r$»، «محدود در $r=0$» و «تناوب»]
+\textbf{۱. چرا دو طرف \eqref{eq:tube-sep} ثابت‌اند؟} سمت چپ فقط به $z$ و سمت راست فقط به $r$ وابسته است و تساوی باید برای \emph{همه‌ی} زوج‌های $(r,z)$ برقرار باشد. اگر $r$ ثابت بماند و $z$ تغییر کند، سمت راست عوض نمی‌شود، پس سمت چپ هم نباید عوض شود. یعنی $d\Pm/dz$ ثابت است و در نتیجه سمت راست هم. این همان منطق «جداسازی متغیرها» است.
+
+\textbf{۲. چرا شرط «محدود در $r=0$»، جمله‌ی $\ln r$ را حذف می‌کند؟} وقتی $r\to0$، $\ln r\to-\infty$. اگر $C_2\neq0$ باشد، سرعت روی محور لوله بی‌نهایت می‌شود و تنش $\tau_{rz}=-\mu C_2/r+\dots$ هم واگرا می‌شود؛ هیچ‌کدام فیزیکی نیست. پس $C_2=0$. همین شرط را می‌توان به صورت تقارن هم نوشت: $dv_z/dr=0$ در $r=0$. اما اگر محور جزو ناحیه‌ی جریان نباشد (جریان در فضای حلقوی بین دو لوله\bsl{2.4})، $\ln r$ باقی می‌ماند و دو شرط عدم لغزش روی دو دیواره دو ثابت را تعیین می‌کنند. به طور مشابه، در ناحیه‌ای که تا $r\to\infty$ ادامه دارد، جمله‌هایی که با $r$ رشد می‌کنند حذف می‌شوند (مثال ۴).
+
+\textbf{۳. چرا تناوب، وابستگی خطی $\Pm$ به $\theta$ را حذف می‌کند؟} نقطه‌ی $(r,\theta)$ و نقطه‌ی $(r,\theta+2\pi)$ یک نقطه‌ی فیزیکی‌اند و فشار در یک نقطه فقط یک مقدار دارد. اگر $\Pm=\theta f(r)+\dots$ باشد، با یک دور چرخیدن فشار به اندازه‌ی $2\pi f$ پرش می‌کند؛ پس $f=0$ (مثال‌های ۳ و ۴). این استدلال فقط برای حلقه‌ی \emph{کامل} معتبر است. در یک کانال خمیده که با دو دیواره در $\theta=0$ و $\theta=\theta_0$ بسته شده، گرادیان فشار در جهت $\theta$ مجاز است و اتفاقاً عامل جریان است.
+\end{supp}
+
+\begin{workedex}[کمیت‌های مشتق‌شده‌ی جریان در لوله و کنترل با فصل ۱]
+\textbf{فرمول‌ها.} از \eqref{eq:hagen}، با $\Delta\Pm\equiv\Pm_0-\Pm_L$:
+\begin{align*}
+v_{\max}&=\frac{\Delta\Pm\,R^2}{4\mu L},\qquad
+Q=\int_0^R v_z\,2\pi r\,dr=\frac{\pi\,\Delta\Pm\,R^4}{8\mu L},\qquad
+\langle v\rangle=\frac{Q}{\pi R^2}=\frac{v_{\max}}{2},\\
+\tau_{rz}&=-\mu\od{v_z}{r}=\frac{\Delta\Pm}{2L}\,r,\qquad
+\tau_w=\tau_{rz}\big|_{R}=\frac{\Delta\Pm\,R}{2L},\\
+F_z&=\tau_w\,(2\pi RL)=\Delta\Pm\,\pi R^2=(P_0-P_L)\pi R^2+\rho g\pi R^2L .
+\end{align*}
+نیروی سیال بر دیواره در جهت $+z$ (جهت جریان) است. برای لوله‌ی افقی ($\rho gL$ حذف می‌شود) دقیقاً $F_z=(P_1-P_2)\pi R^2$ مثال فصل~\ref{ch:intro} به دست می‌آید. در لوله‌ی قائم، دیواره علاوه بر نیروی فشار، \emph{وزن} سیال درون لوله را هم تحمل می‌کند.
+
+\textbf{عدد.} آب ($\mu=10^{-3}\ \text{Pa·s}$، $\rho=1000\ \text{kg/m}^3$) در لوله‌ی قائمی به شعاع $R=0.5\ \text{mm}$ و طول $L=0.5\ \text{m}$ که دو سرش باز است ($P_0=P_L=p_{\text{atm}}$) فقط با وزن خودش پایین می‌آید. با وجود اینکه اختلاف فشار ترمودینامیکی صفر است، $\Delta\Pm=\rho gL$ است و جریان داریم:
+\begin{gather*}
+\langle v\rangle=\frac{\rho gR^2}{8\mu}=\frac{1000(9.81)(0.5\times10^{-3})^2}{8\times10^{-3}}=0.307\ \text{m/s},\\
+Q=\pi R^2\langle v\rangle=2.41\times10^{-7}\ \text{m}^3\text{/s}\approx14.4\ \text{mL/min}.
+\end{gather*}
+کنترل فرض‌ها: $\Rey=\rho\langle v\rangle(2R)/\mu=307<2100$ (آرام) و طول ورودی $L_e\approx0.035\,(2R)\Rey\approx1.1\ \text{cm}\ll L$\bsl{2.3}؛ پس فرض کاملاً توسعه‌یافته بودن موجه است. تنش دیواره $\tau_w=\rho gR/2=2.45\ \text{Pa}$ و نیروی کل
+\[
+F_z=\tau_w(2\pi RL)=3.85\times10^{-3}\ \text{N}=\rho g\,\pi R^2L=\text{وزن آب داخل لوله}.
+\]
+\textbf{نکته:} اگر $P_0-P_L=-\rho gL$ بود (فشار پایین به اندازه‌ی ستون هیدرواستاتیک بیشتر)، $\Delta\Pm=0$ و آب ساکن می‌ماند؛ آنچه جریان را می‌راند $\Delta\Pm$ است، نه $\Delta p$.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{مثال ۲: فیلم ریزان روی سطح شیب‌دار}
+\label{sec:ex-film}
+جریان شکل~\ref{fig:film} را در نظر می‌گیریم: فیلم مایعی به ضخامت $\delta$ روی صفحه‌ای که با راستای قائم زاویه‌ی $\beta$ می‌سازد به پایین می‌ریزد. در جهت $y$ (عمود بر صفحه‌ی شکل) سطح شیب‌دار بسیار عریض است و تغییرات در جهت $y$ نداریم. محور $x$ از سطح آزاد به داخل فیلم و محور $z$ در جهت جریان است. فرضیات:
+\[
+(1)\ \text{پایا (\lr{st})},\qquad (2)\ v_x=v_y=0,\qquad (3)\ v_z=v_z(x,z),\qquad (4)\ \text{سیال تراکم‌ناپذیر } (\rho=\cte)
+\]
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-film-incline}
+  \caption{فیلم ریزان روی صفحه‌ی شیب‌دار. $\beta$ زاویه‌ی صفحه با راستای قائم است. پروفایل سهموی آبی حاصل همین مثال است.}
+  \label{fig:film}
+\end{figure}
+
+\[
+\text{معادله‌ی پیوستگی در مختصات کارتزین}\;\xrightarrow{\ \text{ساده‌سازی}\ }\;\pd{v_z}{z}=0\;\Longrightarrow\;v_z=v_z(x)
+\]
+
+چون بالای فیلم ریزان، سیال هوا وجود دارد، فصل مشترک سیال–سیال (هوا/آب) داریم و باید در فصل مشترک
+از شرایط مرزی \emph{تنش} استفاده کنیم. بنابراین بهتر است از \key{معادله‌ی حرکت بر حسب تنش} استفاده شود. ابتدا به جدول \lr{B.1} پیوست \lr{B} مراجعه می‌کنیم\footnote{\lr{BSL, Table B.1.}} تا ببینیم کدام تنش‌ها وجود دارند:
+\begin{align*}
+&\rho=\cte\Rightarrow\divg\vect v=0;\ \ \pd{v_x}{x}=0,\ \pd{v_y}{y}=0,\ \pd{v_z}{z}=0 &&\Longrightarrow\ \tau_{xx}=\tau_{yy}=\tau_{zz}=0\\
+&\pd{v_y}{x}=0,\ \pd{v_x}{y}=0 &&\Longrightarrow\ \tau_{xy}=\tau_{yx}=0\\
+&\pd{v_z}{y}=0,\ \pd{v_y}{z}=0 &&\Longrightarrow\ \tau_{yz}=\tau_{zy}=0\\
+&\pd{v_x}{z}=0 &&\Longrightarrow\ \tau_{zx}=\tau_{xz}=-\mu\pd{v_z}{x}\overset{v_z(x)}{=}-\mu\od{v_z}{x}
+\end{align*}
+
+یکی از ویژگی‌های تانسور نرخ کرنش این است که متقارن است؛ به همین خاطر تانسور تنش ویسکوز هم که از آن به دست آمد متقارن است و $\tau_{xz}=\tau_{zx}$. بر مبنای همین (اینکه فقط بخش متقارن گرادیان سرعت در تنش نقش دارد)، در حرکت‌های صلب تغییر شکل، و در نتیجه تنش ویسکوز، وجود ندارد.
+
+ساده‌سازی معادله‌ی حرکت (بر حسب تنش و $\Pm$).\footnote{\lr{BSL, Table B.5.}} مولفه‌ی $z$:
+\[
+\rho\Big(\solcancel{\mathrm{st}}{\pd{v_z}{t}}+\solcancel{v_x=0}{v_x\pd{v_z}{x}}+\solcancel{v_y=0}{v_y\pd{v_z}{y}}+\solcancel{v_z(x)}{v_z\pd{v_z}{z}}\Big)
+=-\pd{\Pm}{z}-\Big(\pd{\tau_{xz}}{x}+\solcancel{0}{\pd{\tau_{yz}}{y}}+\solcancel{0}{\pd{\tau_{zz}}{z}}\Big)
+\]
+و در مولفه‌های $x$ و $y$ همه‌ی جمله‌ها به جز گرادیان $\Pm$ صفرند ($\partial\tau_{zx}/\partial z=0$ چون $\tau_{zx}$ فقط تابع $x$ است). در نتیجه:
+\[
+\begin{cases}
+x\text{-comp:}\quad -\pd{\Pm}{x}=0\\[4pt]
+y\text{-comp:}\quad -\pd{\Pm}{y}=0
+\end{cases}
+\!\!\Longrightarrow\ \Pm=\Pm(z)
+\]
+\begin{equation}
+z\text{-comp:}\quad -\pd{\Pm}{z}-\od{\tau_{xz}}{x}=0
+\;\xrightarrow{\ \Pm(z)\ }\;
+\underbrace{\od{\Pm}{z}}_{\text{تابع $z$}}=\underbrace{-\od{\tau_{xz}}{x}}_{\text{تابع $x$}}=C_1
+\label{eq:film-sep}
+\end{equation}
+\[
+\od{\Pm}{z}=C_1\;\Longrightarrow\;\Pm(z)=C_1z+C_2
+\]
+حال شرایط مرزی را برای به دست آوردن ثابت‌ها چگونه بنویسیم؟ \textbf{توجه:} به دلیل وجود سطح آزاد، $\partial p/\partial z=0$ (فشار \emph{ترمودینامیکی}؛ کادر انتهای این بخش).
+
+اگر بخواهیم از این فرض استفاده کنیم که تنش‌های مولکولی در فصل مشترک سیال–سیال پیوسته‌اند (فصل~\ref{ch:bc})، حاصل برای این مسئله چه خواهد شد؟ می‌دانیم اگر از کشش سطحی صرف نظر کنیم، هم تنش‌های نرمال و هم تنش‌های مماسی پیوستگی دارند. برای تنش نرمال:
+\[
+\solcancel{\text{هوا در جهت $x$ ساکن}}{\tau_{xx}\big|_{\text{هوا}}}+p_{\text{هوا}}=\solcancel{v_x=0}{\tau_{xx}\big|_{\text{آب}}}+p_{\text{آب}}
+\;\Longrightarrow\;
+p_{\text{آب}}=p_{\text{هوا}}\qquad\text{(فشار آب در فصل مشترک)}
+\]
+اگر فرض کنیم در فاز گاز (هوا) در تمام نقاط $p=p_{\text{atm}}$ است و از هد هیدرواستاتیکی آن صرف نظر کنیم، یعنی $p_a=p_b$ (شکل~\ref{fig:filmif}الف)، روی فصل مشترک فشار برابر فشار اتمسفری است:
+\begin{equation}
+x=0:\qquad p\big|_{\text{مایع}}=p\big|_{\text{گاز}}=p_{\text{atm}}\qquad\text{(I)}
+\label{eq:film-I}
+\end{equation}
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-film-interface}
+  \caption{(الف) نقطه‌ی $a$ درون هوا و نقطه‌ی $b$ روی فصل مشترک گاز–مایع؛ (ب) محورهای مختصات در فصل مشترک: $h$ در خلاف جهت $\vect g$ و $\beta$ زاویه‌ی بین محور $z$ و راستای قائم.}
+  \label{fig:filmif}
+\end{figure}
+
+در دستگاه مختصات شکل~\ref{fig:filmif}(ب)، هم $z$ و هم $x$ مولفه‌ی قائم دارند ($\vect g\cdot\uvec z=g\cos\beta$ و $\vect g\cdot\uvec x=g\sin\beta$)؛ پس ارتفاع (با مبدأ $h=0$ در $x=z=0$) و فشار اصلاح‌شده روی فصل مشترک چنین‌اند:
+\begin{equation}
+h=-(x\sin\beta+z\cos\beta)\;\xrightarrow{\ x=0\ }\;h=-z\cos\beta
+\;\Longrightarrow\;
+\Pm\big|_{x=0}=p-\rho gz\cos\beta\qquad\text{(II)}
+\label{eq:film-II}
+\end{equation}
+\[
+\xrightarrow{\ \text{(I)},\ \text{(II)}\ }\quad\text{روی فصل مشترک:}\quad
+\Pm=p_{\text{atm}}-\rho gz\cos\beta=C_1z+C_2
+\;\Longrightarrow\;
+\begin{cases}C_1=-\rho g\cos\beta\\ C_2=p_{\text{atm}}\end{cases}
+\]
+شرط (I) می‌گوید روی فصل مشترک، فشار فاز گاز با فشار فاز مایع برابر است، صرف نظر از اینکه در کدام نقطه از فصل مشترک باشیم. فرض ما این بود که فشار فاز گاز مستقل از $x$ و $z$ و همه جا $p_{\text{atm}}$ است. بنابراین شرط پیوستگی تنش روی فصل مشترک منجر به این شد که فشار فاز مایع هم در تمام نقاط فصل مشترک با فشار فاز گاز برابر باشد. توجه شود که از وزن ستون گاز (هوا) صرف نظر شد.
+
+از مولفه‌ی $z$ در \eqref{eq:film-sep}، با شرط پیوستگی تنش مماسی در سطح آزاد:
+\begin{gather*}
+-\od{\tau_{xz}}{x}=-\rho g\cos\beta\;\Longrightarrow\;\tau_{xz}=+\rho gx\cos\beta+C_3\\
+\mathrm{BC}:\quad x=0:\ \tau_{xz}=0\;\Longrightarrow\;C_3=0\;\Longrightarrow\;\tau_{xz}=\rho gx\cos\beta
+\end{gather*}
+
+\[
+\tau_{xz}=-\mu\od{v_z}{x}=\rho gx\cos\beta\;\Longrightarrow\;v_z=-\frac{\rho g\cos\beta}{2\mu}x^2+C_4
+\]
+با شرط عدم لغزش روی صفحه:
+\[
+x=\delta:\ v_z=0\;\Longrightarrow\;C_4=\frac{\rho g\cos\beta\,\delta^2}{2\mu}
+\]
+\begin{equation}
+\Longrightarrow\quad
+v_z=-\frac{\rho g\cos\beta}{2\mu}\left(x^2-\delta^2\right)=\keyresult{\frac{\rho g\delta^2\cos\beta}{2\mu}\left[1-\Big(\frac x\delta\Big)^2\right]}
+\label{eq:film-v}
+\end{equation}
+توجه شود که در اینجا از تنشی که فاز گاز به فاز مایع وارد می‌کند، در مقایسه با تنش‌های موجود در فاز مایع، صرف نظر شد؛ به همین خاطر در $x=0$ شرط $\tau_{xz}=0$ منظور شد. اما اگر هدف ما به دست آوردن میدان جریان در فاز گاز بود، دیگر نمی‌توانستیم چنین فرضی بکنیم، چون تنشی که مایع به گاز وارد می‌کند قابل ملاحظه است.
+
+\begin{supp}[فشار واقعی درون فیلم، و چرا تنش هوا ناچیز است]
+\textbf{فشار درون فیلم.} مولفه‌ی $x$ معادله‌ی حرکت بر حسب $p$ چنین است: $0=-\partial p/\partial x+\rho g\sin\beta$. با شرط (I):
+\[
+p(x)=p_{\text{atm}}+\rho g\,x\sin\beta,\qquad
+\Pm=p-\rho g(x\sin\beta+z\cos\beta)=p_{\text{atm}}-\rho gz\cos\beta .
+\]
+پس فشار ترمودینامیکی در عرض فیلم \emph{هیدرواستاتیک} است و در طول جریان ثابت می‌ماند ($\partial p/\partial z=0$). روی دیواره‌ی قائم ($\beta=0$) فشار همه جا $p_{\text{atm}}$ است. جریان را گرادیان فشار نمی‌راند، بلکه مولفه‌ی وزن در جهت $z$ می‌راند؛ $\Pm$ این را خودکار در نظر می‌گیرد ($-d\Pm/dz=\rho g\cos\beta$).
+
+\textbf{تنش مماسی در سطح آزاد.} هوای مجاور سطح با سرعتی از مرتبه‌ی $v_{\max}$ کشیده می‌شود و در لایه‌ای به ضخامت $\delta_a$ (معمولاً بسیار بیشتر از $\delta$) به سکون می‌رسد. پس تنش هوا بر سطح از مرتبه‌ی $\mu_{\text{هوا}}v_{\max}/\delta_a$ است. تنش مشخصه‌ی مایع، یعنی تنش دیواره، $\rho g\delta\cos\beta=2\mu_{\text{آب}}v_{\max}/\delta$ است. نسبت این دو:
+\[
+\frac{\tau_{\text{هوا}}}{\tau_w}\sim\frac{\mu_{\text{هوا}}}{2\mu_{\text{آب}}}\cdot\frac{\delta}{\delta_a}\lesssim\frac{1.8\times10^{-5}}{2\times10^{-3}}\approx0.01 .
+\]
+پس $\tau_{xz}(0)\approx0$ تقریب بسیار خوبی است. برای حل جریان \emph{هوا} قضیه برعکس است: برای هوا سطح مایع مثل دیواره‌ای است که با سرعت $v_{\max}$ حرکت می‌کند. شرط مناسب آنجا پیوستگی \emph{سرعت} است و تنش هوا صفر نیست.
+\end{supp}
+
+\begin{workedex}[دبی، سرعت متوسط و ضخامت فیلم]
+\textbf{فرمول‌ها.}\footnote{\lr{BSL, §2.2, Eqs.~2.2-19 to 2.2-23.}} برای عرض $W$ و طول $L$ از \eqref{eq:film-v}:
+\begin{gather*}
+v_{\max}=\frac{\rho g\delta^2\cos\beta}{2\mu},\qquad
+\frac QW=\int_0^\delta v_z\,dx=\frac{\rho g\delta^3\cos\beta}{3\mu},\\
+\langle v\rangle=\frac{Q}{W\delta}=\frac{\rho g\delta^2\cos\beta}{3\mu}=\frac23v_{\max},\qquad
+\delta=\left(\frac{3\mu\,(Q/W)}{\rho g\cos\beta}\right)^{1/3}
+\end{gather*}
+و نیروی سیال بر صفحه $F_z=\tau_{xz}|_{x=\delta}\,LW=\rho g\delta LW\cos\beta$، یعنی مولفه‌ی وزن فیلم در جهت جریان.
+
+\textbf{عدد.} آب ($\mu=10^{-3}\ \text{Pa·s}$، $\rho=1000\ \text{kg/m}^3$) با دبی $Q/W=4\times10^{-6}\ \text{m}^2/\text{s}$ (یعنی $0.24$ لیتر در دقیقه به ازای هر متر عرض) روی یک دیواره‌ی قائم ($\beta=0$) می‌ریزد:
+\begin{gather*}
+\delta=\left(\frac{3(10^{-3})(4\times10^{-6})}{1000(9.81)(1)}\right)^{1/3}=1.07\times10^{-4}\ \text{m}\approx0.11\ \text{mm},\\
+\langle v\rangle=\frac{Q/W}{\delta}=0.037\ \text{m/s},\qquad v_{\max}=\tfrac32\langle v\rangle=0.056\ \text{m/s}.
+\end{gather*}
+عدد رینولدز فیلم $\Rey=4\delta\langle v\rangle\rho/\mu=4(Q/W)\rho/\mu=16<20$ است؛ پس جریان آرام و تقریباً بدون موج است و تحلیل بالا معتبر است (برای $20<\Rey<1500$ موج‌های سطحی پررنگ می‌شوند). تنش دیواره $\rho g\delta\cos\beta=1.05\ \text{Pa}$ است. اگر همین دبی روی صفحه‌ای با $\beta=60^\circ$ بریزد، $\delta\propto(\cos\beta)^{-1/3}$ و فیلم ضخیم‌تر می‌شود: $\delta=0.135\ \text{mm}$.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{مثال ۳: جریان بین دو استوانه‌ی هم‌محور با چرخش استوانه‌ی داخلی}
+\label{sec:ex-couette}
+یک سیلندر (استوانه‌ی بیرونی به شعاع $R$) را در نظر می‌گیریم که یک استوانه‌ی چرخان به شعاع $\kappa R$ در داخل آن قرار دارد (شکل~\ref{fig:couette}). استوانه‌ی داخلی با سرعت زاویه‌ای $\Omega_i$ می‌چرخد، استوانه‌ی بیرونی ثابت است و طول استوانه $L$ است. می‌خواهیم میدان جریان را در محدوده‌ی بین این دو استوانه به دست آوریم. فرض می‌شود طول استوانه از فاصله‌ی بین دو استوانه بسیار بزرگ‌تر است؛ بنابراین می‌توان از اثرات بالا و پایین (لبه‌ها) صرف نظر کرد.
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-couette-cylinders}
+  \caption{دو استوانه‌ی هم‌محور: استوانه‌ی داخلی (شعاع $\kappa R$) با سرعت زاویه‌ای $\Omega_i$ می‌چرخد و استوانه‌ی بیرونی (شعاع $R$) ساکن است.}
+  \label{fig:couette}
+\end{figure}
+
+فرضیات (در کنار پایا بودن جریان):
+\[
+(1)\ v_r=v_z=0,\qquad (2)\ v_\theta=v_\theta(r,\theta),\qquad (3)\ \Pm=\Pm(r,\theta,z),\qquad (4)\ \rho=\cte
+\]
+\[
+\text{معادله‌ی پیوستگی}\;\Longrightarrow\;\frac1r\pd{}{\theta}(\rho v_\theta)=0\;\Longrightarrow\;\pd{v_\theta}{\theta}=0\;\Longrightarrow\;v_\theta=v_\theta(r)
+\]
+مولفه‌ی $\theta$ معادله‌ی ناویر–استوکس (بر حسب $\Pm$) کامل:
+\begin{multline*}
+\rho\Big(\solcancel{\mathrm{st}}{\pd{v_\theta}{t}}+\solcancel{v_r=0}{v_r\pd{v_\theta}{r}}+\solcancel{v_\theta(r)}{\frac{v_\theta}{r}\pd{v_\theta}{\theta}}+\solcancel{v_r=0}{\frac{v_rv_\theta}{r}}+\solcancel{v_z=0}{v_z\pd{v_\theta}{z}}\Big)
+=-\frac1r\pd{\Pm}{\theta}\\
++\mu\Big[\pd{}{r}\Big(\frac1r\pd{}{r}(rv_\theta)\Big)+\solcancel{v_\theta(r)}{\frac1{r^2}\pdd{v_\theta}{\theta}}+\solcancel{v_\theta(r)}{\pdd{v_\theta}{z}}+\solcancel{v_r=0}{\frac2{r^2}\pd{v_r}{\theta}}\Big]
+\end{multline*}
+در مولفه‌ی $r$ فقط جمله‌ی $-\rho v_\theta^2/r$ و گرادیان فشار می‌مانند (جمله‌ی ویسکوز $-(2\mu/r^2)\,\partial v_\theta/\partial\theta$ هم صفر است) و مولفه‌ی $z$ فقط گرادیان فشار را دارد. در نتیجه:
+\begin{equation}
+\begin{cases}
+r\text{-comp:}\quad -\rho\dfrac{v_\theta^2}{r}=-\pd{\Pm}{r} & \Longrightarrow\ \pd{\Pm}{r}=g(r)\\[8pt]
+\theta\text{-comp:}\quad -\dfrac1r\pd{\Pm}{\theta}+\mu\od{}{r}\Big[\dfrac1r\od{}{r}(rv_\theta)\Big]=0 & \Longrightarrow\ \pd{\Pm}{\theta}=f(r)\\[8pt]
+z\text{-comp:}\quad -\pd{\Pm}{z}=0\ \ \text{(توزیع $p$ در جهت $z$ هیدرواستاتیکی است)} & \Longrightarrow\ \Pm=\Pm(r,\theta)
+\end{cases}
+\label{eq:couette-comps}
+\end{equation}
+\[
+\Longrightarrow\quad\Pm(r,\theta)=\theta f(r)+k(r)+\Pm_0,\qquad k(r)=\int g(r)\,dr
+\]
+
+از آنجا که در یک سطح مقطع دایره‌ای، از هر نقطه‌ای که شروع کنیم، با $2\pi$ چرخش به همان نقطه می‌رسیم (\key{شرط تناوب}):
+\begin{gather*}
+\Pm(\theta)=\Pm(\theta+2\pi)\;\Longrightarrow\;\theta f(r)+k(r)+\Pm_0=(\theta+2\pi)f(r)+k(r)+\Pm_0\\
+\Longrightarrow\;2\pi f(r)=0\;\Longrightarrow\;f(r)=0\qquad\text{(I)}
+\end{gather*}
+\begin{gather*}
+\pd{\Pm}{\theta}=f(r)\overset{\text{(I)}}{=}0
+\;\Longrightarrow\;
+\mu\od{}{r}\Big[\frac1r\od{}{r}(rv_\theta)\Big]=0
+\;\Longrightarrow\;
+\od{}{r}(rv_\theta)=C_1r\\
+\Longrightarrow\;
+rv_\theta=\frac{C_1}{2}r^2+C_2
+\;\Longrightarrow\;
+v_\theta=\frac{C_1}{2}r+\frac{C_2}{r}
+\end{gather*}
+شرایط مرزی:
+\begin{align*}
+&r=\kappa R: && v_\theta=(\kappa R)\times\Omega_i\qquad\text{(فاصله‌ی نقطه از محور دوران $\times$ سرعت زاویه‌ای = سرعت خطی)}\\
+&r=R: && v_\theta=0
+\end{align*}
+از این مسئله برای \key{ویسکومتری} سیالات استفاده می‌شود. با اعمال شرایط مرزی ($C_1/2=-\Omega_i\kappa^2/(1-\kappa^2)$ و $C_2=\Omega_i\kappa^2R^2/(1-\kappa^2)$):
+\begin{equation}
+\keyresult{v_\theta(r)=\Omega_i\kappa R\,\frac{\dfrac Rr-\dfrac rR}{\dfrac1\kappa-\kappa}}
+\qquad\text{(II)}
+\label{eq:couette-v}
+\end{equation}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-couette-profiles}
+  \caption{پروفایل سرعت \eqref{eq:couette-v} برای چند $\kappa$. هرچه شکاف نسبت به شعاع بزرگ‌تر باشد ($\kappa$ کوچک‌تر)، انحنا اثر بیشتری دارد و سرعت نزدیک استوانه‌ی داخلی سریع‌تر افت می‌کند. برای $\kappa\to1$ پروفایل به خط راست جریان کوئت بین دو صفحه می‌رسد.}
+  \label{fig:couette-prof}
+\end{figure}
+
+$\tau_{r\theta}$ نیرویی است در جهت $\theta$ که به صفحه‌ی عمود بر جهت $r$ وارد می‌شود (تعبیر مکانیکی). طبق قرارداد \lr{BSL} این نیرویی است که سیالِ با $r$ کمتر به سیالِ با $r$ بیشتر وارد می‌کند. پس با توجه به شکل~\ref{fig:cylaxes}، $\tau_{r\theta}|_{\kappa R}$ نیرویی است که استوانه‌ی داخلی به سیال وارد می‌کند. اگر بخواهیم نیرویی را که سیال به استوانه وارد می‌کند به دست آوریم، طبق قانون سوم نیوتن مقدار آن $-\tau_{r\theta}$ است (همان قاعده‌ی عملی فصل~\ref{ch:stress}). بنابراین:
+\begin{equation}
+T_z=\underbrace{\left(-\tau_{r\theta}\right)\Big|_{r=\kappa R}}_{\substack{\text{نیروی وارد از طرف سیال}\\\text{بر واحد سطح استوانه‌ی داخلی}}}\times\underbrace{(2\pi\kappa RL)}_{\text{مساحت}}\times\underbrace{(\kappa R)}_{\text{بازوی گشتاور}}
+\qquad\text{(III)}
+\label{eq:couette-T}
+\end{equation}
+که $T_z$ گشتاوری است که \emph{سیال بر استوانه‌ی داخلی} در جهت $z$ وارد می‌کند.
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-cylinder-axes}
+  \caption{(الف) محورهای $z$ و $r$ روی استوانه‌ی داخلی. (ب) در $r=\kappa R$، $\tau_{r\theta}$ نیروی استوانه بر سیال (هم‌جهت چرخش) و $-\tau_{r\theta}$ نیروی سیال بر استوانه (خلاف چرخش) است.}
+  \label{fig:cylaxes}
+\end{figure}
+
+\textbf{توجه:} عبارت تنش باید از جدول \lr{B.1} نوشته شود.\footnote{\lr{BSL, Eq.~B.1-11.}} با $\rho=\cte$ ($\divg\vect v=0$):
+\begin{equation}
+\tau_{r\theta}=\tau_{\theta r}=-\mu\Big[r\pd{}{r}\Big(\frac{v_\theta}{r}\Big)+\solcancel{v_r=0}{\frac1r\pd{v_r}{\theta}}\Big]
+\qquad\text{(IV)}
+\label{eq:couette-tau}
+\end{equation}
+با جایگذاری (II) در (IV): $v_\theta/r=\frac{\Omega_i\kappa^2}{1-\kappa^2}\big(R^2/r^2-1\big)$، پس
+\[
+\tau_{r\theta}=\frac{2\mu\Omega_i\kappa^2}{1-\kappa^2}\,\frac{R^2}{r^2},
+\qquad
+\tau_{r\theta}\big|_{r=\kappa R}=\frac{2\mu\Omega_i}{1-\kappa^2}>0 .
+\]
+و از (III):
+\begin{equation}
+\xrightarrow{\ \text{(II)},\,\text{(III)},\,\text{(IV)}\ }\quad
+\keyresult{T_z=-\,4\pi\mu\Omega_iR^2L\left[\frac{\kappa^2}{1-\kappa^2}\right]}
+\label{eq:couette-torque}
+\end{equation}
+علامت منفی یعنی سیال در \emph{خلاف} جهت چرخش به استوانه‌ی داخلی گشتاور وارد می‌کند و در برابر چرخش مقاومت می‌کند. موتور باید گشتاور $T_{\text{motor}}=+4\pi\mu\Omega_iR^2L\,\kappa^2/(1-\kappa^2)$ اعمال کند تا سرعت $\Omega_i$ ثابت بماند.
+
+\begin{supp}[دو تله‌ی این مثال: فرمول $\tau_{r\theta}$ و علامت گشتاور]
+\textbf{۱. چرا $-\mu\,r\,d(v_\theta/r)/dr$ و نه $-\mu\,dv_\theta/dr$؟} چون
+\[
+r\od{}{r}\Big(\frac{v_\theta}{r}\Big)=\od{v_\theta}{r}-\frac{v_\theta}{r},
+\]
+و جمله‌ی $v_\theta/r$ سهم \emph{چرخش صلب} را کم می‌کند. در چرخش صلب $v_\theta=\omega r$ هیچ تغییر شکلی نداریم و تنش باید صفر باشد (فصل~\ref{ch:stress}). فرمول درست صفر می‌دهد، اما $-\mu\,dv_\theta/dr=-\mu\omega\neq0$ غلط است. خطای فرمول غلط در این مثال: $\tau_{r\theta}|_{\kappa R}$ به جای $2\mu\Omega_i/(1-\kappa^2)$ برابر $\mu\Omega_i(1+\kappa^2)/(1-\kappa^2)$ می‌شود. برای $\kappa=0.5$ این یعنی $37.5\%$ خطا. برای $\kappa\to1$ (شکاف باریک، انحنای ناچیز) خطا به صفر میل می‌کند.
+
+\textbf{۲. علامت گشتاور و تعادل گشتاورها.} گشتاوری که از هر سطح استوانه‌ای فرضی به شعاع $r$ منتقل می‌شود برابر است با
+\[
+\tau_{r\theta}(r)\cdot2\pi rL\cdot r=\frac{2\mu\Omega_i\kappa^2R^2}{(1-\kappa^2)r^2}\cdot2\pi r^2L=4\pi\mu\Omega_iR^2L\frac{\kappa^2}{1-\kappa^2}
+\]
+که \emph{مستقل از $r$} است. این منطقی است: در حالت پایا مومنتوم زاویه‌ای هیچ پوسته‌ای از سیال تغییر نمی‌کند، پس هر گشتاوری که از داخل وارد می‌شود باید از بیرون خارج شود. زنجیره‌ی کامل: موتور $(+)$ به استوانه‌ی داخلی، استوانه‌ی داخلی $(+)$ به سیال، سیال $(+)$ به استوانه‌ی بیرونی (آن را با خود می‌کشد)، و پایه‌ی دستگاه $(-)$ به استوانه‌ی بیرونی تا ساکن بماند. در مثال ۴ همین را برای کره خواهیم دید: آنجا $\tau_{r\phi}|_R$ نیروی \emph{کره بر سیال} است و حاصل مثبت می‌شود.
+\end{supp}
+
+\begin{workedex}[ویسکومتر کوئت و حد شکاف باریک]
+\textbf{داده‌ها.} $R=2.0\ \text{cm}$، $\kappa=0.95$ (شکاف $1\ \text{mm}$)، $L=5.0\ \text{cm}$، $\Omega_i=10\ \text{rad/s}$. گشتاور لازم برای چرخاندن استوانه‌ی داخلی $T=2.33\times10^{-3}\ \text{N·m}$ اندازه‌گیری شده است. ویسکوزیته چقدر است؟
+
+\textbf{حل.} از \eqref{eq:couette-torque} (اندازه‌ی گشتاور موتور):
+\[
+\mu=\frac{T\,(1-\kappa^2)}{4\pi\Omega_iR^2L\,\kappa^2}
+=\frac{(2.33\times10^{-3})(0.0975)}{4\pi(10)(0.02)^2(0.05)(0.9025)}
+=0.100\ \text{Pa·s}.
+\]
+(حدود صد برابر آب؛ مثلاً محلول غلیظ گلیسرول. برای $\rho\approx1200\ \text{kg/m}^3$، بخش بعد نشان می‌دهد که $\Omega_i=10\ \text{rad/s}$ بسیار کمتر از حد ناپایداری است.)
+
+\textbf{حد شکاف باریک.} با $\kappa=1-\varepsilon$ و $\varepsilon\ll1$ و متغیر $\eta=(R-r)/(R-\kappa R)$ (در دیواره‌ی داخلی $\eta=1$):
+\[
+\frac Rr-\frac rR\approx2\varepsilon\eta,\quad \frac1\kappa-\kappa\approx2\varepsilon
+\;\Longrightarrow\;
+v_\theta\approx\Omega_iR\,\eta ,
+\]
+یعنی همان پروفایل خطی کوئت بین دو صفحه با سرعت $V=\Omega_iR$ و فاصله‌ی $b=\varepsilon R$. برای گشتاور:
+\[
+\frac{\kappa^2}{1-\kappa^2}\approx\frac1{2\varepsilon}
+\;\Longrightarrow\;
+T\approx\frac{2\pi\mu\Omega_iR^3L}{b}
+=\underbrace{\frac{\mu V}{b}}_{\tau\ \text{صفحه‌ای}}\times\underbrace{2\pi RL}_{\text{مساحت}}\times\underbrace{R}_{\text{بازو}} .
+\]
+یعنی ویسکومتر با شکاف باریک همان آزمایش دو صفحه‌ی فصل~\ref{ch:stress} است که «دور خودش پیچیده شده». خطای نسبی این تقریب حدود $1.5\,\varepsilon$ است. برای $\kappa=0.95$: $\kappa^2/(1-\kappa^2)=9.26$ در برابر $1/(2\varepsilon)=10$، یعنی حدود $7.5\%$. پس در دستگاه‌های واقعی از رابطه‌ی دقیق استفاده می‌شود.
+\end{workedex}
+
+اگر $\Omega_i$ از مقدار بحرانی\bsl{3.6}
+\begin{equation}
+\Omega_{i,\text{crit}}\approx41.3\,\frac{\mu}{\rho R^2(1-\kappa)^{3/2}}\qquad(\text{برای }\kappa\approx1)
+\label{eq:taylor-crit}
+\end{equation}
+بیشتر شود، یک سری جریان‌های ثانویه هم در آن ناحیه ایجاد می‌شود که روی میدان جریان قبلی (جریان مماسی) سوار می‌شود. این جریان‌ها یک سری \lr{vortex} (گردابه) به شکل یک لوله (\lr{tube}) هستند که مرکز این لوله یک دایره است؛ یعنی مکان هندسی مرکز این گردابه‌ها دایره‌ای هم‌محور با استوانه‌ی داخلی است. اگر $\Omega_i$ را باز هم بیشتر کنیم، خود این شکل هندسی هم رفتار نوسانی پیدا می‌کند. به این چرخانه‌ها \key{گردابه‌های تیلور} (\lr{Taylor vortices}) می‌گویند.
+
+\begin{supp}[گردابه‌های تیلور: چه هستند و چرا فقط با چرخش استوانه‌ی داخلی؟]
+\textbf{سازوکار.} یک حلقه‌ی سیال را در نظر می‌گیریم که به اندازه‌ی کمی به بیرون جابه‌جا شود. اگر مومنتوم زاویه‌ای خود ($rv_\theta$) را حفظ کند و مومنتوم زاویه‌ای سیال اطراف در شعاع بزرگ‌تر \emph{کمتر} باشد، «نیروی گریز از مرکز» این حلقه از گرادیان فشار شعاعیِ محیط تازه بیشتر است و حلقه بیشتر به بیرون رانده می‌شود. این ناپایداری است (معیار ریلی: اگر $(rv_\theta)^2$ با افزایش $r$ کم شود، جریان ناپایدار است). وقتی استوانه‌ی داخلی می‌چرخد، $rv_\theta$ از $\Omega_i\kappa^2R^2$ روی استوانه‌ی داخلی تا صفر روی استوانه‌ی بیرونی کم می‌شود؛ پس جریان «مستعد» ناپایداری است. ویسکوزیته این جابه‌جایی‌ها را میرا می‌کند و فقط وقتی $\Omega_i$ به اندازه‌ی کافی بزرگ شود، ناپایداری غالب می‌شود. معیار، \term{عدد تیلور}{Taylor number} است:
+\begin{gather*}
+\mathrm{Ta}=\frac{\Omega_i^2\,R_i\,b^3}{\nu^2}\gtrsim1708\qquad(b=R-\kappa R,\ \ R_i=\kappa R\approx R)\\
+\Longrightarrow\quad
+\Omega_{i,\text{crit}}=\sqrt{1708}\,\frac{\nu}{R^2(1-\kappa)^{3/2}}=41.3\,\frac{\nu}{R^2(1-\kappa)^{3/2}},
+\end{gather*}
+که همان \eqref{eq:taylor-crit} است. اگر فقط استوانه‌ی \emph{بیرونی} بچرخد، $rv_\theta$ به بیرون افزایش می‌یابد و جریان طبق معیار ریلی پایدار است؛ آن جریان بدون گردابه می‌ماند تا در رینولدزهای بسیار بالاتر مستقیماً متلاطم شود.\footnote{\lr{BSL, Fig.~3.6-2.}} به همین دلیل ویسکومترهای کوئت معمولاً استوانه‌ی بیرونی را می‌چرخانند.
+
+\textbf{شکل جریان.} گردابه‌ها چنبره‌هایی (\lr{torus}) روی هم چیده‌شده‌اند. هر گردابه با همسایه‌اش در خلاف جهت می‌چرخد و ارتفاع هر سلول تقریباً برابر عرض شکاف است (شکل~\ref{fig:taylor}).\footnote{\lr{BSL, Fig.~3.6-3.}} جریان هنوز آرام است، ولی دیگر با فرض $v_r=v_z=0$ سازگار نیست. این مثال خوبی است که نشان می‌دهد جواب معادلات ساده‌شده فقط تا وقتی معتبر است که فرضیات برقرار باشند.
+
+\textbf{عدد.} برای ویسکومتر مثال قبل ($R=2\ \text{cm}$، $\kappa=0.95$): با سیال $\nu=0.1/1200=8.3\times10^{-5}\ \text{m}^2/\text{s}$، $\Omega_{i,\text{crit}}\approx770\ \text{rad/s}$ و کار در $10\ \text{rad/s}$ کاملاً امن است. اما برای \emph{آب} ($\nu=10^{-6}$) $\Omega_{i,\text{crit}}\approx9.2\ \text{rad/s}$ (حدود $90$ دور در دقیقه) است؛ یعنی اندازه‌گیری ویسکوزیته‌ی آب با همین دستگاه در $10\ \text{rad/s}$ جواب غلط (بیش از حد) می‌دهد.
+\end{supp}
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-taylor-vortices}
+  \caption{مقطع طولی فضای بین دو استوانه پس از تشکیل گردابه‌های تیلور. هر بیضی مقطع یک گردابه‌ی چنبره‌ای است و گردابه‌های مجاور در خلاف جهت هم می‌چرخند. جریان اصلی $v_\theta$ عمود بر صفحه‌ی شکل است.}
+  \label{fig:taylor}
+\end{figure}
+
+برای به دست آوردن میدان جریان (پروفایل سرعت) در داخل سیال، به \emph{گرادیان} فشار نیاز داریم، نه خود فشار.
+
+اگر به مولفه‌ی $r$ معادله‌ی حرکت در \eqref{eq:couette-comps} توجه کنیم، $v_\theta^2/r$ در سمت چپ شتاب مرکزگرا است. بنابراین گرادیان فشاری که در جهت $r$ ایجاد می‌شود، معادل $\sum ma$ است. توجه شود که درست است که اندازه‌ی سرعت یک ذره عوض نمی‌شود، اما جهت سرعت تغییر می‌کند (سرعت یک کمیت برداری است و جهت و اندازه دارد). بنابراین شتاب داریم (از نوع مرکزگرا) و این شتاب ناشی از گرادیان فشاری است که در نتیجه‌ی حرکت در جهت $r$ ایجاد شده است: $\partial\Pm/\partial r=\rho v_\theta^2/r>0$؛ یعنی فشار به سمت دیواره‌ی بیرونی بیشتر می‌شود.
+
+توجه شود که $\partial\Pm/\partial z$ صفر است، اما $\partial p/\partial z$ صفر نیست و به علت وزن سیال (فشار هیدرواستاتیکی بالای سیال در هر نقطه) تغییر می‌کند.
+
+% ---------------------------------------------------------------------
+\section{مثال ۴: کره‌ی چرخان آهسته (جریان خزشی)}
+\label{sec:ex-sphere}
+کره‌ای به شعاع $R$ را در نظر می‌گیریم (شکل~\ref{fig:sphere}). این کره را با سرعت زاویه‌ای کم $\Omega$ در داخل یک سیال (ساکن و بسیار وسیع) می‌چرخانیم،
+به طوری که فرض \term{جریان خزشی}{creeping flow} برقرار باشد؛ یعنی بتوان از مکانیزم انتقال مومنتوم توسط جریان سیال (جابجایی) در مقابل نیروهای ویسکوز صرف نظر کرد. این فرض وقتی برقرار است که سرعت دوران کم باشد. بنابراین در ساده‌سازی معادله‌ی ناویر–استوکس، اول جمله‌هایی را که به مکانیزم جابجایی انتقال مومنتوم مربوط‌اند، در مقایسه با جمله‌هایی که مکانیزم مولکولی را نشان می‌دهند، حذف می‌کنیم. \key{مطلوب است} پروفایل سرعت سیال اطراف کره و گشتاوری که سیال به کره وارد می‌کند.
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-sphere-axes}
+  \caption{کره‌ی به شعاع $R$ که با سرعت زاویه‌ای $\Omega$ حول محور $z$ می‌چرخد، و مختصات کروی $(r,\theta,\phi)$ نقطه‌ای از سیال. جهت $v_\phi$ با رنگ آبی نشان داده شده است.}
+  \label{fig:sphere}
+\end{figure}
+
+فرضیات (به همراه پایا بودن، $\rho$ و $\mu$ ثابت و جریان خزشی):
+\[
+(1)\ v_\theta=v_r=0\quad\text{یا}\quad\vect v=\uvec\phi\,v_\phi(r,\theta,\phi),\qquad(2)\ \Pm=\Pm(r,\theta,\phi)
+\]
+چون شرایط مرزی بر سطوح مختصاتیِ دستگاه کروی منطبق‌اند، از معادلات پیوستگی و ناویر–استوکس در \key{مختصات کروی}\footnote{\lr{BSL, Tables B.4 and B.6.}} استفاده می‌کنیم. با فرض اینکه جریان خزشی باشد و بتوان از جمله‌های سمت چپ معادلات حرکت صرف نظر کرد، بعد از ساده‌سازی داریم:
+\[
+\text{پیوستگی:}\quad\frac1{r\sin\theta}\pd{}{\phi}(\rho v_\phi)=0\;\Longrightarrow\;\pd{v_\phi}{\phi}=0\;\Longrightarrow\;v_\phi=v_\phi(r,\theta)
+\]
+و برای معادله‌ی حرکت:
+\begin{equation}
+\begin{cases}
+r\text{-comp:}\quad -\pd{\Pm}{r}=\solcancel{\Rey\ll1}{-\rho\frac{v_\phi^2}{r}}\quad(*)\\[8pt]
+\theta\text{-comp:}\quad -\dfrac1r\pd{\Pm}{\theta}=\solcancel{\Rey\ll1}{-\rho\frac{v_\phi^2\cot\theta}{r}}
+\end{cases}
+\Longrightarrow\quad\Pm=\Pm(\phi)
+\label{eq:sphere-rt}
+\end{equation}
+\begin{equation}
+\phi\text{-comp:}\quad
+\underbrace{-\frac1{r\sin\theta}\pd{\Pm}{\phi}}_{\text{فعلاً معلوم نیست}}
++\mu\left[\frac1{r^2}\pd{}{r}\Big(r^2\pd{v_\phi}{r}\Big)+\frac1{r^2}\pd{}{\theta}\Big(\frac1{\sin\theta}\pd{}{\theta}(v_\phi\sin\theta)\Big)\right]=0
+\label{eq:sphere-phi}
+\end{equation}
+$(*)$ این جمله‌ها حاصل جمله‌ی $\rho\,\vect v\cdot\nabla\vect v$ در معادله‌ی ناویر–استوکس‌اند. چون برای جریان خزشی $\vect v\cdot\nabla\vect v$ در مقایسه با جمله‌های ویسکوز ناچیز است، جمله‌ی $-\rho v_\phi^2/r$ (و همین‌طور $-\rho v_\phi^2\cot\theta/r$) قابل صرف نظر خواهد بود.
+
+شرایط مرزی:
+\begin{align*}
+&\mathrm{BC1}:\quad r=R: && v_r=v_\theta=0,\qquad v_\phi=\text{(سرعت زاویه‌ای)}\times\text{(فاصله‌ی نقطه از محور دوران)}
+\end{align*}
+فاصله‌ی هر نقطه از سطح کره تا محور دوران (محور $z$) برابر $R\sin\theta$ است (شکل~\ref{fig:spheresec}الف)؛ پس
+\begin{align*}
+&\mathrm{BC1}:\quad r=R: && v_\phi=\Omega\times R\sin\theta=R\Omega\sin\theta\\
+&\mathrm{BC2}:\quad r\to\infty: && v_r=0,\quad v_\theta=0,\quad v_\phi\to0
+\end{align*}
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch05-sphere-section}
+  \caption{(الف) فاصله‌ی نقطه‌ای از سطح کره تا محور دوران $R\sin\theta$ است؛ (ب) سطح مرجع $z=0$: محور $z$ و $h$ هم‌جهت‌اند، پس $h=z$.}
+  \label{fig:spheresec}
+\end{figure}
+از \eqref{eq:sphere-phi} و $\Pm=\Pm(\phi)$:
+\[
+\underbrace{\pd{\Pm}{\phi}}_{\text{تابع $\phi$}}=\underbrace{\mu r\sin\theta\left[\frac1{r^2}\pd{}{r}\Big(r^2\pd{v_\phi}{r}\Big)+\frac1{r^2}\pd{}{\theta}\Big(\frac1{\sin\theta}\pd{}{\theta}(v_\phi\sin\theta)\Big)\right]}_{\text{تابع $r$ و $\theta$}}=C_1
+\]
+\[
+\left.\begin{aligned}
+&\pd{\Pm}{\phi}=C_1\;\Longrightarrow\;\Pm(\phi)=C_1\phi+C_2\\
+&\Pm(\phi)=\Pm(\phi+2\pi)\quad\text{(شرط تناوب)}
+\end{aligned}\right\}
+\Longrightarrow\;C_1\phi+C_2=C_1(\phi+2\pi)+C_2
+\]
+\[
+\Longrightarrow\quad C_1=0,\qquad C_2=\text{const}=p_0
+\]
+
+اگر بخواهیم پروفایل فشار را به دست آوریم، باید بدانیم فشار در یک نقطه چه مقداری دارد. برای مثال فرض می‌کنیم در $r\to\infty$ و در $z=0$ فشار $p=p_0$ باشد. با سطح مرجع $z=0$ (شکل~\ref{fig:spheresec}ب)، $z$ و $h$ هم‌جهت‌اند، پس $h=z$ و $\Pm=p+\rho gz$. در صفحه‌ی $xy$ ($h=0$):
+\[
+r\to\infty,\ z=0:\qquad\Pm=p_0+\rho g(0)\;\Longrightarrow\;\Pm=p_0=C_2 .
+\]
+(فشار ترمودینامیکی در کل سیال $p=p_0-\rho gz$ است: هیدرواستاتیک خالص. در جریان خزشی این مسئله، چرخش کره هیچ تغییر فشاری ایجاد نمی‌کند.)
+
+بنابراین $\partial\Pm/\partial\phi=0$ و
+\begin{equation}
+\frac1{r^2}\pd{}{r}\Big(r^2\pd{v_\phi}{r}\Big)+\frac1{r^2}\pd{}{\theta}\Big(\frac1{\sin\theta}\pd{}{\theta}(v_\phi\sin\theta)\Big)=0
+\label{eq:sphere-pde}
+\end{equation}
+که یک معادله‌ی دیفرانسیل با مشتقات جزئی نسبت به $r$ و $\theta$ است. این معادله با روش \key{جداسازی متغیرها} قابل حل است، ولی روش ساده‌تر، \key{حدس زدن شکل جواب} از روی شرایط مرزی است:
+\begin{gather*}
+v_\phi=f(r)\,g(\theta)\quad\xrightarrow[\text{شرط مرزی}]{\ r=R\ }\quad
+\underbrace{R\Omega\sin\theta}_{\lim_{r\to R}v_\phi}=f(R)\,g(\theta)\;\Longrightarrow\;g(\theta)=\sin\theta\\
+\xrightarrow{\ \text{حدس جواب}\ }\quad v_\phi=f(r)\sin\theta
+\end{gather*}
+\textbf{توجه:} اگر بخواهیم با روش جداسازی متغیرها حل کنیم، به این شرط مرزی هم نیاز داریم که سرعت در $\theta=0$ و $\theta=\pi$ مقداری محدود (\lr{finite}) باشد.
+
+با گذاشتن $v_\phi=f(r)\sin\theta$ در \eqref{eq:sphere-pde}، جمله‌ی زاویه‌ای چنین می‌شود:
+\[
+\frac{f}{r^2}\od{}{\theta}\Big(\frac1{\sin\theta}\od{}{\theta}\sin^2\theta\Big)=\frac{f}{r^2}\od{}{\theta}(2\cos\theta)=-\frac{2f}{r^2}\sin\theta .
+\]
+پس
+\[
+\od{}{r}\Big(r^2\od fr\Big)-2f=0\quad\text{(معادله‌ی اویلر)}\;\Longrightarrow\;r^2\odd fr+2r\od fr-2f=0 .
+\]
+با تغییر متغیر $\zeta=\ln r$ (نماد $\zeta$ انتخاب شده تا با محور $z$ اشتباه نشود):
+\[
+r\od fr=\od f\zeta,\qquad r^2\odd fr=\od{}{\zeta}\Big(\od{}{\zeta}-1\Big)f
+\]
+\[
+\od{}{\zeta}\Big(\od{}{\zeta}-1\Big)f+2\od f\zeta-2f=0
+\;\Longrightarrow\;
+\odd f\zeta+\od f\zeta-2f=0
+\;\Longrightarrow\;m^2+m-2=0\;\Longrightarrow\;m=1,\,-2
+\]
+\[
+\Longrightarrow\;f=C_1r+\frac{C_2}{r^2}
+\;\Longrightarrow\;
+v_\phi(r,\theta)=\Big(C_1r+\frac{C_2}{r^2}\Big)\sin\theta
+\]
+از شرایط مرزی:
+\[
+\mathrm{BC2}\ (r\to\infty:\ v_\phi\to0)\;\Longrightarrow\;C_1=0,
+\qquad
+\mathrm{BC1}\ (r=R:\ v_\phi=R\Omega\sin\theta)\;\Longrightarrow\;C_2=\Omega R^3
+\]
+پس
+\begin{equation}
+\keyresult{v_\phi(r,\theta)=\Omega R\Big(\frac Rr\Big)^2\sin\theta}
+\label{eq:sphere-v}
+\end{equation}
+تنش:\footnote{\lr{BSL, Eq.~B.1-20.}}
+\[
+\tau_{\phi r}=\tau_{r\phi}=-\mu\Big[r\pd{}{r}\Big(\frac{v_\phi}{r}\Big)+\solcancel{v_r=0}{\frac1{r\sin\theta}\pd{v_r}{\phi}}\Big]
+=-\mu r\pd{}{r}\left[\frac{\Omega R^3\sin\theta}{r^3}\right]
+=\frac{3\mu\Omega R^3\sin\theta}{r^3}
+\]
+و گشتاور:
+\begin{equation}
+\begin{aligned}
+T_z&=\int_0^{2\pi}\!\!\int_0^{\pi}\underbrace{\left(\tau_{r\phi}\right)\Big|_{r=R}}_{\text{تنش وارد از کره به سیال}}\times\underbrace{(R\sin\theta)}_{\text{بازو}}\times\underbrace{(R^2\sin\theta\,d\theta\,d\phi)}_{\text{المان سطح}}\\
+&=6\pi\mu\Omega R^3\underbrace{\int_0^\pi\sin^3\theta\,d\theta}_{4/3}
+=\keyresult{8\pi\mu\Omega R^3}
+\end{aligned}
+\label{eq:sphere-T}
+\end{equation}
+اینجا بردار $\uvec r$ از کره به سمت سیال است، پس $\tau_{r\phi}|_R$ نیروی \emph{کره بر سیال} است و \eqref{eq:sphere-T} گشتاوری است که باید به کره داده شود تا با سرعت $\Omega$ بچرخد. گشتاور سیال بر کره $-8\pi\mu\Omega R^3$ است (در مقایسه با علامت مثال ۳).
+
+در این مسئله هم اگر $\Omega$ به مقدار بحرانی برسد، ممکن است \lr{vortex}هایی ایجاد شود. در واقع با افزایش $\Omega$، همان جمله‌هایی که در \eqref{eq:sphere-rt} حذف شدند ($\rho v_\phi^2/r$ و $\rho v_\phi^2\cot\theta/r$، یعنی اثر گریز از مرکز) یک \emph{جریان ثانویه} ایجاد می‌کنند: سیال از قطب‌ها به سمت کره کشیده و در استوا به بیرون رانده می‌شود.\footnote{\lr{BSL, §3.6 and Fig.~3.6-8.}}
+
+\begin{supp}[معادله‌ی اویلر–کوشی، و چرا حدس زدن جواب مجاز است]
+\textbf{میان‌بُر.} معادله‌ای که در آن هر مشتق مرتبه‌ی $n$ در $r^n$ ضرب شده باشد ($r^2f''+a\,rf'+b\,f=0$) \term{معادله‌ی اویلر–کوشی}{Euler–Cauchy / equidimensional} است. نیازی به تغییر متغیر $\zeta=\ln r$ نیست؛ می‌توان مستقیماً $f=r^m$ را امتحان کرد:
+\[
+m(m-1)+a\,m+b=0 .
+\]
+برای کره ($a=2$، $b=-2$): $m^2+m-2=0$، پس $m=1,-2$؛ همان جواب بالا در یک خط. اگر ریشه‌ها برابر باشند ($m_1=m_2=m$)، جواب دوم $r^m\ln r$ است. مثلاً معادله‌ی لوله $(rv')'=0$ ریشه‌ی مضاعف $m=0$ دارد و جواب‌هایش $1$ و $\ln r$ هستند. معادله‌ی کوئت $\frac{d}{dr}\big[\frac1r\frac{d}{dr}(rv)\big]=0$، یعنی $r^2v''+rv'-v=0$، هم از همین نوع است: $m^2-1=0$ و جواب‌ها $r$ و $1/r$ (رابطه‌ی (II)).
+
+\textbf{چرا حدس مجاز است؟} معادله‌ی \eqref{eq:sphere-pde} \emph{خطی} است و مسئله‌ی خزشی با شرایط مرزی مشخص جواب \emph{یکتا} دارد. پس اگر تابعی پیدا کنیم که هم معادله و هم همه‌ی شرایط مرزی را ارضا کند، همان جواب است؛ مهم نیست از کجا حدسش زده‌ایم. نکته‌ی کلیدی این بود که $\sin\theta$ (شکل شرط مرزی) در عملگر زاویه‌ای به خودش برمی‌گردد ($\to-2\sin\theta$). در زبان جداسازی متغیرها، $\sin\theta$ یکی از «توابع ویژه»ی این عملگر است.
+\end{supp}
+
+\begin{workedex}[کره کِی «آهسته» می‌چرخد؟]
+مقایسه‌ی جمله‌ی اینرسی حذف‌شده با جمله‌ی ویسکوز، با مقیاس سرعت $\Omega R$ و مقیاس طول $R$:
+\[
+\frac{\rho v_\phi^2/r}{\mu v_\phi/r^2}\sim\frac{\rho(\Omega R)R}{\mu}=\frac{\rho\Omega R^2}{\mu}\equiv\Rey .
+\]
+پس شرط خزشی بودن $\Rey=\rho\Omega R^2/\mu\ll1$ است (مثلاً $\Rey\lesssim0.1$).
+
+\textbf{عدد.} کره‌ای به شعاع $R=5\ \text{mm}$:
+\begin{itemize}
+  \item در گلیسرول ($\mu=1.41\ \text{Pa·s}$، $\rho=1260\ \text{kg/m}^3$): $\Omega\le0.1\mu/(\rho R^2)=0.1(1.41)/(1260\times2.5\times10^{-5})=4.5\ \text{rad/s}$، یعنی حدود ۴۳ دور در دقیقه. گشتاور لازم در این سرعت $T=8\pi\mu\Omega R^3=8\pi(1.41)(4.5)(1.25\times10^{-7})\approx2.0\times10^{-5}\ \text{N·m}$ است.
+  \item در آب ($\mu=10^{-3}$، $\rho=1000$): $\Omega\le0.1(10^{-3})/(1000\times2.5\times10^{-5})=0.004\ \text{rad/s}$، یعنی یک دور در حدود ۲۶ دقیقه.
+\end{itemize}
+\textbf{نتیجه:} «آهسته» نسبی است. جریان خزشی در سیالات بسیار ویسکوز، اجسام کوچک (ذرات، میکروارگانیسم‌ها، میکروسیالات) یا سرعت‌های بسیار کم رخ می‌دهد. چون $\Rey\propto R^2$، کوچک کردن کره به اندازه‌ی ده برابر، سرعت مجاز را صد برابر می‌کند.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:solving}]
+\textbf{لوله (قائم، $z$ رو به پایین، $\Pm=p-\rho gz$، $\Delta\Pm=\Pm_0-\Pm_L=P_0-P_L+\rho gL$):}
+\begin{align*}
+&v_z=\frac{\Delta\Pm R^2}{4\mu L}\Big[1-\frac{r^2}{R^2}\Big],\quad
+Q=\frac{\pi\Delta\Pm R^4}{8\mu L},\quad
+\langle v\rangle=\frac{v_{\max}}{2},\quad
+\tau_{rz}=\frac{\Delta\Pm\,r}{2L},\quad
+F_z=\Delta\Pm\,\pi R^2
+\end{align*}
+\textbf{فیلم ریزان ($\beta$ از قائم، $x$ از سطح آزاد):}
+\begin{align*}
+&v_z=\frac{\rho g\delta^2\cos\beta}{2\mu}\Big[1-\frac{x^2}{\delta^2}\Big],\quad
+\tau_{xz}=\rho gx\cos\beta,\quad
+\frac QW=\frac{\rho g\delta^3\cos\beta}{3\mu},\quad
+\langle v\rangle=\tfrac23v_{\max}\\
+&\delta=\Big(\frac{3\mu Q/W}{\rho g\cos\beta}\Big)^{1/3},\quad
+p=p_{\text{atm}}+\rho gx\sin\beta,\quad
+F_z=\rho g\delta LW\cos\beta\\
+&\Rey=\frac{4\delta\langle v\rangle\rho}{\mu}<20\ \text{(بدون موج)}
+\end{align*}
+\textbf{کوئت بین دو استوانه (داخلی با $\Omega_i$ می‌چرخد، شعاع‌ها $\kappa R$ و $R$):}
+\begin{align*}
+&v_\theta=\frac{\Omega_i\kappa^2R}{1-\kappa^2}\Big(\frac Rr-\frac rR\Big),\quad
+\tau_{r\theta}=-\mu r\frac{d}{dr}\Big(\frac{v_\theta}{r}\Big)=\frac{2\mu\Omega_i\kappa^2R^2}{(1-\kappa^2)r^2},\quad
+\pd{\Pm}{r}=\frac{\rho v_\theta^2}{r}\\
+&T_z=-4\pi\mu\Omega_iR^2L\frac{\kappa^2}{1-\kappa^2}\ \text{(سیال بر استوانه‌ی داخلی)},\qquad
+T_{\text{motor}}=-T_z\\
+&\mu=\frac{T_{\text{motor}}(1-\kappa^2)}{4\pi\Omega_iR^2L\kappa^2},\qquad
+\Omega_{i,\text{crit}}\approx\frac{41.3\,\mu}{\rho R^2(1-\kappa)^{3/2}}\quad(\kappa\approx1)
+\end{align*}
+\textbf{کره‌ی چرخان (خزشی، $\Rey=\rho\Omega R^2/\mu\ll1$):}
+\begin{align*}
+&v_\phi=\Omega R\Big(\frac Rr\Big)^2\sin\theta,\quad
+\tau_{r\phi}=\frac{3\mu\Omega R^3\sin\theta}{r^3},\quad
+T_z=8\pi\mu\Omega R^3\ \text{(لازم برای چرخش)},\quad
+\Pm=p_0
+\end{align*}
+\textbf{ابزارها:} تابع $z$ = تابع $r$ $\Rightarrow$ ثابت؛ محدود در $r=0$ $\Rightarrow$ حذف $\ln r$؛ تناوب در $\theta$ یا $\phi$ $\Rightarrow$ $\partial\Pm/\partial\theta=0$؛ اویلر–کوشی: $f=r^m$ با $m(m-1)+am+b=0$؛ نیروی سیال بر دیواره $=\pm\vect n\cdot\tens\pi$ (علامت مثبت وقتی $\vect n$ از سیال به دیواره است).
+\end{summary}

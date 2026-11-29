@@ -1,0 +1,610 @@
+% =====================================================================
+%  Chapter 9 — Potential flow (inviscid, irrotational flow)
+%  Sources: BSL §4.3 (+ Problems 4B.5–4B.8, Example 4.4-3);  Deen §8.2–8.3.
+%  Sign convention of this chapter (= Deen):
+%     v = grad(phi),  v_x = d(psi)/dy,  v_y = -d(psi)/dx,  F(z) = phi + i psi
+%  BSL §4.3 uses the opposite signs:  phi_B = -phi,  psi_B = -psi,  w_B(z) = -F(z).
+% =====================================================================
+\chapter{جریان پتانسیل (جریان غیرلزج و غیرچرخشی)}
+\label{ch:potential}
+
+این فصل به جریان غیرلزج و غیرچرخشی سیال تراکم‌ناپذیر، یعنی جریان پتانسیل، می‌پردازد.\footnote{\lr{BSL, §4.3 and Problems 4B.5–4B.8; Deen, §8.2 and 8.3.}}
+
+\begin{supp}[قرارداد علامت این فصل و تبدیل به \lr{BSL}]
+در این متن تابع جریان همان‌طور تعریف می‌شود که کتاب \lr{Deen} تعریف کرده است، و پتانسیل سرعت \emph{بدون} علامت منفی (مثل \lr{Deen} و بیشتر کتاب‌های مکانیک سیالات):
+\[
+\vect v=\nabla\phi,\qquad v_x=\pd{\psi}{y},\quad v_y=-\pd{\psi}{x},\qquad F(z)=\phi+i\psi .
+\]
+کتاب \lr{BSL}\bsl{4.3} برای هر دو تابع علامت مخالف را به کار می‌برد. برای پتانسیل مختلط نماد $F$ را به جای $w$ کتاب \lr{BSL} برگزیده‌ایم تا با بردار ورتیسیته‌ی $\vect w$ اشتباه نشود.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{0.97\linewidth}{>{\raggedleft\arraybackslash}p{2.5cm}XX}
+\toprule
+ & این فصل (= \lr{Deen}) & \lr{BSL} (بخش \lr{4.3})\\
+\midrule
+پتانسیل سرعت & $\vect v=\nabla\phi$ & $\vect v=-\nabla\phi_B$\\
+تابع جریان & $v_x=\partial\psi/\partial y,\ \ v_y=-\partial\psi/\partial x$ & $v_x=-\partial\psi_B/\partial y,\ \ v_y=\partial\psi_B/\partial x$\\
+مختصات قطبی & $v_r=\pd{\phi}{r}=\dfrac1r\pd{\psi}{\theta}$،\newline $v_\theta=\dfrac1r\pd{\phi}{\theta}=-\pd{\psi}{r}$ & همان روابط با علامت مخالف\\
+پتانسیل مختلط & $F(z)=\phi+i\psi$ & $w(z)=\phi_B+i\psi_B$\\
+سرعت مختلط & $dF/dz=v_x-iv_y$ & $dw/dz=-v_x+iv_y$\\
+\midrule
+تبدیل & \multicolumn{2}{c}{$\phi_B=-\phi,\qquad\psi_B=-\psi,\qquad w(z)=-F(z)$}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{قاعده:} برای استفاده از فرمول‌های \lr{BSL} کافی است علامت $\phi$، $\psi$ و $w$ عوض شود؛ سرعت‌ها، فشارها و شکل خطوط جریان هیچ تغییری نمی‌کنند. مثلاً پتانسیل مختلط استوانه در \lr{BSL}، $w=-v_\infty R\,(z/R+R/z)$، همان $F=v_\infty(z+R^2/z)$ این فصل است.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{از معادله‌ی اویلر تا جریان پتانسیل}
+\label{sec:pot-euler}
+در فصل~\ref{ch:scaling} دیدیم که اگر فشار با مقیاس اینرسی $\Pi=\rho v_0^2$ بی‌بعد شود، معادله‌ی ناویر–استوکس به این صورت درمی‌آید:
+\[
+\frac{1}{\Sr}\pd{\scaled{\vect v}}{\scaled t}+[\scaled{\vect v}\cdot\scaled\nabla\scaled{\vect v}]=-\scaled\nabla\scaled{\Pm}+\frac{1}{\Rey}\scaled\nabla^2\scaled{\vect v}.
+\]
+در حد $\Rey\to\infty$ جمله‌ی ویسکوز کنار می‌رود و \key{معادله‌ی اویلر} به دست می‌آید؛ یعنی معادله‌ی حرکت سیالی که «اصطکاک داخلی» ندارد. شکل بعددار آن چنین است:\footnote{\lr{BSL, Eq.~3.5-9.}}
+\begin{equation}
+\rho\left(\pd{\vect v}{t}+[\vect v\cdot\nabla\vect v]\right)=-\nabla\Pm,
+\qquad \Pm=p+\rho gh .
+\label{eq:pot-euler}
+\end{equation}
+سیال بدون ویسکوزیته در طبیعت وجود ندارد؛ ولی معادله‌ی \eqref{eq:pot-euler} جریان سیالات کم‌ویسکوزیته (آب، هوا) را در $\Rey\gg1$، مثلاً حول اجسام خوش‌جریان، به خوبی توصیف می‌کند؛ به جز در نزدیکی بسیار زیاد سطح جسم و در پشت خط جدایش.
+
+معادله‌ی اویلر \key{نمی‌تواند شرط عدم لغزش را ارضا کند}. دلیل ریاضی آن ساده است: جمله‌ی ویسکوز تنها جمله‌ی شامل مشتق مرتبه‌ی دوم مکانی بود. با حذف آن، معادله مرتبه‌ی اول می‌شود و روی هر مرز فقط یک شرط را می‌پذیرد. شرطی که نگه داشته می‌شود \emph{عدم نفوذ} است ($\vect n\cdot\vect v=0$ روی دیواره‌ی ساکن)؛ سرعت مماسی روی دیواره هر چه از حل درآید همان است (\emph{لغزش کامل}). در واقعیت، در یک لایه‌ی بسیار نازک کنار دیواره جمله‌های ویسکوز و اینرسی هم‌مرتبه‌اند و سرعت در آن به صفر می‌رسد: \key{لایه‌ی مرزی} (فصل~\ref{ch:boundarylayer}). پس تصویر کلی یک جریان با $\Rey$ بالا سه ناحیه دارد (شکل~\ref{fig:pot-regions}).
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch09-flow-regions}
+  \caption{سه ناحیه‌ی یک جریان با عدد رینولدز بالا حول جسم خوش‌جریان. خطوط جریان، خطوط جریان \emph{دقیق} جریان پتانسیل حول بیضی هستند. ضخامت لایه‌ی مرزی و دنباله برای وضوح اغراق شده است.}
+  \label{fig:pot-regions}
+\end{figure}
+
+در ناحیه‌ی بیرونی سه فرض زیر را می‌پذیریم؛ مجموعه‌ی آن‌ها را \term{جریان پتانسیل}{potential flow} می‌نامند:
+\begin{enumerate}
+  \item \leavevmode\key{غیرلزج:} $\Rey\gg1$؛ جمله‌ی ویسکوز در برابر جمله‌ی اینرسی ناچیز است (معادله‌ی اویلر).
+  \item \leavevmode\key{تراکم‌ناپذیر:} $\divg\vect v=0$ (برای گازها یعنی عدد ماخ کمتر از حدود $0.3$).
+  \item \leavevmode\key{غیرچرخشی:} $\vect w=[\curl\vect v]=0$ در همه‌ی نقاط.
+\end{enumerate}
+
+\subsection{چرا جریان غیرچرخشی؟ معادله‌ی ورتیسیته}
+\label{sec:pot-why-irrotational}
+با گرفتن کرل از معادله‌ی ناویر–استوکس (فصل~\ref{ch:streamfn})، برای سیال تراکم‌ناپذیر با $\rho$ و $\mu$ ثابت و نیروی حجمی پایستار، نتیجه این است:
+\begin{equation}
+\DDt\vect w=[\vect w\cdot\nabla\vect v]+\nu\nabla^2\vect w,
+\qquad \vect w=[\curl\vect v],\quad \nu=\frac{\mu}{\rho}.
+\label{eq:pot-vorticity}
+\end{equation}
+در جریان صفحه‌ای ($v_z=0$ و بدون وابستگی به $z$) فقط $w_z$ وجود دارد و جمله‌ی $[\vect w\cdot\nabla\vect v]=w_z\,\partial\vect v/\partial z$ صفر است:
+\begin{equation}
+\DDt w_z=\nu\nabla^2w_z\qquad\text{(جریان صفحه‌ای)}.
+\label{eq:pot-vort2d}
+\end{equation}
+این معادله دقیقاً هم‌شکل معادله‌ی انرژی برای دما در یک سیال متحرک است ($DT/Dt=\alpha\nabla^2T$): ورتیسیته \emph{همراه سیال جابه‌جا می‌شود} و با ضریب نفوذ $\nu$ \emph{نفوذ می‌کند}، ولی در داخل سیال هیچ جمله‌ی «تولید»ی ندارد. ورتیسیته فقط روی مرزها تولید می‌شود؛ جایی که شرط عدم لغزش برش ایجاد می‌کند. دو نتیجه:
+\begin{itemize}
+  \item اگر $\nu\to0$، $Dw_z/Dt=0$: هر ذره‌ی سیال ورتیسیته‌ی خود را حفظ می‌کند. سیالی که از یک جریان یکنواخت در بالادست ($\vect w=0$) می‌آید، همه‌جا غیرچرخشی می‌ماند. در جریان سه‌بعدی هم، اگر $\vect w=0$ باشد سمت راست \eqref{eq:pot-vorticity} صفر است و ورتیسیته صفر می‌ماند (قضیه‌ی کلوین–هلمهولتز: \emph{در سیال غیرلزج، جریان غیرچرخشی غیرچرخشی می‌ماند}).
+  \item اگر $\nu$ کوچک ولی غیرصفر باشد، ورتیسیته‌ی تولیدشده روی دیواره در مدت $t$ تا فاصله‌ای از مرتبه‌ی $\sqrt{\nu t}$ نفوذ می‌کند (مسئله‌ی اول استوکس، فصل~\ref{ch:unsteady}). سیال حدود $t\sim L/v_\infty$ کنار جسم می‌ماند؛ پس
+  \begin{equation}
+  \delta\sim\sqrt{\frac{\nu L}{v_\infty}}=\frac{L}{\sqrt{\Rey}} .
+  \label{eq:pot-delta}
+  \end{equation}
+  ورتیسیته در لایه‌ای به این ضخامت (لایه‌ی مرزی) محبوس است و سپس با جریان به پایین‌دست برده می‌شود (دنباله). بیرون از این دو ناحیه جریان غیرچرخشی است. برای $\Rey=10^4$، $\delta/L\sim1\%$.
+\end{itemize}
+از این‌جا معمولاً گفته می‌شود «اگر جریانی بخواهد غیرچرخشی باشد، باید از نیروهای ویسکوز صرف‌نظر شود». به بیان دقیق‌تر: ویسکوزیته تنها راه ورود ورتیسیته از دیواره‌ها به داخل جریان است؛ هر جا ورتیسیته هنوز نرسیده، جریان غیرچرخشی است، حتی اگر سیال ویسکوز باشد.
+
+% ---------------------------------------------------------------------
+\section{پتانسیل سرعت و معادله‌ی لاپلاس}
+\label{sec:pot-laplace}
+می‌دانیم که کرل گرادیان هر میدان اسکالر صفر است. عکس این گزاره هم (در ناحیه‌ی همبند ساده) درست است: اگر $[\curl\vect v]=0$، تابعی اسکالر مثل $\phi$ وجود دارد که
+\begin{equation}
+\keyresult{\vect v=\nabla\phi}
+\label{eq:pot-def}
+\end{equation}
+(کافی است $\phi(\vect r)=\int_{\vect r_0}^{\vect r}\vect v\cdot d\vect l$ را تعریف کنیم؛ چون کرل صفر است، این انتگرال به مسیر بستگی ندارد.) $\phi$ را \term{پتانسیل سرعت}{velocity potential} می‌نامند و جریانی را که چنین تابعی دارد، \emph{جریان پتانسیل}. با جایگذاری در معادله‌ی پیوستگی $\divg\vect v=0$:
+\begin{equation}
+\keyresult{\nabla^2\phi=0}
+\label{eq:pot-laplace}
+\end{equation}
+\begin{itemize}
+  \item یک معادله‌ی \emph{خطی} اسکالر جای دستگاه غیرخطی پیوستگی و سه مولفه‌ی معادله‌ی حرکت را گرفته است. ابتدا $\phi$ و از آن سرعت را به دست می‌آوریم؛ معادله‌ی حرکت فقط برای محاسبه‌ی فشار به کار می‌رود (معادله‌ی برنولی، بخش~\ref{sec:pot-bernoulli}). به بیان دیگر، در جریان پتانسیل \emph{سینماتیک} سرعت را تعیین می‌کند و \emph{دینامیک} فقط فشار را.
+  \item زمان در \eqref{eq:pot-laplace} ظاهر نمی‌شود: میدان سرعت در هر لحظه فقط به شرایط مرزی همان لحظه بستگی دارد (جریان «شبه‌پایا»). ناپایایی فقط از راه مرزهای متحرک وارد می‌شود.
+  \item معادله‌ی لاپلاس همان معادله‌ی هدایت پایای گرما ($\nabla^2T=0$)، نفوذ پایا، الکتروستاتیک و جریان در محیط متخلخل (قانون دارسی\footnote{\lr{BSL, Problem 4C.3.}}) است؛ حل‌های آماده‌ی آن‌ها مستقیماً به کار می‌آیند.
+\end{itemize}
+
+\leavevmode\key{شرایط مرزی.}
+\begin{itemize}
+  \item روی دیواره‌ی جامد (عدم نفوذ): $\pd{\phi}{n}=\vect n\cdot\vect v=\vect n\cdot\vect V_{\text{دیواره}}$؛ برای دیواره‌ی ساکن $\partial\phi/\partial n=0$.
+  \item دور از جسم: $\nabla\phi\to\vect v_\infty$.
+  \item شرط عدم لغزش \emph{اعمال نمی‌شود}؛ معادله‌ی مرتبه‌ی دوم لاپلاس روی هر مرز فقط یک شرط می‌پذیرد که همان عدم نفوذ است.
+\end{itemize}
+
+\leavevmode\key{لاپلاسین و سرعت در مختصات منحنی‌الخط} (برای حل مسائل استوانه و کره لازم است):
+\begin{align}
+&\text{قطبی $(r,\theta)$:} &
+\nabla^2\phi&=\frac1r\pd{}{r}\left(r\pd{\phi}{r}\right)+\frac{1}{r^2}\pdd{\phi}{\theta}
+\label{eq:pot-lap-polar}\\
+&\text{کروی، متقارن محوری $(r,\theta)$:} &
+\nabla^2\phi&=\frac{1}{r^2}\pd{}{r}\left(r^2\pd{\phi}{r}\right)+\frac{1}{r^2\sin\theta}\pd{}{\theta}\left(\sin\theta\pd{\phi}{\theta}\right)
+\label{eq:pot-lap-sph}
+\end{align}
+و در هر دو حالت $v_r=\partial\phi/\partial r$ و $v_\theta=(1/r)\,\partial\phi/\partial\theta$.
+
+\leavevmode\key{تابع جریان در جریان دوبعدی.} در جریان صفحه‌ای، تابع جریان ($v_x=\partial\psi/\partial y$، $v_y=-\partial\psi/\partial x$) پیوستگی را خودبه‌خود ارضا می‌کند (فصل~\ref{ch:streamfn}). ورتیسیته بر حسب آن چنین است:
+\[
+w_z=\pd{v_y}{x}-\pd{v_x}{y}=-\left(\pdd{\psi}{x}+\pdd{\psi}{y}\right)=-\nabla^2\psi .
+\]
+پس شرط غیرچرخشی بودن یعنی
+\begin{equation}
+\nabla^2\psi=0 .
+\label{eq:pot-laplace-psi}
+\end{equation}
+در جریان پتانسیل دوبعدی \emph{هر دو} تابع $\phi$ و $\psi$ در معادله‌ی لاپلاس صدق می‌کنند (در مقایسه، معادله‌ی تابع جریان در جریان خزشی مرتبه‌ی چهارم است؛ فصل~\ref{ch:streamfn}). منحنی‌های $\psi=\text{ثابت}$ \key{خطوط جریان} و منحنی‌های $\phi=\text{ثابت}$ \key{خطوط هم‌پتانسیل} هستند.
+
+% ---------------------------------------------------------------------
+\section{معادله‌ی برنولی}
+\label{sec:pot-bernoulli}
+برای انتگرال‌گیری از معادله‌ی اویلر از اتحاد برداری زیر استفاده می‌کنیم:\footnote{\lr{BSL, Eq.~A.4-23.}}
+\begin{equation}
+[\vect v\cdot\nabla\vect v]=\nabla\left(\tfrac12v^2\right)-[\vect v\times[\curl\vect v]]
+=\nabla\left(\tfrac12v^2\right)-[\vect v\times\vect w].
+\label{eq:pot-identity}
+\end{equation}
+با این اتحاد، \eqref{eq:pot-euler} به شکل زیر درمی‌آید:\footnote{\lr{BSL, Eq.~4.3-2.}}
+\begin{equation}
+\rho\left(\pd{\vect v}{t}+\nabla\left(\tfrac12v^2\right)-[\vect v\times\vect w]\right)=-\nabla\Pm .
+\label{eq:pot-euler-lamb}
+\end{equation}
+\begin{enumerate}[label=(\abjad*)]
+  \item \leavevmode\key{پایا، در طول خط جریان} (جریان می‌تواند چرخشی باشد). \eqref{eq:pot-euler-lamb} را در $\vect v$ ضرب نقطه‌ای می‌کنیم. چون $[\vect v\times\vect w]$ بر $\vect v$ عمود است، $\vect v\cdot[\vect v\times\vect w]=0$ و
+  \[
+  \vect v\cdot\nabla\left(\tfrac12\rho v^2+\Pm\right)=0 .
+  \]
+  $\vect v\cdot\nabla$ مشتق در امتداد خط جریان (ضرب در $|\vect v|$) است؛ پس
+  \begin{equation}
+  \tfrac12\rho v^2+\Pm=\text{ثابت در طول هر خط جریان}.
+  \label{eq:pot-bern-sl}
+  \end{equation}
+  \item \leavevmode\key{پایا و غیرچرخشی.} با $\vect w=0$ کل گرادیان صفر است: $\nabla\left(\tfrac12\rho v^2+\Pm\right)=0$، پس\footnote{\lr{BSL, Eq.~4.3-5.}}
+  \begin{equation}
+  \keyresult{\tfrac12\rho v^2+\Pm=\text{ثابت (یکسان در کل میدان)}}
+  \label{eq:pot-bern}
+  \end{equation}
+  \item \leavevmode\key{ناپایا و غیرچرخشی.} با $\vect v=\nabla\phi$ داریم $\partial\vect v/\partial t=\nabla(\partial\phi/\partial t)$، پس $\nabla\left(\rho\,\partial\phi/\partial t+\tfrac12\rho v^2+\Pm\right)=0$:
+  \begin{equation}
+  \rho\pd{\phi}{t}+\tfrac12\rho v^2+\Pm=C(t).
+  \label{eq:pot-bern-unsteady}
+  \end{equation}
+  تابع $C(t)$ را می‌توان در $\phi$ جذب کرد، چون افزودن تابعی از $t$ به $\phi$ سرعت را تغییر نمی‌دهد.
+\end{enumerate}
+
+\leavevmode\key{تعبیر فیزیکی.} $\Pm=p+\rho gh$ شامل فشار و انرژی پتانسیل گرانشی است؛ پس \eqref{eq:pot-bern} می‌گوید مجموع «فشار + انرژی جنبشی + انرژی پتانسیل» در واحد حجم ثابت است. سیال بدون اصطکاک انرژی مکانیکی را تلف نمی‌کند و فقط فشار و انرژی جنبشی را به هم تبدیل می‌کند: \emph{هر جا سرعت زیاد شود، فشار کم می‌شود.}
+
+\leavevmode\key{تفاوت (الف) و (ب).} (الف) فقط به غیرلزج بودن نیاز دارد، ولی ثابت آن برای هر خط جریان می‌تواند متفاوت باشد. (ب) فرض قوی‌تر غیرچرخشی بودن را لازم دارد و یک ثابت برای کل میدان می‌دهد. وقتی همه‌ی خطوط جریان از یک جریان یکنواخت در بالادست آمده‌اند، این دو یکی می‌شوند. (برای سیال تراکم‌پذیر نیز رابطه‌ی مشابهی در طول خط جریان برقرار است.\footnote{\lr{BSL, Eq.~3.5-12.}})
+
+\leavevmode\key{پیوند با مقیاس فشار.} شکل بی‌بعد اویلر پایا، $[\scaled{\vect v}\cdot\scaled\nabla\scaled{\vect v}]=-\scaled\nabla\scaled\Pm$، برای جریان غیرچرخشی می‌دهد $\scaled\Pm+\tfrac12\scaled v^2=\text{ثابت}$. یعنی تغییرات فشار از مرتبه‌ی $\rho v_0^2$ است؛ این همان دلیل درستی مقیاس اینرسی $\Pi=\rho v_0^2$ است که در فصل~\ref{ch:scaling} به دست آمد.
+
+دو کمیت که در ادامه زیاد به کار می‌آیند:
+\begin{equation}
+\Pm_0=\Pm_\infty+\tfrac12\rho v_\infty^2\quad\text{(فشار سکون)},
+\qquad
+C_p\equiv\frac{\Pm-\Pm_\infty}{\tfrac12\rho v_\infty^2}=1-\frac{v^2}{v_\infty^2}\quad\text{(ضریب فشار)}.
+\label{eq:pot-cp}
+\end{equation}
+در جریان پایای پتانسیل، بیشترین فشار در \key{نقاط سکون} ($\vect v=0$) است و آن‌جا $C_p=1$.
+
+\begin{supp}[چرا جمله‌ی ویسکوز در جریان پتانسیل خودبه‌خود صفر می‌شود؟]
+برای هر میدان برداری اتحاد $\nabla^2\vect v=\nabla(\divg\vect v)-[\curl[\curl\vect v]]$ برقرار است. برای جریان تراکم‌ناپذیر:
+\[
+\nabla^2\vect v=-[\curl\vect w]
+\qquad\xrightarrow{\ \vect w=0\ }\qquad
+\mu\nabla^2\vect v=0 \quad\text{(به طور یکسان)}.
+\]
+\begin{itemize}
+  \item پس \emph{هر} جریان پتانسیل تراکم‌ناپذیر، با هر مقدار $\mu$، \key{حل دقیق معادله‌ی ناویر–استوکس} است و فشار آن دقیقاً از برنولی به دست می‌آید. تنها چیزی که نقض می‌شود \emph{شرط مرزی} عدم لغزش است، نه خود معادله. پس خطای نظریه‌ی پتانسیل در معادله نیست، در شرط مرزی است.
+  \item این به معنای صفر بودن تنش ویسکوز نیست. با $\vect v=\nabla\phi$ داریم $\tens\tau=-\mu[\nabla\vect v+(\nabla\vect v)\T]=-2\mu\,\nabla\nabla\phi\neq0$ (مثلاً جریان نقطه‌ی سکون بخش~\ref{sec:pot-corner} کرنش خالص است). فقط \emph{دیورژانس} آن صفر است؛ یعنی نیروهای ویسکوز روی هر المان سیال یکدیگر را خنثی می‌کنند و برآیند ندارند. اتلاف ویسکوز صفر نیست؛ انرژی آن از مرزها تأمین می‌شود.
+  \item \textbf{مثال از فصل~\ref{ch:solving}.} جریان کوئت بین دو استوانه‌ی هم‌محور با استوانه‌ی داخلی (شعاع $R_i$، سرعت زاویه‌ای $\Omega$) در حال چرخش را در نظر می‌گیریم و شعاع استوانه‌ی بیرونی را به بی‌نهایت می‌بریم:
+  \[
+  v_\theta=\Omega\,\frac{R_i^2/r-\kappa^2r}{1-\kappa^2},\quad \kappa=\frac{R_i}{R}
+  \qquad\xrightarrow{\ R\to\infty\ (\kappa\to0)\ }\qquad
+  v_\theta=\frac{\Omega R_i^2}{r}.
+  \]
+  این همان \emph{گردابه‌ی آزاد} بخش~\ref{sec:pot-elementary} با $\Gamma=2\pi\Omega R_i^2$ است: جریانی غیرچرخشی که هم معادله‌ی ناویر–استوکس و هم شرط عدم لغزش ($v_\theta(R_i)=\Omega R_i$) را ارضا می‌کند. با این حال تنش برشی صفر نیست: $\tau_{r\theta}=-\mu r\,\frac{d}{dr}(v_\theta/r)=2\mu\Omega R_i^2/r^2$، و برای چرخاندن استوانه گشتاوری به اندازه‌ی $4\pi\mu\Omega R_i^2$ بر واحد طول لازم است.
+\end{itemize}
+\textbf{نتیجه:} «غیرلزج» در جریان پتانسیل یعنی «برآیند نیروی ویسکوز صفر است»، نه «ویسکوزیته صفر است». ویسکوزیته فقط جایی اثر خالص دارد که ورتیسیته وجود دارد: لایه‌ی مرزی و دنباله.
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{جریان پتانسیل دوبعدی و پتانسیل مختلط}
+\label{sec:pot-complex}
+در جریان صفحه‌ای هر دو تابع $\phi$ و $\psi$ وجود دارند: $\psi$ به خاطر پیوستگی و $\phi$ به خاطر غیرچرخشی بودن. با مساوی قرار دادن دو بیان سرعت‌ها:
+\begin{equation}
+\keyresult{\pd{\phi}{x}=\pd{\psi}{y},\qquad \pd{\phi}{y}=-\pd{\psi}{x}}
+\qquad\text{(کوشی–ریمان)}
+\label{eq:pot-cr}
+\end{equation}
+این‌ها همان \term{معادلات کوشی–ریمان}{Cauchy–Riemann equations} هستند؛ شرط لازم و کافی برای اینکه تابع مختلط
+\begin{equation}
+F(z)=\phi(x,y)+i\,\psi(x,y),\qquad z=x+iy=re^{i\theta}
+\label{eq:pot-F}
+\end{equation}
+\term{تحلیلی}{analytic} باشد. $F$ را \term{پتانسیل مختلط}{complex potential} می‌نامند. نتیجه‌ی مهم: \key{هر تابع تحلیلی $F(z)$ یک جریان پتانسیل دوبعدی را توصیف می‌کند}؛ بخش حقیقی آن پتانسیل سرعت و بخش موهومی آن تابع جریان است. مشتق $F$، \term{سرعت مختلط}{complex velocity}، مستقیماً مولفه‌های سرعت را می‌دهد:
+\begin{equation}
+\keyresult{\od{F}{z}=v_x-i\,v_y=(v_r-i\,v_\theta)\,e^{-i\theta}},
+\qquad \left|\od{F}{z}\right|=|\vect v| .
+\label{eq:pot-dFdz}
+\end{equation}
+(چون مشتق تابع تحلیلی به جهت بستگی ندارد، می‌توان در جهت $x$ مشتق گرفت: $dF/dz=\partial\phi/\partial x+i\,\partial\psi/\partial x=v_x-iv_y$.) \key{نقاط سکون} جاهایی هستند که $dF/dz=0$.
+
+\leavevmode\key{دستورالعمل:} (۱) $F(z)$ با جایگذاری $z=x+iy$ یا $z=re^{i\theta}$ به بخش حقیقی و موهومی تجزیه می‌شود تا $\phi$ و $\psi$ به دست آیند؛ (۲) سرعت از \eqref{eq:pot-dFdz} حساب می‌شود؛ (۳) فشار از برنولی \eqref{eq:pot-bern} به دست می‌آید.
+
+ویژگی‌های مفید:\bsl{4.3}
+\begin{enumerate}[label=(\abjad*)]
+  \item خطوط جریان همه‌جا بر خطوط هم‌پتانسیل عمودند: از \eqref{eq:pot-cr}، $\nabla\phi\cdot\nabla\psi=\phi_x\psi_x+\phi_y\psi_y=\psi_y\psi_x-\psi_x\psi_y=0$. این ویژگی برای رسم دستی «شبکه‌ی جریان» (\lr{flow net}) به کار می‌رود.
+  \item جای خطوط جریان و هم‌پتانسیل را می‌توان عوض کرد ($F\to-iF$) و جواب یک مسئله‌ی دیگر را به دست آورد.
+  \item \leavevmode\key{هر خط جریان را می‌توان با یک دیواره‌ی جامد جایگزین کرد}، چون شرط مرزی جریان پتانسیل روی دیواره فقط صفر بودن سرعت عمودی است؛ سرعت مماسی آزاد است (فرض لغزش کامل).
+  \item دبی حجمی (بر واحد عمق) بین دو خط جریان برابر اختلاف مقادیر $\psi$ آن‌هاست (فصل~\ref{ch:streamfn}).
+\end{enumerate}
+گاهی پیدا کردن تابع وارون $z(F)$ آسان‌تر است؛ جریان ورودی به یک کانال را می‌توان این‌گونه حل کرد.\footnote{\lr{BSL, Example 4.3-2.}} روش کلی‌تر، \emph{نگاشت همدیس} (\lr{conformal mapping}) است که جواب یک هندسه‌ی ساده را به هندسه‌ی پیچیده‌تر منتقل می‌کند؛ خطوط جریان بیضی در شکل~\ref{fig:pot-regions} با همین روش از جواب استوانه (بخش~\ref{sec:pot-cylinder}) رسم شده‌اند.
+
+\begin{supp}[یادآوری توابع مختلط]
+\textbf{نمایش.} $z=x+iy=re^{i\theta}$ با $e^{i\theta}=\cos\theta+i\sin\theta$. چند تابع پرکاربرد:
+\[
+z^\alpha=r^\alpha e^{i\alpha\theta}=r^\alpha(\cos\alpha\theta+i\sin\alpha\theta),\qquad
+\ln z=\ln r+i\theta,\qquad
+\frac1z=\frac{e^{-i\theta}}{r}=\frac{\cos\theta-i\sin\theta}{r}.
+\]
+\textbf{تحلیلی بودن.} $F$ در یک نقطه تحلیلی است اگر $dF/dz=\lim_{\Delta z\to0}\Delta F/\Delta z$ وجود داشته باشد و \emph{به جهت $\Delta z$ بستگی نداشته باشد}. در جهت $x$ ($\Delta z=\Delta x$) و در جهت $y$ ($\Delta z=i\Delta y$):
+\[
+\od{F}{z}=\pd{\phi}{x}+i\pd{\psi}{x}
+\qquad\text{و}\qquad
+\od{F}{z}=\frac1i\left(\pd{\phi}{y}+i\pd{\psi}{y}\right)=\pd{\psi}{y}-i\pd{\phi}{y}.
+\]
+برابری بخش‌های حقیقی و موهومی، همان کوشی–ریمان \eqref{eq:pot-cr} است.
+
+\textbf{چرا بخش حقیقی و موهومی هارمونیک‌اند؟} از \eqref{eq:pot-cr}: $\phi_{xx}=\psi_{yx}$ و $\phi_{yy}=-\psi_{xy}$؛ جمع آن‌ها $\nabla^2\phi=0$ است. به همین ترتیب $\psi_{xx}=-\phi_{yx}$ و $\psi_{yy}=\phi_{xy}$، پس $\nabla^2\psi=0$. یعنی تحلیلی بودن، هم پیوستگی و هم غیرچرخشی بودن را یک‌جا تضمین می‌کند.
+
+\textbf{کدام توابع تحلیلی‌اند؟} چندجمله‌ای‌ها، $e^z$، $\sin z$ و ترکیب آن‌ها همه‌جا؛ $1/z$، $\ln z$ و $z^\alpha$ به جز در $z=0$ (این نقاط تکین همان چشمه، گردابه، دوقطبی یا گوشه‌اند). تابعی که به $\bar z=x-iy$ وابسته باشد (مثل $|z|^2=z\bar z$) تحلیلی نیست.
+
+\textbf{مثال.} $F=z^2=(x+iy)^2$: $\phi=x^2-y^2$ و $\psi=2xy$. کوشی–ریمان: $\phi_x=2x=\psi_y$ و $\phi_y=-2y=-\psi_x$. سرعت: $dF/dz=2z=2x+2iy$، پس $v_x=2x$ و $v_y=-2y$؛ این جریان نقطه‌ی سکون روی دیواره‌ی $y=0$ است (بخش~\ref{sec:pot-corner}).
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{جریان‌های پایه و اصل برهم‌نهی}
+\label{sec:pot-elementary}
+جدول~\ref{tab:pot-elementary} و شکل~\ref{fig:pot-elementary} چند پتانسیل مختلط ساده و جریان متناظر آن‌ها را نشان می‌دهند. همه‌ی آن‌ها را با دستورالعمل بخش قبل می‌توان بررسی کرد.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.6}
+\caption{جریان‌های پایه‌ی دوبعدی (قرارداد این فصل؛ در قرارداد \lr{BSL} علامت $\phi$ و $\psi$ عوض می‌شود).}
+\label{tab:pot-elementary}
+\begin{tabular}{>{\raggedleft\arraybackslash}p{2.3cm}cccc}
+\toprule
+جریان & $F(z)$ & $\phi$ & $\psi$ & سرعت\\
+\midrule
+یکنواخت & $v_\infty z$ & $v_\infty x$ & $v_\infty y$ & $v_x=v_\infty$\\[4pt]
+چشمه / چاه & $\dfrac{m}{2\pi}\ln z$ & $\dfrac{m}{2\pi}\ln r$ & $\dfrac{m}{2\pi}\theta$ & $v_r=\dfrac{m}{2\pi r}$\\[4pt]
+گردابه‌ی آزاد & $-\dfrac{i\Gamma}{2\pi}\ln z$ & $\dfrac{\Gamma}{2\pi}\theta$ & $-\dfrac{\Gamma}{2\pi}\ln r$ & $v_\theta=\dfrac{\Gamma}{2\pi r}$\\[4pt]
+دوقطبی & $\dfrac{\lambda}{z}$ & $\dfrac{\lambda\cos\theta}{r}$ & $-\dfrac{\lambda\sin\theta}{r}$ & $\begin{array}{c}v_r=-\lambda\cos\theta/r^2\\ v_\theta=-\lambda\sin\theta/r^2\end{array}$\\[4pt]
+گوشه & $c\,z^\alpha$ & $c\,r^\alpha\cos\alpha\theta$ & $c\,r^\alpha\sin\alpha\theta$ & $\begin{array}{c}v_r=c\alpha r^{\alpha-1}\cos\alpha\theta\\ v_\theta=-c\alpha r^{\alpha-1}\sin\alpha\theta\end{array}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch09-elementary-flows}
+  \caption{جریان‌های پایه: خطوط جریان (پیوسته، با جهت) و خطوط هم‌پتانسیل (خط‌چین). در همه‌ی حالت‌ها دو دسته منحنی بر هم عمودند.}
+  \label{fig:pot-elementary}
+\end{figure}
+
+\begin{itemize}
+  \item \leavevmode\key{جریان یکنواخت.} $F=v_\infty z$. اگر جریان با محور $x$ زاویه‌ی $\gamma$ بسازد، $F=v_\infty e^{-i\gamma}z$.
+  \item \leavevmode\key{چشمه و چاه خطی.} $F=(m/2\pi)\ln z$؛ سیال به طور شعاعی و یکنواخت از مبدأ بیرون می‌آید. $m$ دبی حجمی بر واحد طول چشمه است ($\text{m}^2/\text{s}$): $\int_0^{2\pi}v_r\,r\,d\theta=m$. برای $m<0$ جریان به سمت مبدأ است (چاه). کاربرد: جریان شعاعی به سمت یک چاه در لایه‌ی متخلخل.\footnote{\lr{BSL, Problem 4B.8.}}
+  \item \leavevmode\key{گردابه‌ی آزاد (خطی).} $F=-(i\Gamma/2\pi)\ln z$؛ خطوط جریان دایره‌اند و $v_\theta=\Gamma/2\pi r$ (برای $\Gamma>0$ پادساعت‌گرد). $\Gamma=\oint\vect v\cdot d\vect l=2\pi r\,v_\theta$ \term{چرخش}{circulation} است و برای هر مسیر بسته‌ی دور مبدأ یکی است. به جز در خود مبدأ ورتیسیته صفر است.\footnote{\lr{BSL, Problem 4B.7.}}
+  \item \leavevmode\key{دوقطبی.} یک چشمه با قدرت $m$ در $z=-\varepsilon$ و یک چاه با همان قدرت در $z=+\varepsilon$:
+  \[
+  F=\frac{m}{2\pi}\left[\ln(z+\varepsilon)-\ln(z-\varepsilon)\right]
+  =\frac{m}{2\pi}\ln\frac{1+\varepsilon/z}{1-\varepsilon/z}
+  \approx\frac{m}{2\pi}\cdot\frac{2\varepsilon}{z}
+  \quad\xrightarrow{\ \varepsilon\to0,\ m\varepsilon/\pi=\lambda\ }\quad
+  F=\frac{\lambda}{z}.
+  \]
+  خطوط جریان دایره‌هایی مماس بر محور $x$ در مبدأ و خطوط هم‌پتانسیل دایره‌هایی مماس بر محور $y$ هستند (شکل~\ref{fig:pot-elementary}-د).
+\end{itemize}
+
+\leavevmode\key{اصل برهم‌نهی.} معادله‌ی لاپلاس خطی است؛ پس جمع چند پتانسیل (یا چند پتانسیل مختلط) هم یک جریان پتانسیل است. سرعت‌ها هم جمع می‌شوند، ولی \emph{فشارها جمع نمی‌شوند}، چون برنولی نسبت به سرعت غیرخطی است ($v^2$). نمونه‌ها:
+\begin{itemize}
+  \item یکنواخت + چشمه = \emph{نیم‌جسم رانکین}: $F=v_\infty z+(m/2\pi)\ln z$. نقطه‌ی سکون جایی است که $dF/dz=v_\infty+m/(2\pi z)=0$، یعنی در $x_s=-m/(2\pi v_\infty)$. خط جریانی که از نقطه‌ی سکون می‌گذرد، سطح جسمی است که پهنای آن در پایین‌دست به $m/v_\infty$ می‌رسد (همه‌ی دبی چشمه درون آن می‌ماند).
+  \item یکنواخت + دوقطبی = \emph{استوانه} (بخش بعد).
+  \item استوانه + گردابه = استوانه‌ی چرخان: جریان دیگر متقارن نیست و نیروی برآ به اندازه‌ی $\rho v_\infty|\Gamma|$ بر واحد طول، عمود بر جریان، ایجاد می‌شود (قضیه‌ی کوتا–ژوکوفسکی؛ اثر ماگنوس). نیروی پسا باز هم صفر است.
+\end{itemize}
+
+\begin{supp}[گردابه‌ی آزاد در برابر چرخش صلب: «حرکت دایره‌ای» با «چرخش» یکی نیست]
+در \emph{چرخش صلب}، $v_\theta=\omega r$، ورتیسیته $w_z=\frac1r\frac{d}{dr}(rv_\theta)=2\omega$ است. همان رابطه برای گردابه‌ی آزاد:
+\[
+v_\theta=\frac{\Gamma}{2\pi r}\quad\Longrightarrow\quad w_z=\frac1r\od{}{r}\left(\frac{\Gamma}{2\pi}\right)=0\qquad(r\neq0).
+\]
+در هر دو جریان ذرات روی دایره می‌گردند، ولی فقط اولی چرخشی است (تصویر چرخ‌پره‌ای در فصل~\ref{ch:streamfn}). دلیلش را با دو چوب کوچک عمود بر هم روی سطح سیال می‌توان دید: در گردابه‌ی آزاد، چوب مماسی با سرعت زاویه‌ای $v_\theta/r=+\Gamma/2\pi r^2$ (پادساعت‌گرد) می‌چرخد، ولی چوب شعاعی، چون سر بیرونی‌اش کندتر از سر درونی حرکت می‌کند، با $\partial v_\theta/\partial r=-\Gamma/2\pi r^2$ (ساعت‌گرد) می‌چرخد. میانگین این دو، که همان $\tfrac12w_z$ است، صفر است: المان دور مبدأ می‌گردد ولی جهتش ثابت می‌ماند، مثل کابین چرخ‌وفلک. گردابه‌های واقعی (وان حمام، گردباد، مخزن همزن‌دار) ترکیبی از این دو هستند: هسته‌ای با چرخش صلب و بیرون آن گردابه‌ی آزاد (\emph{گردابه‌ی رانکین})؛ در هسته، ورتیسیته‌ی متمرکز با ویسکوزیته پخش شده است.\footnote{\lr{BSL, Problem 4B.7.}}
+\end{supp}
+
+% ---------------------------------------------------------------------
+\section{جریان پتانسیل حول استوانه}
+\label{sec:pot-cylinder}
+\textbf{مسئله.}\footnote{\lr{BSL, Example 4.3-1; Deen, Example 8.3-1.}} استوانه‌ای بلند به شعاع $R$ در جریانی قرار دارد که دور از استوانه یکنواخت و برابر $v_\infty$ در جهت $+x$ است و فشار اصلاح‌شده‌ی دوردست $\Pm_\infty$ است. زاویه‌ی $\theta$ از محور $+x$ (پایین‌دست) سنجیده می‌شود؛ نقطه‌ی سکون جلویی در $\theta=\pi$ است. گاهی زاویه را از نقطه‌ی سکون جلویی می‌سنجند: $\beta=\pi-\theta$.
+
+\textbf{(الف) پتانسیل مختلط.} جریان یکنواخت به علاوه‌ی یک دوقطبی با $\lambda=v_\infty R^2$:
+\begin{equation}
+\keyresult{F(z)=v_\infty\left(z+\frac{R^2}{z}\right)}
+\label{eq:pot-cyl-F}
+\end{equation}
+با $z=re^{i\theta}$ و $1/z=e^{-i\theta}/r$:
+\begin{equation}
+\phi=v_\infty\left(r+\frac{R^2}{r}\right)\cos\theta,
+\qquad
+\psi=v_\infty\left(r-\frac{R^2}{r}\right)\sin\theta .
+\label{eq:pot-cyl-psi}
+\end{equation}
+شرط‌ها برقرارند: روی $r=R$، $\psi=0$؛ یعنی دایره یک خط جریان است و سیال از آن عبور نمی‌کند. دور از استوانه هم $F\to v_\infty z$. به شکل بی‌بعد ($\Psi=\psi/v_\infty R$، $X=x/R$، $Y=y/R$):
+\[
+\Psi=Y\left(1-\frac{1}{X^2+Y^2}\right).
+\]
+خط $\Psi=0$ شامل محور $x$ و دایره‌ی واحد است (شکل~\ref{fig:pot-cylinder}).\footnote{\lr{BSL, Fig.~4.3-1.}}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch09-cylinder-streamlines}
+  \caption{خطوط جریان پتانسیل حول استوانه، $\Psi=\psi/v_\infty R=\pm0.1,\pm0.3,\pm0.6,\pm1.0,\pm1.45,\pm2.0$ (رسم‌شده از رابطه‌ی \eqref{eq:pot-cyl-psi}). $A$ و $B$ نقاط سکون جلویی و عقبی‌اند. الگو نسبت به محور $y$ (جلو و عقب) کاملاً متقارن است.}
+  \label{fig:pot-cylinder}
+\end{figure}
+
+\textbf{(ب) سرعت.} از \eqref{eq:pot-dFdz}:
+\[
+\od{F}{z}=v_\infty\left(1-\frac{R^2}{z^2}\right)=v_\infty\left[1-\frac{R^2}{r^2}(\cos2\theta-i\sin2\theta)\right]
+\]
+\begin{equation}
+\begin{aligned}
+v_x&=v_\infty\left(1-\frac{R^2}{r^2}\cos2\theta\right), &
+v_y&=-v_\infty\frac{R^2}{r^2}\sin2\theta ,\\
+v_r&=v_\infty\left(1-\frac{R^2}{r^2}\right)\cos\theta, &
+v_\theta&=-v_\infty\left(1+\frac{R^2}{r^2}\right)\sin\theta .
+\end{aligned}
+\label{eq:pot-cyl-v}
+\end{equation}
+روی سطح استوانه ($r=R$):
+\begin{equation}
+v_r=0,\qquad \keyresult{v_\theta=-2v_\infty\sin\theta},\qquad v^2=4v_\infty^2\sin^2\theta .
+\label{eq:pot-cyl-surface}
+\end{equation}
+سرعت مماسی روی سطح صفر نیست: سیال روی دیواره می‌لغزد. سرعت در $\theta=0$ و $\pi$ صفر است (نقاط سکون) و در بالا و پایین استوانه ($\theta=\pm\pi/2$) به بیشینه‌ی $2v_\infty$ می‌رسد. اختلال سرعت با $(R/r)^2$ میرا می‌شود؛ مثلاً در $r=3R$ حدود $11\%$ است.
+
+\textbf{(ج) توزیع فشار.} جریان غیرچرخشی است، پس برنولی \eqref{eq:pot-bern} با یک ثابت در همه‌جا برقرار است: $\Pm+\tfrac12\rho v^2=\Pm_\infty+\tfrac12\rho v_\infty^2$. روی سطح، با \eqref{eq:pot-cyl-surface}:
+\begin{equation}
+\keyresult{\Pm-\Pm_\infty=\tfrac12\rho v_\infty^2\left(1-4\sin^2\theta\right)}
+\qquad\Longleftrightarrow\qquad
+C_p=1-4\sin^2\theta .
+\label{eq:pot-cyl-p}
+\end{equation}
+در کل میدان:\footnote{\lr{Deen, Eq.~8.3-15.}} $C_p=2(R/r)^2\cos2\theta-(R/r)^4$.
+
+\textbf{(د) نیرو بر استوانه.} نیروی فشار بر واحد طول برابر $-\oint\Pm\,\vect n\,dS$ است با $\vect n=\uvec r=(\cos\theta,\sin\theta)$ و $dS=R\,d\theta$. چون $\oint\Pm_\infty\vect n\,dS=0$:
+\begin{align*}
+F_x&=-\tfrac12\rho v_\infty^2R\int_0^{2\pi}\left(1-4\sin^2\theta\right)\cos\theta\,d\theta
+=-\tfrac12\rho v_\infty^2R\left[\sin\theta-\tfrac43\sin^3\theta\right]_0^{2\pi}=0,\\
+F_y&=-\tfrac12\rho v_\infty^2R\int_0^{2\pi}\left(1-4\sin^2\theta\right)\sin\theta\,d\theta=0 .
+\end{align*}
+نیروی پسا و برآ هر دو صفرند. در این مدل تنش برشی هم وجود ندارد. پس \key{جریان پتانسیل هیچ نیروی پسایی بر استوانه وارد نمی‌کند}؛ این نتیجه که با تجربه‌ی روزمره در تضاد است، \term{پارادوکس دالامبر}{d'Alembert's paradox} نام دارد و برای هر جسم با هر شکلی در جریان پتانسیل پایا برقرار است.
+
+\leavevmode\key{چرا؟} دو دلیل که هر دو به حذف ویسکوزیته برمی‌گردند:
+\begin{enumerate}
+  \item بدون ویسکوزیته تنش برشی روی دیواره وجود ندارد، پس \emph{پسای اصطکاکی} صفر است.
+  \item بدون لایه‌ی مرزی \emph{جدایش} رخ نمی‌دهد و توزیع فشار جلو و عقب متقارن می‌ماند ($\sin^2\theta$ نسبت به $\theta=\pi/2$ متقارن است)؛ پس \emph{پسای فشاری (شکلی)} هم صفر است.
+\end{enumerate}
+در جریان واقعی، روی نیمه‌ی عقبی فشار در جهت جریان \emph{افزایش} می‌یابد (\term{گرادیان فشار نامطلوب}{adverse}): از $C_p=-3$ در بالای استوانه به $C_p=+1$ در نقطه‌ی سکون عقبی. سیال کندشده‌ی درون لایه‌ی مرزی انرژی جنبشی کافی برای بالا رفتن از این «تپه‌ی فشار» ندارد، از سطح جدا می‌شود و دنباله‌ای کم‌فشار پشت جسم می‌سازد. اختلاف فشار جلو و عقب همان پسای فشاری است. این پارادوکس را پرانتل در ۱۹۰۴ با نظریه‌ی لایه‌ی مرزی حل کرد (فصل~\ref{ch:boundarylayer}). همان‌طور که \lr{BSL} اشاره می‌کند،\bsl{4.3} این دیگر پارادوکس نیست؛ فقط نتیجه‌ی این است که سیال غیرلزج اجازه‌ی اعمال شرط عدم لغزش را نمی‌دهد.
+
+\begin{workedex}[ضریب فشار روی استوانه و مقایسه با جریان واقعی]
+با $\beta=\pi-\theta$ (زاویه از نقطه‌ی سکون جلویی)، $\sin^2\theta=\sin^2\beta$ و $C_p=1-4\sin^2\beta$ (شکل~\ref{fig:pot-cp}).
+\begin{enumerate}
+  \item \textbf{فشار کجا برابر فشار دوردست است؟} $C_p=0\Rightarrow\sin^2\beta=\tfrac14\Rightarrow\beta=30^\circ$ و $150^\circ$. پس فقط در $30^\circ$ اول (و آخر) فشار سطح از فشار دوردست بیشتر است؛ بیشتر سطح استوانه زیر «مکش» است.
+  \item \textbf{کمینه:} $C_{p,\min}=-3$ در $\beta=90^\circ$، جایی که $v=2v_\infty$.
+  \item \textbf{گرادیان فشار روی سطح:} $\dfrac{d\Pm}{d\beta}=-4\rho v_\infty^2\sin\beta\cos\beta$. برای $0<\beta<90^\circ$ منفی است (مطلوب، سیال شتاب می‌گیرد) و برای $90^\circ<\beta<180^\circ$ مثبت (نامطلوب، سیال کند می‌شود).
+  \item \textbf{پسای فشاری بر حسب $C_p$.} با $\vect n=(-\cos\beta,\sin\beta)$ برای نقطه‌ای در زاویه‌ی $\beta$، نیروی پسا بر واحد طول $F_D=R\oint(\Pm-\Pm_\infty)\cos\beta\,d\beta$ است. با تعریف $C_D=F_D/(\tfrac12\rho v_\infty^2\cdot2R)$ و تقارن بالا و پایین:
+  \[
+  C_D=\int_0^{\pi}C_p(\beta)\cos\beta\,d\beta .
+  \]
+  برای جریان پتانسیل: $\int_0^\pi(1-4\sin^2\beta)\cos\beta\,d\beta=\left[\sin\beta-\tfrac43\sin^3\beta\right]_0^\pi=0$.
+  \item \textbf{جریان واقعی (کیفی).} در محدوده‌ی زیربحرانی ($10^4\lesssim\Rey\lesssim2\times10^5$) لایه‌ی مرزی آرام در حدود $\beta\approx80^\circ$ جدا می‌شود. کمینه‌ی $C_p$ فقط حدود $-1.2$ است و در کل ناحیه‌ی جداشده فشار تقریباً ثابت و برابر \emph{فشار پایه} $C_{pb}\approx-1.2$ می‌ماند (خط‌چین شکل~\ref{fig:pot-cp}). فشار پشت استوانه دیگر به $+1$ برنمی‌گردد.
+  \item \textbf{یک مدل خام برای پسا.} فرض می‌کنیم $C_p$ تا جایی که به $C_{pb}=-1.2$ برسد از جریان پتانسیل پیروی کند و بعد ثابت بماند. نقطه‌ی تغییر: $\sin^2\beta_s=(1-C_{pb})/4=0.55$، یعنی $\beta_s\approx48^\circ$ و $\sin\beta_s=0.742$:
+  \[
+  C_D\approx\underbrace{\left[\sin\beta-\tfrac43\sin^3\beta\right]_0^{\beta_s}}_{0.742-0.544=0.198}
+  +\underbrace{C_{pb}\left(\sin\pi-\sin\beta_s\right)}_{(-1.2)(-0.742)=0.890}\approx1.09 .
+  \]
+  مقدار تجربی در این محدوده $C_D\approx1.2$ است. پس تقریباً همه‌ی پسا از \emph{کم‌فشاری پشت جسم} ناشی از جدایش است. سهم اصطکاک در این رینولدزها فقط چند درصد است.
+  \item \textbf{بحران پسا.} در $\Rey\gtrsim3\times10^5$ لایه‌ی مرزی پیش از جدایش آشفته می‌شود، دیرتر (حدود $120^\circ$) جدا می‌شود و فشار پایه بالاتر می‌رود ($C_{pb}\approx-0.3$، منحنی نقطه‌چین). در نتیجه $C_D$ ناگهان به حدود $0.3$ می‌افتد. همین پدیده برای کره هم رخ می‌دهد؛ سطح توپ گلف را به همین دلیل پر از فرورفتگی (\lr{dimple}) می‌سازند تا لایه‌ی مرزی زودتر آشفته شود و پسا کم شود.
+\end{enumerate}
+\end{workedex}
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch09-cp-cylinder}
+  \caption{ضریب فشار روی سطح استوانه بر حسب زاویه از نقطه‌ی سکون جلویی. منحنی پیوسته: جریان پتانسیل، $C_p=1-4\sin^2\beta$. خط‌چین و نقطه‌چین: شکل \emph{کیفی} توزیع اندازه‌گیری‌شده در رژیم زیربحرانی و فوق‌بحرانی (داده‌ی دقیق نیستند).}
+  \label{fig:pot-cp}
+\end{figure}
+
+\begin{workedex}[هوا حول یک استوانه: فشار سکون و بیشینه‌ی سرعت]
+هوای $20^\circ\text{C}$ ($\rho=1.20\ \text{kg/m}^3$، $\mu=1.8\times10^{-5}\ \text{Pa·s}$) با سرعت $v_\infty=10\ \text{m/s}$ عمود بر استوانه‌ای به قطر $D=5\ \text{cm}$ جریان دارد.
+
+\textbf{(الف) آیا جریان پتانسیل مدل مناسبی است؟}
+\begin{gather*}
+\Rey=\frac{\rho v_\infty D}{\mu}=\frac{1.20\times10\times0.05}{1.8\times10^{-5}}=3.3\times10^4\gg1,\\
+\delta\sim\frac{D}{\sqrt{\Rey}}=\frac{0.05\ \text{m}}{183}\approx0.27\ \text{mm}\ll D .
+\end{gather*}
+لایه‌ی مرزی بسیار نازک است، پس روی نیمه‌ی جلویی (پیش از جدایش) جریان پتانسیل تقریب خوبی است. عدد ماخ بر پایه‌ی بیشینه‌ی سرعت $2v_\infty/c=20/343\approx0.06$ است، پس فرض تراکم‌ناپذیری هم برقرار است (تغییر نسبی چگالی از مرتبه‌ی $\text{Ma}^2/2\approx0.2\%$).
+
+\textbf{(ب) فشار سکون.} در نقطه‌ی $A$ ($v=0$):
+\[
+\Pm_0-\Pm_\infty=\tfrac12\rho v_\infty^2=\tfrac12(1.20)(10)^2=60\ \text{Pa},
+\]
+که با یک مانومتر آبی ستونی به ارتفاع $60/(998\times9.81)\approx6.1\ \text{mm}$ نشان داده می‌شود (اساس لوله‌ی پیتو).
+
+\textbf{(ج) بیشینه‌ی سرعت و کمینه‌ی فشار.} در $\theta=\pm90^\circ$: $v_{\max}=2v_\infty=20\ \text{m/s}$ و
+\[
+\Pm_{\min}-\Pm_\infty=\tfrac12\rho v_\infty^2(1-4)=-3\times60=-180\ \text{Pa}.
+\]
+پس فشار روی سطح در بازه‌ای به پهنای $240\ \text{Pa}$ تغییر می‌کند.
+
+\textbf{(د) همان استوانه در آب: کاویتاسیون.} آب $20^\circ\text{C}$ ($\rho=998\ \text{kg/m}^3$، فشار بخار $p_v=2.34\ \text{kPa}$)، با فشار مطلق دوردست $\Pm_\infty=101.3\ \text{kPa}$ در تراز محور. کاویتاسیون وقتی شروع می‌شود که کمینه‌ی فشار به $p_v$ برسد:
+\[
+\Pm_\infty-3\cdot\tfrac12\rho v_\infty^2=p_v
+\quad\Longrightarrow\quad
+v_\infty=\sqrt{\frac{2(\Pm_\infty-p_v)}{3\rho}}=\sqrt{\frac{2\times98\,960}{3\times998}}\approx8.1\ \text{m/s}.
+\]
+در جریان واقعی کمینه‌ی $C_p$ بسته به $\Rey$ بین حدود $-1.2$ و $-2.5$ است، پس کاویتاسیون در سرعتی بین حدود $9$ و $13\ \text{m/s}$ آغاز می‌شود. نظریه‌ی پتانسیل تخمینی \emph{محافظه‌کارانه} (کمترین سرعت مجاز) می‌دهد.
+\end{workedex}
+
+% ---------------------------------------------------------------------
+\section{جریان نزدیک گوشه و جریان روی گوه}
+\label{sec:pot-corner}
+\textbf{مسئله.}\footnote{\lr{BSL, Example 4.3-3.}} جریان در نزدیکی محل برخورد دو دیواره‌ی صاف (یک گوشه) را با پتانسیل مختلط زیر می‌توان توصیف کرد ($c>0$ ثابت):
+\begin{equation}
+F(z)=c\,z^\alpha=c\,r^\alpha e^{i\alpha\theta}
+\quad\Longrightarrow\quad
+\phi=c\,r^\alpha\cos\alpha\theta,\qquad \psi=c\,r^\alpha\sin\alpha\theta .
+\label{eq:pot-corner-F}
+\end{equation}
+$\psi=0$ روی $\theta=0$ و روی $\theta=\pi/\alpha$؛ پس این دو خط را می‌توان دیواره گرفت و جریان درون گوشه‌ای با زاویه‌ی $\pi/\alpha$ را به دست آورد. دو حالت داریم: $\alpha>1$ \emph{گوشه‌ی درونی} (زاویه کمتر از $180^\circ$) و $\alpha<1$ \emph{گوشه‌ی بیرونی} (زاویه بیشتر از $180^\circ$).
+
+\textbf{(الف) سرعت.} $dF/dz=c\alpha z^{\alpha-1}=c\alpha r^{\alpha-1}e^{i(\alpha-1)\theta}$. با \eqref{eq:pot-dFdz}، $v_r-iv_\theta=dF/dz\cdot e^{i\theta}=c\alpha r^{\alpha-1}e^{i\alpha\theta}$:
+\begin{equation}
+v_r=c\alpha\,r^{\alpha-1}\cos\alpha\theta,\qquad v_\theta=-c\alpha\,r^{\alpha-1}\sin\alpha\theta
+\label{eq:pot-corner-v}
+\end{equation}
+یا در مختصات کارتزین $v_x=c\alpha r^{\alpha-1}\cos(\alpha-1)\theta$ و $v_y=-c\alpha r^{\alpha-1}\sin(\alpha-1)\theta$.\footnote{\lr{BSL, Eqs.~4.3-40 and 4.3-41.}}
+
+\textbf{(ب) سرعت مماسی روی دیواره‌ها.}
+\begin{equation}
+\begin{aligned}
+\theta&=0: & v_r&=c\alpha\,x^{\alpha-1} && \text{(دور از گوشه)},\\
+\theta&=\frac{\pi}{\alpha}: & v_r&=c\alpha\,r^{\alpha-1}\cos\pi=-c\alpha\,r^{\alpha-1} && \text{(به سمت گوشه)}.
+\end{aligned}
+\label{eq:pot-corner-wall}
+\end{equation}
+سیال در امتداد دیواره‌ی $\theta=\pi/\alpha$ به گوشه نزدیک می‌شود و در امتداد دیواره‌ی $\theta=0$ از آن دور می‌شود.
+\begin{itemize}
+  \item $\alpha>1$: $r^{\alpha-1}\to0$ در گوشه؛ سیال هنگام نزدیک شدن به گوشه کند می‌شود (گوشه نقطه‌ی سکون است) و پس از آن شتاب می‌گیرد.
+  \item $\alpha<1$: $r^{\alpha-1}\to\infty$؛ سرعت در گوشه \emph{بی‌نهایت} می‌شود. این غیرفیزیکی است؛ در واقعیت جریان در لبه‌ی تیز جدا می‌شود.
+  \item $\alpha=1$: جریان یکنواخت موازی یک صفحه‌ی تخت.
+  \item $\alpha=2$: گوشه‌ی $90^\circ$. با قرینه‌اش، همان \key{جریان نقطه‌ی سکون صفحه‌ای} است: $F=cz^2$، $v_x=2cx$، $v_y=-2cy$ (شکل~\ref{fig:pot-corner}-الف).\footnote{\lr{BSL, Problem 4B.6.}}
+\end{itemize}
+
+\textbf{(ج) خطوط جریان.} از $\psi=c\,r^\alpha\sin\alpha\theta=\psi_1$:
+\[
+r(\theta)=\left(\frac{\psi_1}{c\,\sin\alpha\theta}\right)^{1/\alpha},\qquad 0<\theta<\frac{\pi}{\alpha};
+\]
+برای هر مقدار $\psi_1$ یک منحنی $r(\theta)$ به دست می‌آید. شکل~\ref{fig:pot-corner} به همین روش رسم شده است.\footnote{\lr{BSL, Figs.~4.3-3 and 4.3-4.}}
+
+\textbf{(د) جریان روی گوه.} چون هر خط جریان را می‌توان دیواره گرفت (ویژگی (ج) بخش~\ref{sec:pot-complex})، جواب گوشه با $\alpha>1$ جریان متقارن روی یک \key{گوه} با زاویه‌ی رأس $\beta\pi$ را هم توصیف می‌کند. در این حالت دیواره‌ی $\theta=0$ سطح گوه است و خط $\theta=\pi/\alpha$ خط تقارن بالادست. زاویه‌ی بین آن‌ها $\pi-\beta\pi/2$ است، پس
+\begin{equation}
+\frac{\pi}{\alpha}=\pi-\frac{\beta\pi}{2}
+\quad\Longrightarrow\quad
+\alpha=\frac{2}{2-\beta},\qquad \beta=\frac{2(\alpha-1)}{\alpha}.
+\label{eq:pot-wedge-alpha}
+\end{equation}
+سرعت روی سطح گوه، با $x$ فاصله از رأس:
+\begin{equation}
+\keyresult{v_e(x)=C\,x^{m},\qquad m=\alpha-1=\frac{\beta}{2-\beta}},\qquad C=c\alpha .
+\label{eq:pot-wedge-ue}
+\end{equation}
+از برنولی روی سطح، $d\Pm/dx=-\rho\,v_e\,dv_e/dx=-\rho C^2m\,x^{2m-1}$: برای $m>0$ (گوه) فشار در جهت جریان کم می‌شود (مطلوب) و برای $m<0$ (گوشه‌ی بیرونی) زیاد می‌شود (نامطلوب). (در فصل~\ref{ch:boundarylayer} ثابت $C$ با $c$ نشان داده شده است.)
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/momentum/ch09-corner-flows}
+  \caption{جریان پتانسیل نزدیک گوشه، $F=cz^\alpha$ (رسم‌شده از $r=(\psi_1/c\sin\alpha\theta)^{1/\alpha}$). (الف) جریان نقطه‌ی سکون؛ (ب) جریان روی گوه با زاویه‌ی رأس $90^\circ$؛ (ج) گوشه‌ی بیرونی که در آن سرعت در رأس بی‌نهایت می‌شود.}
+  \label{fig:pot-corner}
+\end{figure}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ccccc}
+\toprule
+$\alpha$ & زاویه‌ی گوشه $\pi/\alpha$ & $\beta$ & $m=\alpha-1$ & حالت فیزیکی\\
+\midrule
+$1$ & $180^\circ$ & $0$ & $0$ & صفحه‌ی تخت (بلازیوس، \lr{Blasius})\\
+$4/3$ & $135^\circ$ & $1/2$ & $1/3$ & گوه با زاویه‌ی رأس $90^\circ$\\
+$2$ & $90^\circ$ & $1$ & $1$ & نقطه‌ی سکون صفحه‌ای (هیمنز، \lr{Hiemenz})\\
+$2/3$ & $270^\circ$ & $-1$ & $-1/3$ & گوشه‌ی بیرونی (لبه‌ی محدب)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\leavevmode\key{چرا این مثال مهم است؟} رابطه‌ی \eqref{eq:pot-wedge-ue} سرعت \emph{بیرونی} $v_e(x)$ است که لایه‌ی مرزی روی گوه «می‌بیند». این یکی از معدود جریان‌های بیرونی است که معادلات لایه‌ی مرزی برای آن حل تشابهی دارند (معادله‌ی فاکنر–اسکن، \lr{Falkner–Skan}؛ فصل~\ref{ch:boundarylayer}).\footnote{\lr{BSL, Example 4.4-3.}} صفحه‌ی تخت ($m=0$) و نقطه‌ی سکون ($m=1$) حالت‌های خاص آن‌اند.
+
+% ---------------------------------------------------------------------
+\section{جریان پتانسیل سه‌بعدی: کره}
+\label{sec:pot-sphere}
+در جریان سه‌بعدی پتانسیل مختلط وجود ندارد و تابع جریان هم فقط برای جریان‌های متقارن محوری تعریف می‌شود؛ ولی پتانسیل سرعت و معادله‌ی $\nabla^2\phi=0$ همچنان کار می‌کنند. مهم‌ترین مثال، جریان حول کره‌ای به شعاع $R$ در جریان یکنواخت $v_\infty$ در جهت $+z$ است.\footnote{\lr{BSL, Problem 4B.5.}} در مختصات کروی ($\theta$ از محور $+z$) شرط‌ها چنین‌اند: $\partial\phi/\partial r=0$ در $r=R$ و $\phi\to v_\infty r\cos\theta$ دور از کره. شرط دوردست حل $\phi=f(r)\cos\theta$ را پیشنهاد می‌کند. با جایگذاری در \eqref{eq:pot-lap-sph}:
+\[
+\od{}{r}\left(r^2\od{f}{r}\right)-2f=0
+\quad\Longrightarrow\quad
+f=A\,r+\frac{B}{r^2}
+\]
+(معادله‌ی اویلر–کوشی است: با $f=r^n$، $n^2+n-2=0$ و $n=1$ یا $-2$.) از شرط دوردست $A=v_\infty$ و از $f'(R)=A-2B/R^3=0$، $B=v_\infty R^3/2$:
+\begin{equation}
+\begin{gathered}
+\phi=v_\infty\left(r+\frac{R^3}{2r^2}\right)\cos\theta,\\
+v_r=v_\infty\left(1-\frac{R^3}{r^3}\right)\cos\theta,
+\qquad
+v_\theta=-v_\infty\left(1+\frac{R^3}{2r^3}\right)\sin\theta .
+\end{gathered}
+\label{eq:pot-sphere}
+\end{equation}
+(جمله‌ی $R^3/2r^2$ همان دوقطبی سه‌بعدی است. تابع جریان استوکس با قرارداد \lr{Deen}، $v_r=\frac{1}{r^2\sin\theta}\pd{\psi}{\theta}$ و $v_\theta=-\frac{1}{r\sin\theta}\pd{\psi}{r}$، برابر است با $\psi=\tfrac12v_\infty r^2\sin^2\theta\,(1-R^3/r^3)$.) روی سطح کره:
+\begin{equation}
+\keyresult{v_\theta\big|_{r=R}=-\tfrac32v_\infty\sin\theta},
+\qquad
+\Pm-\Pm_\infty=\tfrac12\rho v_\infty^2\left(1-\tfrac94\sin^2\theta\right).
+\label{eq:pot-sphere-surface}
+\end{equation}
+توزیع فشار باز هم جلو و عقب متقارن است و پسا صفر است (پارادوکس دالامبر در سه‌بعد).
+
+\leavevmode\key{مقایسه.}
+\begin{itemize}
+  \item بیشینه‌ی سرعت روی کره $1.5v_\infty$ است و روی استوانه $2v_\infty$؛ در سه‌بعد سیال می‌تواند از همه‌ی اطراف جسم عبور کند و کمتر «فشرده» می‌شود. به همین ترتیب $C_{p,\min}=-1.25$ در برابر $-3$.
+  \item اختلال سرعت حول کره با $(R/r)^3$ میرا می‌شود و حول استوانه با $(R/r)^2$.
+  \item در جریان خزشی حول کره (فصل~\ref{ch:streamfn})\footnote{\lr{BSL, Example 4.2-1.}} وضع کاملاً برعکس است: سرعت روی سطح صفر است (عدم لغزش)، اختلال بسیار کند و با $R/r$ میرا می‌شود و پسا $6\pi\mu Rv_\infty$ است. دو حد $\Rey\to0$ و $\Rey\to\infty$ فصل~\ref{ch:scaling} دو تصویر کاملاً متفاوت می‌دهند.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{محدوده‌ی اعتبار و پیوند با لایه‌ی مرزی}
+\label{sec:pot-limits}
+\lr{BSL} در پایان بحث جریان پتانسیل دو هشدار می‌دهد.\bsl{4.3} (۱) خطوط جریان شکل~\ref{fig:pot-cylinder} با هیچ‌یک از رژیم‌های واقعی جریان حول استوانه\footnote{\lr{BSL, Fig.~3.7-2.}} یکی نیستند. (۲) الگوی جریان ورودی به کانال\footnote{\lr{BSL, Example 4.3-2.}} درون کانال و درست جلوی ورودی غیرواقعی است. هر دو خطا از یک پدیده ناشی می‌شوند: \key{جدایش}، یعنی جدا شدن خطوط جریان از سطح مرزی. جدایش در گوشه‌های تیز و در پشت اجسام پهن (\lr{bluff}) رخ می‌دهد؛ به طور کلی هر جا فشار در جهت جریان زیاد شود. نظریه‌ی پتانسیل در ناحیه‌ی جداشده کاربرد ندارد، ولی در بالادست آن کاربرد دارد.
+
+با این حال جریان پتانسیل ابزار بسیار مفیدی است:
+\begin{itemize}
+  \item \leavevmode\key{جواب بیرونی لایه‌ی مرزی.} لایه‌ی مرزی نازک است، پس فشار در عرض آن تقریباً ثابت است ($\partial\Pm/\partial y\approx0$) و همان فشار جریان پتانسیل روی دیواره به آن تحمیل می‌شود. سرعت لغزش جریان پتانسیل روی دیواره، سرعت لبه‌ی بیرونی لایه‌ی مرزی $v_e(x)$ می‌شود. مثلاً $v_e=v_\infty$ برای صفحه‌ی تخت، $v_e=2v_\infty\sin(x/R)$ برای نیمه‌ی جلویی استوانه ($x$ طول کمان از نقطه‌ی سکون جلویی) و $v_e=Cx^m$ برای گوه. روش کلی این است: ابتدا جریان پتانسیل، سپس معادلات لایه‌ی مرزی با $v_e(x)$ و $d\Pm/dx$ به دست آمده، و در پایان تطبیق دو جواب (فصل~\ref{ch:boundarylayer}).
+  \item \leavevmode\key{نیمه‌ی جلویی اجسام.} جایی که جدایش هنوز رخ نداده است. مثلاً برخورد ذرات معلق (آئروسل) به استوانه‌ها، که بیشترشان نزدیک نقطه‌ی سکون جلویی برخورد می‌کنند، و تخمین انتقال حرارت و جرم در آن ناحیه.
+  \item \leavevmode\key{اجسام خوش‌جریان و بال‌ها.} در این‌ها جدایش رخ نمی‌دهد یا بسیار دیر رخ می‌دهد. نیروی برآ با افزودن چرخش $\Gamma$ (شرط کوتا) به خوبی پیش‌بینی می‌شود، ولی پسا نه.
+  \item امواج سطحی آب، جریان در محیط متخلخل و هر مسئله‌ی دیگری که به معادله‌ی لاپلاس منجر شود.
+\end{itemize}
+همه‌ی روش‌های این فصل فرض می‌کنند که سرعت گرادیان یک تابع اسکالر است که در معادله‌ی لاپلاس صدق می‌کند. معادله‌ی حرکت در این‌جا نقش بسیار کمرنگ‌تری از فصل‌های قبل دارد و کاربرد اصلی آن محاسبه‌ی فشار پس از یافتن سرعت است.
+
+% ---------------------------------------------------------------------
+\begin{summary}[فصل \ref{ch:potential}]
+\textbf{قرارداد:} $\vect v=\nabla\phi$، $v_x=\partial\psi/\partial y$، $v_y=-\partial\psi/\partial x$، $F=\phi+i\psi$. \textbf{تبدیل به \lr{BSL}:} $\phi_B=-\phi$، $\psi_B=-\psi$، $w_B(z)=-F(z)$.
+\begin{alignat*}{2}
+&\text{فرض‌ها:}\quad && \Rey\gg1\ \text{(بیرون لایه‌ی مرزی و دنباله)},\quad \divg\vect v=0,\quad \vect w=[\curl\vect v]=0\\
+&\text{اویلر:}\quad && \rho\left(\partial_t\vect v+[\vect v\cdot\nabla\vect v]\right)=-\nabla\Pm,\qquad \Pm=p+\rho gh\\
+&\text{ورتیسیته:}\quad && D\vect w/Dt=[\vect w\cdot\nabla\vect v]+\nu\nabla^2\vect w;\qquad \delta\sim L/\sqrt{\Rey}\\
+&\text{پتانسیل:}\quad && \nabla^2\phi=0;\quad \partial\phi/\partial n=0\ \text{روی دیواره‌ی ساکن؛ بدون شرط عدم لغزش}\\
+&\text{برنولی:}\quad && \tfrac12\rho v^2+\Pm=\text{ثابت (همه‌جا)};\qquad \rho\,\partial_t\phi+\tfrac12\rho v^2+\Pm=C(t)\\
+&\text{ضریب فشار:}\quad && C_p=(\Pm-\Pm_\infty)/(\tfrac12\rho v_\infty^2)=1-v^2/v_\infty^2\\
+&\text{دوبعدی:}\quad && \phi_x=\psi_y,\ \ \phi_y=-\psi_x,\ \ \nabla^2\psi=0,\ \ w_z=-\nabla^2\psi\\
+&\text{سرعت مختلط:}\quad && dF/dz=v_x-iv_y=(v_r-iv_\theta)e^{-i\theta}\\
+&\text{جریان‌های پایه:}\quad && v_\infty z,\quad \tfrac{m}{2\pi}\ln z,\quad -\tfrac{i\Gamma}{2\pi}\ln z,\quad \lambda/z,\quad c\,z^\alpha\\
+&\text{استوانه:}\quad && F=v_\infty(z+R^2/z),\ \ \psi=v_\infty(r-R^2/r)\sin\theta,\ \ \phi=v_\infty(r+R^2/r)\cos\theta\\
+& && v_\theta|_R=-2v_\infty\sin\theta,\quad C_p|_R=1-4\sin^2\theta,\quad \text{پسا}=\text{برآ}=0\ \text{(دالامبر)}\\
+&\text{گوشه / گوه:}\quad && F=c\,z^\alpha,\ \ v_r|_{\theta=0}=c\alpha x^{\alpha-1},\ \ \alpha=\tfrac{2}{2-\beta},\ \ v_e=Cx^m,\ m=\tfrac{\beta}{2-\beta}\\
+&\text{کره:}\quad && \phi=v_\infty\bigl(r+R^3/2r^2\bigr)\cos\theta,\ \ v_\theta|_R=-\tfrac32v_\infty\sin\theta,\ \ C_p|_R=1-\tfrac94\sin^2\theta\\
+&\text{پسای فشاری:}\quad && C_D=\int_0^\pi C_p(\beta)\cos\beta\,d\beta\quad(\beta\ \text{از نقطه‌ی سکون جلویی})
+\end{alignat*}
+\end{summary}

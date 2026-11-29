@@ -1,0 +1,46 @@
+% (a) Flow past a wedge of included angle beta*pi, x measured along the surface from the tip
+% (b) Falkner-Skan profiles  f'(eta) = v_x/v_e  (computed: data/ch10-falkner-skan.dat from
+%     data/ch10-blasius.py).  Cf. BSL Fig. 4.4-4 and Deen Fig. 8-10.
+\begin{tikzpicture}[>=Stealth,font=\small]
+  % ---------------- (a) wedge sketch ----------------
+  \begin{scope}[shift={(-1.0,2.1)}]
+    \def\ha{27}   % half angle = beta*pi/2 (drawn for beta = 0.3)
+    \fill[gray!25] (0,0) -- (\ha:1.95) -- (-\ha:1.95) -- cycle;
+    \draw[thick] (\ha:1.95) -- (0,0) -- (-\ha:1.95);
+    \foreach \y in {-0.9,-0.45,0.45,0.9}
+      \draw[->,blue!70!black] (-2.0,\y) -- (-1.15,\y);
+    \draw[->,blue!70!black] (-2.0,0) -- (-0.45,0);
+    \node[font=\footnotesize] at (0,-1.2) {$v_e(x)=c\,x^m,\ \ \beta=\dfrac{2m}{m+1}$};
+    \draw[->,inkred] (0,0) -- (\ha:1.15) node[above left,inner sep=1pt]{$x$};
+    \draw[inkred] (-\ha:0.65) arc (-\ha:\ha:0.65);
+    \node[inkred,font=\footnotesize] at (1.05,0) {$\beta\pi$};
+    \node[font=\footnotesize] at (0,-1.85) {\rl{(الف)}};
+  \end{scope}
+  % ---------------- (b) profiles ----------------
+  \begin{scope}[shift={(2.5,0)}]
+  \begin{axis}[
+      width=8.0cm,height=6.0cm,
+      xmin=0,xmax=5,ymin=0,ymax=1.05,
+      xlabel={$\eta=y\sqrt{(m+1)\,v_e/2\nu x}$},
+      ylabel={$v_x/v_e=f'(\eta)$},
+      grid=major,grid style={gray!20},
+      tick label style={font=\small},label style={font=\small},
+      every axis plot/.append style={thick},
+      legend style={at={(axis cs:4.95,0.03)},anchor=south east,font=\footnotesize,draw=gray!50,row sep=-1pt},
+      legend cell align=left]
+    \addplot[blue!70!black] table[x=eta,y=b1] {figures/momentum/data/ch10-falkner-skan.dat};
+    \addlegendentry{$\beta=1$}
+    \addplot[blue!45] table[x=eta,y=b05] {figures/momentum/data/ch10-falkner-skan.dat};
+    \addlegendentry{$\beta=0.5$}
+    \addplot[black] table[x=eta,y=b0] {figures/momentum/data/ch10-falkner-skan.dat};
+    \addlegendentry{$\beta=0$}
+    \addplot[orange!80!black] table[x=eta,y=bm014] {figures/momentum/data/ch10-falkner-skan.dat};
+    \addlegendentry{$\beta=-0.14$}
+    \addplot[inkred] table[x=eta,y=bm01988] {figures/momentum/data/ch10-falkner-skan.dat};
+    \addlegendentry{$\beta=-0.1988$}
+    \draw[->,inkred,thin] (axis cs:1.42,0.05) -- (axis cs:0.4,0.008);
+    \node[inkred,font=\footnotesize,anchor=west,fill=white,inner sep=1pt] at (axis cs:1.42,0.05) {$f''(0)=0$};
+    \node[font=\footnotesize] at (axis cs:0.3,0.93) {\rl{(ب)}};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}

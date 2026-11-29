@@ -1,0 +1,52 @@
+% a small paddle wheel carried by the flow measures the local vorticity (w = 2 x spin rate).
+% (panels laid out right-to-left: (a) right, (c) left)
+% (a) rigid rotation: the paddle turns once per revolution;  (b) simple shear: straight streamlines,
+% yet the paddle spins clockwise;  (c) free vortex v_theta = Gamma/(2 pi r): circular streamlines,
+% yet the paddle keeps its orientation (irrotational for r > 0).
+\begin{tikzpicture}[>=Stealth,font=\small,
+    sl/.style={blue!70!black,thin},
+    pad/.style={supp,very thick},
+    padr/.style={inkred,very thick}]
+  % paddle: \paddle{x}{y}{orientation angle}
+  \newcommand{\paddle}[3]{%
+    \draw[pad] ($(#1,#2)+(#3+90:0.27)$) -- ($(#1,#2)+(#3+270:0.27)$);
+    \draw[pad] ($(#1,#2)+(#3+180:0.27)$) -- (#1,#2);
+    \draw[padr] (#1,#2) -- ($(#1,#2)+(#3:0.27)$);
+    \fill[supp] (#1,#2) circle (1.5pt);}
+  % ---------------- (a) rigid rotation ----------------
+  \begin{scope}[shift={(9.2,0)}]
+    \foreach \R in {0.55,1.05,1.5} {
+      \draw[sl] (0,0) circle (\R);
+      \draw[->,sl,thick] (100:\R) arc (100:140:\R);}
+    \fill (0,0) circle (1pt);
+    \paddle{1.05}{0}{0}
+    \pgfmathsetmacro{\cxa}{1.05*cos(70)}\pgfmathsetmacro{\cya}{1.05*sin(70)}
+    \paddle{\cxa}{\cya}{70}
+    \draw[->,gray,densely dashed] (15:1.05) arc (15:55:1.05);
+    \node[align=center] at (0,-2.05) {\rl{(الف) چرخش صلب}\\ $w_z=2\omega$};
+  \end{scope}
+  % ---------------- (b) simple shear ----------------
+  \begin{scope}[shift={(4.55,-1.0)}]
+    \draw[thick] (-1.5,0) -- (1.5,0);
+    \fill[pattern=north east lines] (-1.5,-0.15) rectangle (1.5,0);
+    \draw[gray] (-1.3,0) -- (-1.3,2.0);
+    \foreach \y in {0.4,0.8,1.2,1.6,2.0} {
+      \draw[sl] (-1.5,\y) -- (1.5,\y);
+      \draw[->,blue!70!black,thick] (-1.3,\y) -- ++(0.65*\y,0);}
+    \paddle{0.6}{1.0}{90}
+    \draw[->,supp,thick] (0.6,1.0) ++(120:0.42) arc (120:20:0.42);
+    \node[align=center] at (0,-1.05) {\rl{(ب) برش ساده $v_x=\dot\gamma y$}\\ $w_z=-\dot\gamma$};
+  \end{scope}
+  % ---------------- (c) free vortex ----------------
+  \begin{scope}[shift={(0,0)}]
+    \foreach \R in {0.55,1.05,1.5} {
+      \draw[sl] (0,0) circle (\R);
+      \draw[->,sl,thick] (100:\R) arc (100:{100+18/(\R*\R)}:\R);}
+    \fill[inkred] (0,0) circle (1.6pt);
+    \paddle{1.05}{0}{0}
+    \pgfmathsetmacro{\cxb}{1.05*cos(70)}\pgfmathsetmacro{\cyb}{1.05*sin(70)}
+    \paddle{\cxb}{\cyb}{0}
+    \draw[->,gray,densely dashed] (15:1.05) arc (15:55:1.05);
+    \node[align=center] at (0,-2.05) {\rl{(ج) گردابه‌ی آزاد $v_\theta=\Gamma/2\pi r$}\\ \rl{$w_z=0$ (برای $r>0$)}};
+  \end{scope}
+\end{tikzpicture}
