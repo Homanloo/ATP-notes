@@ -1,10 +1,16 @@
 # ATP-notes
 
+```
+All credits to Dr. Ehsan Vafa's lecture notes and course references, namely:
+- R. B. Bird, W. E. Stewart and E. N. Lightfoot, Transport Phenomena, 2nd ed., Wiley, 2002.
+- W. M. Deen, Analysis of Transport Phenomena, 2nd ed., Oxford University Press, 2012.
+```
+
 Course notes for **Advanced Transport Phenomena** (Persian), written in LaTeX.
 Based on the lectures of Dr. Ehsan Vafa, Department of Chemical and Petroleum Engineering,
 Sharif University of Technology.
 
-The compiled notes are in [`ATP-notes.pdf`](ATP-notes.pdf).
+The latest compiled notes are in [`ATP-notes.pdf`](ATP-notes.pdf).
 
 ## Contents
 
